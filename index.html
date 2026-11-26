@@ -223,6 +223,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .st-chips button{flex:1 1 30%}
 .st-bet .t{background:#2f8a57;flex:.7}
 .st-bet .spin{background:#f3c64b;color:#11151c}
+.st-body{padding:10px 14px}
+.st-ctl{flex:none;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:#0b0e14;border-top:1px solid #232a35}
+.st-ctl .st-stake{margin-top:0}
+.st-ctl .st-chips{flex-wrap:nowrap;gap:5px}
+.st-ctl .st-chips button{flex:1;height:40px;font-size:12px;padding:0;min-width:0}
+.st-ctl .st-bet button{height:64px}
+.st-ctl .st-act{margin-top:8px}
+.st-ctl .st-act button{height:42px}
+.st-ban{height:82px;border-radius:14px;background:#000 url(img/s-banner.jpg) right 30%/cover;display:flex;flex-direction:column;justify-content:center;padding:0 16px;margin-bottom:10px}
+.st-ban b{font-size:24px;font-weight:800;color:#f3c64b;line-height:1.1;text-shadow:0 2px 6px #000}
+.st-ban span{font-size:12px;color:#fff;margin-top:3px;text-shadow:0 1px 4px #000}
+.st-stage{padding:0;overflow:hidden;position:relative}
+.lv{height:104px;background:#0b1020 url(img/s-dealer.jpg) center 18%/cover;position:relative}
+.lv i{position:absolute;left:8px;top:8px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#d92d2d;border-radius:4px;padding:1px 6px;letter-spacing:.06em}
+.lv u{position:absolute;right:8px;top:8px;text-decoration:none;font-size:10px;color:#fff;background:rgba(0,0,0,.55);border-radius:4px;padding:1px 6px}
+.tb{background:#0f2a22 url(img/s-table.jpg) center 62%/cover;padding:10px 10px 12px}
+.bc small{color:#e8f5ee;text-shadow:0 1px 3px #000}
+.bc .cd{box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.st-stage.sl-st{background:#000 url(img/s-slotbg.jpg) center/100% 100%;aspect-ratio:3/2;min-height:0;border:0}
+.sl-st .sl{position:absolute;left:12.5%;right:12.5%;top:20%;bottom:23%;gap:3%}
+.sl-st .reel{flex:1;width:auto;height:auto;background:#000 center/82% no-repeat;border-radius:6px;font-size:0}
+.st-stage.oe-st{background:#0b1020 url(img/s-ball.jpg) left center/cover;min-height:196px;border:0;justify-content:flex-end}
+.oe-st .num{position:absolute;right:9%;top:22%;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9dee6 60%,#aab2bf);border:0;color:#11151c;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.oe-st .num.o{color:#1f5fbf}.oe-st .num.e{color:#c0392b}
+.oe-st .st-his{background:rgba(0,0,0,.55);padding:8px;margin:0}
 .st-chat{margin-top:12px;font-size:12px;color:#6f7a88;line-height:1.7;height:62px;overflow:hidden}
 .st-chat b{color:#9aa6b5;font-weight:600}
 .st-feed{margin-top:12px;font-size:12px;color:#6f7a88;height:20px;overflow:hidden}
@@ -745,15 +770,18 @@ function siteLive(cfg){
       <div class="st-mq"><span>${'첫충 30% · 매충 10% · 5분 환전 · 24시간 고객센터 · 추천인 수당 지급 · 미성년자 인증 없음 · '.repeat(4)}</span></div>
       <div class="st-tabs" id="stTabs"><button data-g="bac" class="on">바카라</button><button data-g="slot">슬롯</button><button data-g="oe">홀짝</button><span class="st-live">접속 <b id="stOn">2,481</b>명</span></div>
       <div class="st-body">
+        <div class="st-ban"><b>첫충 30%</b><span>신규 가입 즉시 지급 · 5분 환전 · 매충 10%</span></div>
         <div class="st-stage" id="stStage"></div>
         <div class="st-msg" id="stMsg"></div>
+        <div class="st-note" id="stNote"></div>
+        <div class="st-chat" id="stChat"></div>
+      </div>
+      <div class="st-ctl">
         <div class="st-stake"><span>베팅 금액</span><b id="stStake">0원</b><button id="stClr">지우기</button></div>
         <div class="st-chips" id="stChips">${[1000, 5000, 10000, 50000].map(c => `<button data-c="${c}">+${c >= 10000 ? c / 10000 + '만' : c / 1000 + '천'}</button>`).join('')}<button data-c="x2">2배</button><button data-c="all">${cfg.bust ? '올인' : '최대'}</button></div>
         <div class="st-bet" id="stBet"></div>
         <div class="st-act"><button id="stWd">환전 신청</button><button id="stOut" disabled>사이트 닫기</button></div>
         ${cfg.bust ? '<div class="st-hint">잃은 돈이 눈앞에 있어 창을 닫을 수가 없다.</div>' : ''}
-        <div class="st-chat" id="stChat"></div>
-        <div class="st-note" id="stNote"></div>
       </div>
       <div class="st-modal" id="stModal" role="dialog" aria-modal="true"><div class="bx"><b id="stMT"></b><p id="stMP"></p><button id="stMB">확인</button></div></div>`;
     el.classList.add('on'); ovSync();
@@ -769,22 +797,26 @@ function siteLive(cfg){
     function stage(){
       const st = $('#stStage'), bt = $('#stBet');
       el.querySelectorAll('#stTabs button').forEach(b => b.classList.toggle('on', b.dataset.g === game));
-      st.className = 'st-stage' + (game === 'bac' ? '' : ' dk');
       if (game === 'bac') {
-        st.innerHTML = `<div class="bc"><div class="hand" id="hP"><small>플레이어</small><div class="cards"></div><span class="tt"></span></div><div class="hand" id="hB"><small>뱅커</small><div class="cards"></div><span class="tt"></span></div></div><div class="st-his" id="stRoad">${roadHTML(road)}</div>`;
+        st.className = 'st-stage';
+        st.innerHTML = `<div class="lv"><i>LIVE</i><u>테이블 07 · 시청 ${nf(300 + (Math.random() * 200 | 0))}</u></div><div class="tb"><div class="bc"><div class="hand" id="hP"><small>플레이어</small><div class="cards"></div><span class="tt"></span></div><div class="hand" id="hB"><small>뱅커</small><div class="cards"></div><span class="tt"></span></div></div><div class="st-his" id="stRoad">${roadHTML(road)}</div></div>`;
         bt.innerHTML = '<button class="o" data-s="P">플레이어<small>1 : 1</small></button><button class="t" data-s="T">타이<small>8 : 1</small></button><button class="e" data-s="B">뱅커<small>0.95 : 1</small></button>';
         say_('플레이어·뱅커 중 9에 가까운 쪽을 맞히세요');
       } else if (game === 'slot') {
-        st.innerHTML = '<div class="sl"><div class="reel">7</div><div class="reel r">♥</div><div class="reel">BAR</div></div><div class="sl-pay">같은 그림 3개 · 1.5배 / 2배 / 5배</div>';
+        st.className = 'st-stage sl-st';
+        st.innerHTML = `<div class="sl">${[0, 2, 1].map(v => `<div class="reel" style="background-image:url(img/sym${v}.jpg)"></div>`).join('')}</div>`;
         bt.innerHTML = '<button class="spin" data-s="S">돌리기</button>';
-        say_('금액을 고르고 돌리세요');
+        say_('같은 그림 3개 · 1.5배 / 2배 / 5배');
       } else {
-        st.innerHTML = `<div class="st-ball" style="border:0;height:120px;background:none"><div class="num" id="stNum">?</div></div><div class="st-his" id="stRoad">${roadHTML(his)}</div>`;
+        st.className = 'st-stage oe-st';
+        st.innerHTML = `<i class="lv" style="display:none"></i><div class="num" id="stNum">?</div><div class="st-his" id="stRoad">${roadHTML(his)}</div>`;
         bt.innerHTML = '<button class="o" data-s="o">홀<small>1.95배</small></button><button class="e" data-s="e">짝<small>1.95배</small></button>';
         say_('홀 또는 짝을 고르세요');
       }
+      $('.st-body').scrollTop = 0;
     }
     stage(); bal(); showStake();
+    ['s-table', 's-slotbg', 's-ball', 'sym0', 'sym1', 'sym2', 'sym3', 'sym4', 'sym5'].forEach(n => { new Image().src = `img/${n}.jpg`; });
     const feedT = setInterval(() => {
       const c = $('#stChat'); if (!c) return;
       const line = Math.random() < .4 ? `<b>${names[Math.random() * names.length | 0]}</b> 님 ${nf(((Math.random() * 180 | 0) + 12) * 10000)}원 환전 완료` : `<b>${names[Math.random() * names.length | 0]}</b> ${talk[Math.random() * talk.length | 0]}`;
@@ -815,6 +847,7 @@ function siteLive(cfg){
       if (amt <= 0) return say_(limit() <= 0 ? '베팅 한도에 걸렸습니다. 환전하거나 닫으세요' : '베팅 금액을 먼저 고르세요');
       if (amt < minBet && amt < S.site) return say_(`이 방의 최소 베팅은 ${won(minBet)}입니다`);
       busy = true; lock(true); n++;
+      { const bd = $('.st-body'), sg = $('#stStage'); bd.scrollTop += sg.getBoundingClientRect().top - bd.getBoundingClientRect().top - 6; }   // 배너는 밀어 올리고 판이 보이게
       // 승패는 여기서 정해진다. 무엇을 골랐는지는 보지 않는다.
       let pw = P0;
       if (cfg.bust && n > 6) pw = 0;
@@ -839,14 +872,14 @@ function siteLive(cfg){
         road.push(side); $('#stRoad').innerHTML = roadHTML(road, true);
         if (w) delta = pick === 'P' ? amt : pick === 'B' ? Math.round(amt * .95) : amt * 8;
       } else if (game === 'slot') {
-        const sym = ['7','BAR','♥','♦','★','♣'], rs = [...el.querySelectorAll('.reel')];
+        const rs = [...el.querySelectorAll('.reel')], rnd = () => Math.random() * 6 | 0;
         let fin;
-        if (w) { const k = sym[Math.random() * sym.length | 0]; fin = [k, k, k]; }
-        else if (Math.random() < .45) { const k = sym[Math.random() * sym.length | 0]; let o2; do { o2 = sym[Math.random() * sym.length | 0]; } while (o2 === k); fin = [k, k, o2]; }
-        else { fin = [...sym].sort(() => Math.random() - .5).slice(0, 3); }
+        if (w) { const k = rnd(); fin = [k, k, k]; }
+        else if (Math.random() < .45) { const k = rnd(); let o2; do { o2 = rnd(); } while (o2 === k); fin = [k, k, o2]; }
+        else { fin = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5).slice(0, 3); }
         say_(`${nf(amt)}원`);
-        const set = (r, v) => { r.textContent = v; r.className = 'reel' + (v === '♥' || v === '♦' ? ' r' : ''); };
-        const sp = setInterval(() => rs.forEach(r => { if (!r.dataset.stop) set(r, sym[Math.random() * sym.length | 0]); }), 70);
+        const set = (r, v) => { r.style.backgroundImage = `url(img/sym${v}.jpg)`; };
+        const sp = setInterval(() => rs.forEach(r => { if (!r.dataset.stop) set(r, rnd()); }), 80);
         for (let q = 0; q < 3; q++) { await wait(q === 2 && fin[0] === fin[1] ? 900 : 480); rs[q].dataset.stop = 1; set(rs[q], fin[q]); pop(); }
         clearInterval(sp); rs.forEach(r => delete r.dataset.stop);
         if (w) { const r = Math.random(), mult = r < .6 ? 1.5 : r < .9 ? 2 : 5; delta = Math.round(amt * (mult - 1)); }
