@@ -7,7 +7,7 @@
 <meta name="description" content="월요일 밤, 친구가 링크 하나를 보냈습니다. 일곱 날 동안 답장을 직접 고르는 도박 예방 시나리오 게임.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="7일의 톡">
-<meta property="og:description" content="월요일 밤, 친구가 링크 하나를 보냈습니다. 답장은 직접 고릅니다. 약 10분, 결말 7가지.">
+<meta property="og:description" content="월요일 밤, 친구가 링크 하나를 보냈습니다. 답장은 직접 고릅니다. 약 10분, 결말 8가지.">
 <meta property="og:image" content="https://kimju1416.github.io/tok-7days/img/og.jpg">
 <meta property="og:url" content="https://kimju1416.github.io/tok-7days/">
 <meta name="twitter:card" content="summary_large_image">
@@ -259,6 +259,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .st-modal .bx b{display:block;font-size:17px;margin-bottom:8px}
 .st-modal .bx p{white-space:pre-wrap;line-height:1.55}
 .st-modal .bx button{margin-top:16px;width:100%;height:46px;border-radius:10px;background:#11151c;color:#fff;font-weight:700}
+.st-modal .bx.hot{border:2px solid #d4a017}
+.st-modal .bx.hot b{color:#b3261e;font-size:20px}
+.st-modal .bx.hot button{background:#d4a017;color:#11151c}
+body.big .m .bb,body.big .chs button,body.big #narr .ops button,body.big .row .pv{font-size:18px}
+body.big #narr p{font-size:19px}
+body.big .row .nm,body.big .rhead .ttl{font-size:17px}
+.pick .jp{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#8a5a2b;min-height:32px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.tline{margin-top:10px;font-size:14px;color:#5b4c3e}
+.tline b{color:var(--tx)}
 
 /* 엔딩·돌아보기 */
 #end{background:var(--bg)}
@@ -409,7 +418,7 @@ details.fold .in{padding:0 16px 16px}
     <span class="tag-ai">AI 재현 사진</span>
     <h1>7일의 톡</h1>
     <p class="lead">월요일 밤, 친구가 링크 하나를 보냈습니다.<br>일요일까지 일곱 날, 답장은 직접 고릅니다.</p>
-    <p class="meta">도박 예방 시나리오 게임 · 약 10분 · 결말 7가지<br>등장하는 사람·사이트·계좌는 모두 지어낸 것입니다.</p>
+    <p class="meta">도박 예방 시나리오 게임 · 약 10분 · 결말 8가지<br>등장하는 사람·사이트·계좌는 모두 지어낸 것입니다.</p>
     <button class="btn pri" id="btnStart">시작</button>
     <button class="btn" id="btnNew" hidden>처음부터 다시</button>
     <p class="col" id="colInfo"></p>
@@ -425,6 +434,7 @@ details.fold .in{padding:0 16px 16px}
       <div class="c"><div class="l">내 통장</div><div class="v" id="hWallet">0원</div><span class="dl" id="dWallet"></span></div>
       <div class="c" id="cSite" hidden><div class="l">사이트 보유</div><div class="v" id="hSite">0원</div><span class="dl" id="dSite"></span></div>
       <div class="c"><div class="l">갚을 돈</div><div class="v debt" id="hDebt">0원</div><span class="dl" id="dDebt"></span></div>
+      <button class="c snd" id="btnFont" aria-label="글자 크게" aria-pressed="false">글자 <br>보통</button>
       <button class="c snd" id="btnSnd" aria-label="소리" aria-pressed="true">소리 <br>켬</button>
     </div>
     <div class="phone">
@@ -462,7 +472,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- 상태 ---------- */
-const S = { day:1, wallet:86000, site:0, debt:0, put:0, flags:{}, picks:[], bets:[] };
+const S = { day:1, wallet:86000, site:0, debt:0, put:0, flags:{}, picks:[], bets:[], siteMs:0, promo:0 };
 const ROOMS = {
   grp:{ name:'우리반 애들', count:4, av:'img/av-grp.jpg' },
   seo:{ name:'한서준', av:'img/av-seo.jpg' },
@@ -471,6 +481,7 @@ const ROOMS = {
   loan:{ name:'급전해결 김팀장', letter:'급', color:'#59636e' },
   cs:{ name:'ACE 고객센터', letter:'A', color:'#11151c' },
   sms:{ name:'문자 메시지', letter:'문', color:'#6b8f71', sms:true },
+  hb:{ name:'1학년 지호', letter:'지', color:'#8a9a6b' },
 };
 const PEOPLE = {
   '한서준':{ av:'img/av-seo.jpg' }, '서준':{ av:'img/av-seo.jpg' },
@@ -483,8 +494,8 @@ let cur = null, clock = '오후 9:38', fast = false, waitRoom = null, pending = 
 function T(t){ clock = t; $('#clk').textContent = t; }
 let replay = null, ri = 0; const LOG = [];
 const sleep = ms => replay ? Promise.resolve() : wait(fast ? Math.min(ms, 70) : ms);
-function saveLog(){ try { localStorage.setItem('tok7.save', JSON.stringify({ v:3, log:LOG })); } catch (e) {} }
-function loadLog(){ try { const d = JSON.parse(localStorage.getItem('tok7.save') || 'null'); return d && d.v === 3 && Array.isArray(d.log) && d.log.length ? d.log : null; } catch (e) { return null; } }
+function saveLog(){ try { localStorage.setItem('tok7.save', JSON.stringify({ v:4, log:LOG })); } catch (e) {} }
+function loadLog(){ try { const d = JSON.parse(localStorage.getItem('tok7.save') || 'null'); return d && d.v === 4 && Array.isArray(d.log) && d.log.length ? d.log : null; } catch (e) { return null; } }
 function clearLog(){ try { localStorage.removeItem('tok7.save'); } catch (e) {} }
 // 저장된 기록에서 다음 결정을 꺼낸다. 없거나 종류가 다르면 이어하기를 끝내고 직접 진행으로 넘어간다.
 function take(t){
@@ -518,6 +529,9 @@ function pop(){ beep(660, .05, 'triangle', .07); }
 function thud(){ beep(160, .28, 'sawtooth', .09); setTimeout(() => beep(110, .3, 'sine', .14), 60); buzz([90, 50, 90]); }
 function ding(){ beep(1175, .1, 'triangle', .14); setTimeout(() => beep(1760, .2, 'triangle', .12), 100); }
 function tick(){ if (replay) return; const c = $('#hDebt').parentElement; c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); beep(420, .06, 'square', .05); buzz(40); }
+function setBig(v){ document.body.classList.toggle('big', v); $('#btnFont').innerHTML = '글자 <br>' + (v ? '크게' : '보통'); $('#btnFont').setAttribute('aria-pressed', v); try { localStorage.setItem('tok7.big', v ? '1' : ''); } catch (e) {} if (cur) scrollEnd(); }
+$('#btnFont').onclick = () => setBig(!document.body.classList.contains('big'));
+try { if (localStorage.getItem('tok7.big')) setBig(true); } catch (e) {}
 $('#btnSnd').onclick = () => { sndOn = !sndOn; $('#btnSnd').innerHTML = '소리 <br>' + (sndOn ? '켬' : '끔'); $('#btnSnd').setAttribute('aria-pressed', sndOn); };
 
 /* ---------- HUD ---------- */
@@ -727,12 +741,12 @@ async function narr(text, opts, q, formHTML){
 const SEO_ST = { 1:'인생 한 방', 2:'오늘도 수익', 3:'쉿', 4:'.', 5:'', 6:'', 7:'' };
 function day(n, title, sub, time, lock = true){
   S.day = n; T(time); ROOMS.seo.status = SEO_ST[n] || '';
-  $('#side').innerHTML = `<div class="n">DAY ${n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="h">대화 화면을 누르면 빨리 넘어갑니다.<br>진행은 자동으로 저장됩니다.</div>`;
+  $('#side').innerHTML = `<div class="n">${n > 7 ? n + '일 뒤' : 'DAY ' + n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="h">대화 화면을 누르면 빨리 넘어갑니다.<br>진행은 자동으로 저장됩니다.</div>`;
   if (replay) { if (ri < replay.length) return Promise.resolve(); endReplay(); }
   hud(); fast = false; showList(); hideBanner();
   return new Promise(res => {
     const el = $('#dayc');
-    el.innerHTML = `<div class="n">DAY ${n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="go">화면을 누르면 넘어갑니다</div>`;
+    el.innerHTML = `<div class="n">${n > 7 ? n + '일 뒤' : 'DAY ' + n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="go">화면을 누르면 넘어갑니다</div>`;
     el.classList.add('on'); ovSync();
     const t = setTimeout(done, 4200);
     function done(){ clearTimeout(t); el.onclick = null; el.classList.remove('on'); if (lock) lockShow(sub); ovSync(); res(); }
@@ -750,14 +764,16 @@ async function site(cfg){
   if (e) {   // 이어하기: 저장된 판을 그대로 다시 계산
     for (const b of e.b) { S.bets.push({ day:S.day, out:b[0], stake:b[1], game:b[3] }); money({ site:b[2] }); }
     if (e.r) S.flags.rolling = true;
+    S.siteMs += e.ms || 0;
     return;
   }
-  const b = await siteLive(cfg);
-  LOG.push({ t:'s', b, r: !!S.flags.rolling }); saveLog();
+  const o = await siteLive(cfg);
+  S.siteMs += o.ms;
+  LOG.push({ t:'s', b:o.b, r: !!S.flags.rolling, ms:o.ms }); saveLog();
 }
 function siteLive(cfg){
   return new Promise(res => {
-    const el = $('#site'), start = S.site, P0 = RIG[S.day] || .45, sess = [];
+    const el = $('#site'), start = S.site, P0 = RIG[S.day] || .45, sess = [], t0 = Date.now();
     let game = 'bac', stake = 0, n = 0, wins = 0, busy = false, done = false, mod = false;
     const road = ['B','P','B','B','P','T','P','B','P','P','B','P'], his = ['홀','짝','짝','홀','짝','홀','홀','짝','홀','짝','짝','홀'];
     const names = ['kim***','ace77**','도**','lucky**','seo***','민**','jjang**','vip***','won2**','하**'];
@@ -789,8 +805,9 @@ function siteLive(cfg){
     const bal = () => { $('#stBal').textContent = won(S.site); };
     const showStake = () => { stake = Math.max(0, Math.min(stake, limit())); $('#stStake').textContent = won(stake); };
     const lock = v => el.querySelectorAll('#stBet button,#stChips button,#stTabs button,#stClr').forEach(b => b.disabled = v);
-    const modal = (t, p) => new Promise(r => {
-      mod = true; $('#stMT').textContent = t; $('#stMP').textContent = p; $('#stModal').classList.add('on');
+    const modal = (t, p, btn, hot) => new Promise(r => {
+      mod = true; $('#stMT').textContent = t; $('#stMP').textContent = p; $('#stMB').textContent = btn || '확인';
+      $('#stModal .bx').classList.toggle('hot', !!hot); $('#stModal').classList.add('on');
       $('#stMB').onclick = () => { mod = false; $('#stModal').classList.remove('on'); r(); };
     });
     const roadHTML = (a, nw) => a.slice(-12).map((h, k, arr) => `<i class="${h === 'B' || h === '짝' ? 'e' : h === 'T' ? 't' : ''} ${nw && k === arr.length - 1 ? 'nw' : ''}">${h === 'P' ? '플' : h === 'B' ? '뱅' : h === 'T' ? '타' : h}</i>`).join('');
@@ -819,7 +836,7 @@ function siteLive(cfg){
     ['s-table', 's-slotbg', 's-ball', 'sym0', 'sym1', 'sym2', 'sym3', 'sym4', 'sym5'].forEach(n => { new Image().src = `img/${n}.jpg`; });
     const feedT = setInterval(() => {
       const c = $('#stChat'); if (!c) return;
-      const line = Math.random() < .4 ? `<b>${names[Math.random() * names.length | 0]}</b> 님 ${nf(((Math.random() * 180 | 0) + 12) * 10000)}원 환전 완료` : `<b>${names[Math.random() * names.length | 0]}</b> ${talk[Math.random() * talk.length | 0]}`;
+      const line = cfg.promo && Math.random() < .3 ? `<b>추천 수당</b> 내 코드 가입자 베팅으로 +${nf(((Math.random() * 30 | 0) + 6) * 100)}원 적립` : Math.random() < .4 ? `<b>${names[Math.random() * names.length | 0]}</b> 님 ${nf(((Math.random() * 180 | 0) + 12) * 10000)}원 환전 완료` : `<b>${names[Math.random() * names.length | 0]}</b> ${talk[Math.random() * talk.length | 0]}`;
       c.insertAdjacentHTML('beforeend', `<div>${line}</div>`);
       while (c.children.length > 3) c.firstChild.remove();
       $('#stOn').textContent = nf(2400 + (Math.random() * 180 | 0));
@@ -897,6 +914,7 @@ function siteLive(cfg){
       S.bets.push({ day:S.day, out: w ? 'W' : 'L', stake:amt, game }); sess.push([w ? 'W' : 'L', amt, delta, game]);
       bal(); showStake();
       await wait(600); busy = false;
+      if (S.site <= 0 && cfg.topup) { thud(); await modal(cfg.topup[0], cfg.topup[1], cfg.topup[2], true); }
       if (S.site <= 0 || n >= cfg.max || (!cfg.bust && limit() <= 0)) return finish();
       lock(false);
       if (!cfg.bust && n >= cfg.min) { if (cfg.wd === 'freeze') $('#stWd').classList.add('hot'); else $('#stOut').disabled = false; }
@@ -917,7 +935,7 @@ function siteLive(cfg){
       } else modal('환전 불가', '최소 환전 금액은 50,000원입니다.');
     };
     $('#stOut').onclick = () => { if (busy || mod) return; if (!done) return finish(); close(); };
-    function close(){ clearInterval(feedT); el.classList.remove('on'); el.innerHTML = ''; ovSync(); res(sess); }
+    function close(){ clearInterval(feedT); el.classList.remove('on'); el.innerHTML = ''; ovSync(); res({ b:sess, ms:Date.now() - t0 }); }
   });
 }
 
@@ -989,15 +1007,29 @@ async function routeA(){
   await need('mom');
   await say('mom', '엄마', 'p-dinner', { kind:'photo', alt:'차려 놓은 저녁상', d:700 });
   await say('mom', '엄마', '요즘 폰만 붙들고 있네. 무슨 일 있어?');
-  await choose('mom', '엄마가 요즘 무슨 일 있냐고 물었다', [
+  c = await choose('mom', '엄마가 요즘 무슨 일 있냐고 물었다', [
     { t:'아무 일 없어', g:'b', why:'첫 거짓말입니다. 도박 문제는 대부분 돈보다 거짓말이 먼저 불어납니다.' },
+    { t:'사실 서준이가 알려 준 사이트에 돈 넣었어', g:'g', why:'딴 돈이 화면에 있을 때 털어놓기가 가장 어렵습니다. 아직 크게 잃지 않았을 때 말하면 앞으로 잃을 돈이 통째로 사라집니다.' },
     { t:'그냥 게임해', g:'b', why:'반쯤 숨긴 대답도 거짓말입니다. 도박 문제는 대부분 돈보다 거짓말이 먼저 불어납니다.' },
   ]);
+  if (c === 1) {
+    S.flags.early = true;
+    await say('mom', '엄마', '...', { d:1500 });
+    await say('mom', '엄마', '무슨 사이트. 도박?');
+    await me('mom', '홀짝 같은 거. 만 원 넣었는데 지금은 좀 땄어');
+    await say('mom', '엄마', '땄다는 게 더 무서운 거야');
+    await say('mom', '엄마', '폰 들고 거실로 나와. 지금');
+    await narr('엄마는 한참 소리를 질렀다. 서준이 엄마한테 전화를 하겠다는 걸 겨우 말렸다.\n그날 밤 엄마 앞에서 아이디를 지우고 차단 앱을 깔았다. 화면 속 돈은 한 푼도 꺼내지 못했다.');
+    money({ site:-S.site });
+    await after30('A');
+    return end('A2');
+  }
   await say('mom', '엄마', '적당히 하고 일찍 자');
 
   await day(3, '잃는 날', '수요일, 새벽 1시', '오전 1:04', false);
   await narr('잠이 안 온다. 불을 끄고 이불 속에서 사이트를 켰다.\n오늘은 판돈을 올려 보기로 했다.');
   await site({ bust:true, max:99, wd:'rolling',
+    topup:['보유머니 0원', '지금 충전하면 «본전 회복 이벤트»로 20%를 더 드립니다.\n오늘 밤 2시까지만.\n\n충전 계좌  개인 명의 (박*호)\n최소 충전 10,000원', '충전하러 가기'],
     note:'보유머니 0원. 이틀 동안 쌓인 돈과 처음 넣은 만 원이 20분 만에 사라졌다.' });
   T('오전 1:31');
   await say('seo', '한서준', '안 자냐');
@@ -1011,10 +1043,12 @@ async function routeA(){
   ]);
   if (c === 1) {
     await say('seo', '한서준', 'ㅇㅇ 니 맘이지');
+    await after30('A');
     return end('A1');
   }
   money({ wallet:-70000, site:77000 }); S.put += 70000;
   await site({ bust:true, max:99, wd:'rolling',
+    topup:['잔액이 부족하신가요?', '제휴 급전 상담 24시간 운영\n학생도 서류 없이 5분 입금\n\n충전 즉시 본전 회복 보너스 20%', '상담 연결'],
     note:'보유머니 0원. 통장에는 6,000원이 남았다. 일주일 용돈이 사흘 만에 사라졌다.' });
 
   await day(4, '빌리는 날', '목요일, 하교 시간', '오후 4:48');
@@ -1031,6 +1065,7 @@ async function routeA(){
   await say('seo', '한서준', '돈 구할 데 있음');
   await need('seo');
   await say('seo', '한서준', '여기 톡해봐. 학생도 바로 빌려줌. 나도 씀');
+  await say('seo', '한서준', '아니면 니 코드 돌려. 니 코드로 가입한 애가 잃는 돈 10%가 니 수당임');
   await say('loan', '급전해결 김팀장', '한서준 학생 소개로 연락드립니다');
   await need('loan');
   await say('loan', '급전해결 김팀장', '10만원 3일 사용, 수고비 3만원입니다');
@@ -1039,8 +1074,10 @@ async function routeA(){
     { t:'김팀장에게 10만 원을 빌린다', g:'b', why:'대리입금은 불법 사금융입니다. 10만 원을 3일 쓰고 3만 원을 얹어 갚으면 연이율로 3,650%입니다. 법정 최고금리는 연 20%입니다. 학생증과 부모 연락처는 나중에 협박에 쓰입니다.' },
     { t:'엄마가 보낸 학원비 30만 원을 넣는다', g:'b', why:'쓰면 안 되는 돈에 손을 댔습니다. 도박 자금이 용돈에서 남의 돈으로 넘어가는 순간부터 숨겨야 할 일이 두 배가 됩니다.' },
     { t:'그만하고 엄마에게 사실대로 말한다', g:'g', why:'잃은 돈이 8만 원일 때 말했습니다. 말하는 것이 늦어질수록 금액도, 꺼내기 어려운 정도도 커집니다.' },
+    { t:'내 추천 코드를 단톡방에 돌린다', g:'b', why:'코드를 돌리는 순간 친구는 손님이 아니라 수당이 됩니다. 수당은 친구가 잃은 돈에서 나옵니다. 링크나 추천인 코드로 사람을 끌어들이면 도박을 돕거나 홍보한 것으로 처벌받을 수 있고, 대가를 받았다면 더 무겁게 봅니다.' },
   ], '본전 생각이 떠나지 않는 목요일');
-  if (c === 2) { await confessMom(false); return end('A2'); }
+  if (c === 2) { await confessMom(false); await after30('A'); return end('A2'); }
+  if (c === 3) { await promo(); return end('A5'); }
   if (c === 0) {
     S.flags.loan = true;
     await need('loan');
@@ -1175,9 +1212,97 @@ async function routeA(){
     await say('mom', '엄마', '왜 말을 안 했어');
     return end('A3');
   }
-  if (c === 2) { await confessMom(true); return end('A2'); }
+  if (c === 2) { await confessMom(true); await after30('A'); return end('A2'); }
   await confessTeacher();
+  await after30('A');
   return end('A2');
+}
+// 결말 8: 잃은 돈을 메꾸려고 내가 링크를 돌리는 길
+async function promo(){
+  S.flags.promo = true;
+  money({ wallet:-300000 });
+  await need('grp');
+  await me('grp', 'HM0927', { kind:'link' });
+  await me('grp', '이거 해봐. 내 코드로 가입하면 첫충 30% 더 줌');
+  await say('grp', '도윤', '나 그거 지웠다니까');
+  await say('grp', '민재', '오 코드 ㄱㅅ 바로 가입함');
+  await say('grp', '민재', '동생 친구들한테도 뿌림ㅋㅋ');
+  T('오후 9:14');
+  await say('hb', '지호', '형 민재 형한테 링크 받았어요');
+  await need('hb');
+  await say('hb', '지호', '형 코드로 가입하면 된다던데 이거 진짜 돼요?');
+  const c = await choose('hb', '1학년 지호가 내 코드로 가입해도 되냐고 물었다', [
+    { t:'어. 첫날은 무조건 따', g:'b', why:'내가 처음에 들었던 말을 그대로 했습니다. 첫날 따게 해 주는 것은 사이트가 짜 둔 미끼라는 것을 알면서도 수당 때문에 입을 다물었습니다.' },
+    { t:'하지 마. 나도 다 잃었어', g:'g', why:'늦었지만 한 사람은 막았습니다. 링크를 돌린 사람이 "하지 마"라고 말하는 것은 다른 누구의 말보다 무겁습니다.' },
+  ]);
+  if (c === 0) await say('hb', '지호', '오 감사요 형');
+  else { S.flags.warned = true; await say('hb', '지호', '헐 알겠어요'); await say('hb', '지호', '근데 민재 형은 벌써 많이 넣었다던데요'); }
+
+  await day(5, '수당', '금요일 밤', '오후 10:05');
+  S.promo = c === 0 ? 18400 : 9200;
+  await say('cs', 'ACE 고객센터', `추천 수당 정산 안내\n가입 ${c === 0 ? 3 : 2}명 · 수당 ${S.promo.toLocaleString('ko-KR')}원\n수당은 보유머니로 지급되며 환전 조건 300%가 적용됩니다`);
+  await need('cs');
+  money({ site:S.promo });
+  await narr('수당은 환전할 수 없었다. 보유머니로만 들어온다.\n다시 걸라는 뜻이다.');
+  await site({ floor:.4, min:3, max:8, wd:'rolling', promo:true,
+    note: b => `보유머니 ${won(b)}. 화면 아래로 수당 알림이 계속 올라온다. 누군가 잃을 때마다 울리는 소리다.` });
+
+  await day(6, '내 코드', '토요일 오후', '오후 3:12');
+  if (c === 0) {
+    await say('hb', '지호', '형');
+    await need('hb');
+    await say('hb', '지호', '저 엄마 카드로 40 넣었다가 다 잃었어요');
+    await say('hb', '지호', '첫날은 무조건 딴다면서요');
+    await say('hb', '지호', '엄마가 누가 알려 줬냐고 물어요');
+  }
+  await say('grp', '도윤', '민재 엄마 카드 50 쓴 거 걸려서 학교 난리남');
+  await need('grp');
+  await say('grp', '도윤', '민재 엄마가 누가 링크 돌렸는지 찾는대');
+  await say('grp', '민재', '미안 나 니 코드라고 말함');
+  T('오후 7:40');
+  await say('seo', '한서준', '야 니 코드 가입자 몇 명임');
+  await need('seo');
+  await say('seo', '한서준', '나 처음에 너 데려와서 수당 받았던 거 알지');
+  await say('seo', '한서준', '이제 너도 나랑 똑같음ㅋㅋ');
+
+  await day(7, '불려 간 날', '일요일 저녁', '오후 8:30');
+  await say('tch', '박선영 선생님', '내일 1교시 전에 상담실로 오렴');
+  await need('tch');
+  await say('tch', '박선영 선생님', '민재 어머님이 학교에 연락하셨어. 사이트 가입 기록에 네 추천 코드가 남아 있대');
+  await say('tch', '박선영 선생님', '경찰에서도 링크를 누가 돌렸는지 확인하고 있다고 하더라');
+  await say('tch', '박선영 선생님', '혼내려는 게 아니야. 너도 처음엔 링크를 받은 사람이었잖아. 내일 다 이야기하자');
+}
+// 30일 뒤: 끊은 다음에도 링크는 다시 온다
+async function after30(k){
+  if (k === 'A') {
+    await day(30, '다시 온 문자', '한 달 뒤 어느 밤', '오후 11:07');
+    await say('sms', '국제발신', '[국제발신]\n(광고) ACE 휴면 회원님 복귀 보너스 50%\n오늘 밤 12시까지. 아이디 그대로 접속 가능');
+    await need('sms');
+    const c = await narr('잊었다고 생각했는데 손가락이 먼저 링크 위로 간다.\n아이디도, 비밀번호도 그대로 기억난다.', [
+      { t:'번호를 차단하고 문자를 지운다', g:'g', why:'다시 하고 싶은 마음이 드는 것은 실패가 아닙니다. 그 순간을 알아채고 길을 막는 것이 끊는 방법입니다. 스팸 차단과 사이트 차단 앱이 도움이 됩니다.' },
+      { t:'복귀 보너스만 받고 바로 나온다', g:'b', why:'"보너스만"은 처음의 "만 원만"과 같은 말입니다. 복귀 보너스에도 환전 조건이 붙어 있어 받는 순간 다시 걸어야 합니다.' },
+      { t:'1336에 문자로 이런 마음이 든다고 보낸다', g:'g', why:'다시 하고 싶은 마음을 말로 꺼냈습니다. 상담은 다 끊은 사람만 하는 것이 아니라, 흔들릴 때 쓰라고 있는 것입니다.' },
+    ], '한 달 뒤, 복귀 보너스 문자');
+    if (c === 1) {
+      S.flags.relapse = true; S.put += 30000;
+      await narr('로그인하자 보너스 5만 원이 들어와 있었다. 환전하려면 300%를 걸어야 한다.\n그날 밤 3만 원을 더 넣었고, 또 잃었다.\n끊는 일은 한 번에 끝나지 않는다.');
+    } else if (c === 2) S.flags.texted = true;
+    return;
+  }
+  await day(30, '한 번만', '한 달 뒤 어느 밤', '오후 11:20');
+  await say('seo', '한서준', '자냐');
+  await need('seo');
+  await say('seo', '한서준', '상담은 계속 다님');
+  await say('seo', '한서준', '근데 오늘 복귀 보너스 50% 문자 옴');
+  await say('seo', '한서준', '한 번만 할까. 진짜 한 번만');
+  const c = await choose('seo', '상담을 다니던 서준이가 한 번만 다시 하고 싶다고 했다', [
+    { t:'그 마음 든 거, 상담 선생님한테 말해 봐', g:'g', why:'다시 하고 싶은 마음은 회복하는 동안 흔히 찾아옵니다. 혼내거나 겁주기보다 그 마음을 도와줄 사람에게 꺼내게 돕는 것이 좋습니다.' },
+    { t:'한 번 정도는 괜찮지 않냐', g:'b', why:'"한 번만"은 다시 시작할 때 가장 흔히 하는 말입니다. 회복 중인 친구에게 한 번은 처음과 같은 무게입니다.' },
+    { t:'(답하지 않는다)', say:null, g:'n', why:'부추기지 않은 것은 다행입니다. 다만 흔들리는 밤에 연락한 것은 붙잡아 달라는 뜻일 때가 많습니다.' },
+  ]);
+  if (c === 0) { await say('seo', '한서준', 'ㅇㅇ 내일 말해볼게'); await say('seo', '한서준', '문자 지웠다'); }
+  else if (c === 1) { S.flags.relapse = true; await say('seo', '한서준', '그치?'); await say('seo', '한서준', '...아니다. 이러다 또 그럼'); }
+  else S.flags.silent = true;
 }
 async function confessMom(late){
   T(late ? '오전 11:02' : '오후 5:20');
@@ -1189,7 +1314,11 @@ async function confessMom(late){
   if (S.debt > 0) await me('mom', `돈도 빌렸어. ${won(S.debt)} 갚으래`);
   if (!late) await me('mom', '학원비까지 넣을 뻔했어. 그래서 말하는 거야');
   await say('mom', '엄마', '...', { d:1600 });
-  await say('mom', '엄마', '지금 어디야. 집으로 와');
+  await say('mom', '엄마', '너 지금 장난하는 거 아니지');
+  await say('mom', '엄마', '얼마나. 언제부터');
+  await say('mom', '엄마', '지금 어디야. 당장 집으로 와');
+  await narr('집에 들어가자 엄마는 한참 말이 없다가 소리를 질렀다. 폰은 엄마 손으로 넘어갔다.\n저녁이 되어서야 식탁에 마주 앉았다.');
+  await say('mom', '엄마', '아까는 소리 질러서 미안하다');
   await say('mom', '엄마', '혼나는 건 나중이고 일단 같이 해결하자');
   if (late) {
     await day(7, '같이 간 날', '일요일 오후', '오후 3:30');
@@ -1325,6 +1454,7 @@ async function routeB(){
     await need('seo');
     await say('seo', '한서준', '상담 다녀옴. 폰에 차단 앱 깔았다');
     await say('seo', '한서준', '그때 같이 가줘서 고맙다');
+    await after30('B');
     return end('B1');
   }
   if (c === 1) {
@@ -1357,7 +1487,10 @@ const ENDS = {
     d:'나는 도박을 하지 않았고 범죄에도 끼지 않았다.\n하지만 서준이의 자리는 비었고, 무슨 일이 있었는지 아는 어른은 끝내 없었다.\n\n직접 돕기 어려울 때는 담임이나 상담교사에게 알리는 것만으로도 길이 생긴다.' },
   B3:{ t:'통장을 빌려준 친구', k:'결말 7', img:'e-police', tone:'b', order:7,
     d:'도박은 한 판도 하지 않았다. 친구를 돕는다고 생각했다.\n그런데 조사를 받는 사람은 통장 주인인 나다.\n\n통장과 카드를 빌려주는 것은 5년 이하 징역 또는 3천만 원 이하 벌금에 해당한다.' },
+  A5:{ t:'링크를 돌린 사람', k:'결말 8', img:'e-promo', tone:'b', order:8,
+    d:'잃은 돈을 메꾸려고 내 코드를 돌렸다.\n수당으로 들어온 돈은 2만 원이 안 됐고, 그마저 꺼낼 수 없었다.\n그 수당은 친구와 후배가 잃은 돈에서 나왔다.\n\n월요일에 처음 링크를 받았던 내가, 일요일에는 서준이가 되어 있었다.' },
 };
+const NE = Object.keys(ENDS).length;
 const API = 'https://script.google.com/macros/s/AKfycbwVTCQ-sSk13MpNOj39jREqWNGNQci70sSrFgoSlI2JPhu_QbevuJdxIK9uC9AJ6BPUUg/exec';
 const CLS = (() => {   // 반 코드: 주소 끝의 ?c=코드
   try {
@@ -1370,7 +1503,8 @@ const MUSIC = 'audio/ending.mp3';   // 엔딩 음악 파일 경로(비어 있으
 function epi(id){
   const f = S.flags, L = [];
   if (id === 'A1') L.push('통장에는 76,000원이 남았다. 서준이는 그 뒤로도 몇 번 더 링크를 보냈다.');
-  if (id === 'A2') {
+  if (id === 'A2' && f.early) L.push('잃은 돈은 처음 넣은 만 원뿐이었다. 딴 돈이 화면에 떠 있을 때 그만두는 것이 가장 어렵다는 말을 나중에 상담 선생님께 들었다.');
+  else if (id === 'A2') {
     if (!f.loan && !f.tuition) L.push('빚은 없었다. 잃은 8만 원은 용돈에서 나눠 메꾸기로 했고, 학원비는 그날 저녁 엄마와 같이 가서 냈다.');
     else {
       if (f.tuition) L.push('없어진 학원비는 부모님이 다시 냈다. 용돈에서 조금씩 갚기로 했다.');
@@ -1382,6 +1516,13 @@ function epi(id){
   if (id === 'A4') L.push('내 이름으로 된 계좌가 모두 묶였다. 내 통장으로 지나간 돈의 주인이 누구였는지는 경찰서에서 처음 들었다.');
   if (id === 'B1') L.push(f.lent ? '빌려준 5만 원은 서준이가 아르바이트를 해서 두 달 뒤에 갚았다.' : '서준이는 한 달 뒤 단톡방에 다시 들어왔다. 인증 사진은 더 올라오지 않았다.');
   if (id === 'B2') L.push(f.exposed ? '단톡방에 올린 글은 지웠지만 캡처는 이미 다른 반까지 돌았다.' : (f.lent ? '빌려준 5만 원은 돌려받지 못했다.' : '서준이에게 마지막으로 온 메시지는 그대로 남아 있다.'));
+  if (id === 'A5') L.push(f.warned ? '지호는 내 말을 듣고 가입하지 않았다. 민재는 엄마 카드로 넣은 50만 원을 잃었고, 내 코드가 남은 가입 기록은 경찰로 넘어갔다.' : '지호는 엄마 카드로 40만 원을, 민재는 50만 원을 잃었다. 내 코드가 남은 가입 기록은 경찰로 넘어갔고, 나는 링크를 돌린 사람으로 상담실에 불려 갔다.');
+  if (S.day === 30 || f.relapse || f.texted || f.silent) {
+    if (id === 'B1') L.push(f.relapse ? '한 달 뒤 "한 번만 할까"라는 서준이 말에 맞장구를 쳤다. 서준이가 먼저 멈췄다. 회복 중인 친구 옆에서는 말 한마디도 무겁다.' : f.silent ? '한 달 뒤 서준이가 "한 번만 할까"라고 보냈을 때 답하지 못했다. 다음 날 서준이는 상담 선생님께 그 이야기를 했다고 했다.' : '한 달 뒤 서준이가 흔들렸을 때 상담 선생님께 말해 보라고 했다. 서준이는 그 문자를 지웠다.');
+    else if (f.relapse) L.push(`한 달 뒤 복귀 보너스 문자에 다시 로그인했고 3만 원을 더 잃었다. ${id === 'A1' ? '다음 날 아침 처음으로 1336에 문자를 보냈다.' : '다음 날 그 일까지 털어놓았다.'} 끊는 것은 한 번 결심으로 끝나지 않고, 흔들릴 때마다 다시 고르는 일이다.`);
+    else if (f.texted) L.push('한 달 뒤 다시 하고 싶어진 밤, 1336에 문자를 보냈다. 상담사는 그런 마음이 드는 게 당연하다고, 그 밤을 넘긴 것이 중요하다고 답했다.');
+    else L.push('한 달 뒤 복귀 보너스 문자가 왔다. 번호를 차단했다. 그 뒤로도 비슷한 문자는 번호를 바꿔 가며 몇 번 더 왔다.');
+  }
   if (id === 'B3') L.push('서준이가 나눠 주겠다던 돈은 오지 않았다. 조사가 끝날 때까지 내 이름으로 된 계좌는 쓸 수 없었다.');
   return L.join('\n');
 }
@@ -1390,6 +1531,10 @@ const QUIZ = [
     ex:'맞힐 확률이 절반이어도 돌려받는 돈이 2배가 안 되기 때문에, 한 판마다 평균 250원씩 사라집니다. 오래 할수록 잃는 쪽으로 가까워집니다.' },
   { t:'친구가 "통장이랑 체크카드 하루만 빌려주면 30만 원 준대"라고 합니다.', o:['하루뿐이니 괜찮다', '내가 직접 쓰는 것이 아니니 책임이 없다', '대가를 받고 빌려주면 처벌받고, 통장은 범죄에 쓰인다'], a:2,
     ex:'전자금융거래법 위반으로 5년 이하 징역 또는 3천만 원 이하 벌금입니다. 빌려준 통장은 사기 피해금을 받는 데 쓰이고 조사는 통장 주인이 받습니다.' },
+  { t:'바카라에서 뱅커가 네 번 연달아 나왔습니다. 다음 판은?', o:['뱅커가 또 나올 가능성이 크다', '이제 플레이어가 나올 차례다', '앞 판과 상관없다. 불법 사이트라면 운영자가 정한다'], a:2,
+    ex:'앞 판 결과는 다음 판에 아무 영향을 주지 않습니다. 화면 위의 본매(지난 결과 표)는 흐름이 있는 것처럼 보이게 해서 더 걸게 만드는 장치입니다.' },
+  { t:'슬롯에서 같은 그림 두 개가 나오고 마지막 하나만 어긋났습니다.', o:['거의 맞힌 것이니 곧 터진다', '그냥 진 것이다. 아깝다고 느끼게 만든 화면이다', '운이 좋아지고 있다는 신호다'], a:1,
+    ex:'두 개가 맞고 하나가 빗나가는 장면은 일부러 자주 보여 줍니다. 진 판인데도 거의 이긴 것처럼 느껴져 한 번 더 누르게 됩니다.' },
   { t:'친구가 대리입금 빚을 털어놓으며 비밀로 해 달라고 합니다. 가장 도움이 되는 것은?', o:['끝까지 비밀을 지켜 준다', '갚을 돈을 빌려준다', '믿을 만한 어른이나 1336에 같이 연결한다'], a:2,
     ex:'불법 독촉과 협박은 어른이 끼어들어야 끊깁니다. 빌려준 돈은 판돈이 되기 쉽고, 비밀은 친구를 혼자 두게 됩니다.' },
 ];
@@ -1407,10 +1552,11 @@ async function end(id){
     <div class="dev"><b>도윤</b><p>5만 원을 잃은 날 사이트를 지웠다. 한 번도 딴 적이 없어서 미련이 없었다고 했다.</p></div>
     <div class="dev"><b>민재</b><p>첫 주에 20만 원을 땄다. 그 기억 때문에 셋 중 가장 오래 했고, 엄마 카드에 손을 댔다가 들켰다.</p></div>
     <div class="dev"><b>서준</b><p>${seoLine}</p></div></div></div>`;
-  const quizHTML = `<div class="sec"><h3>확인 문제</h3><h4>세 문제를 풀면 수료 화면이 나옵니다</h4><div class="box quiz" id="quiz">${QUIZ.map((q, i) => `<div class="qq" data-q="${i}"><p class="t">${i + 1}. ${esc(q.t)}</p>${q.o.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}<p class="ex">${esc(q.ex)}</p></div>`).join('')}</div>
+  const quizHTML = `<div class="sec"><h3>확인 문제</h3><h4>${QUIZ.length}문제를 풀면 수료 화면이 나옵니다</h4><div class="box quiz" id="quiz">${QUIZ.map((q, i) => `<div class="qq" data-q="${i}"><p class="t">${i + 1}. ${esc(q.t)}</p>${q.o.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}<p class="ex">${esc(q.ex)}</p></div>`).join('')}</div>
     <div class="cert" id="cert"><h5>7일의 톡 수료</h5><dl><dt>날짜</dt><dd>${new Date().toLocaleDateString('ko-KR')}</dd><dt>내가 본 결말</dt><dd>${E.k} · ${esc(E.t)}</dd><dt>확인 문제</dt><dd id="certScore"></dd></dl>
     <input id="certName" placeholder="학번과 이름" maxlength="20" aria-label="학번과 이름"><p>이름은 이 화면에만 표시되고 어디에도 저장하거나 보내지 않습니다. 화면을 캡처해 제출하세요.</p></div></div>`;
   const GN = { bac:'바카라', slot:'슬롯', oe:'홀짝' };
+  function fmtT(ms){ const t = Math.max(1, Math.round(ms / 1000)), m = Math.floor(t / 60); return (m ? m + '분 ' : '') + (t % 60) + '초'; }
   const betHTML = S.bets.length ? `
     <div class="sec"><h3>사이트 기록</h3><h4>${S.bets.length}판의 승률은 운영자가 날마다 정해 두었습니다</h4>
     <div class="box"><p style="font-size:14px">바카라를 하든 슬롯을 돌리든, 어디에 걸든 상관없었습니다. 이 사이트는 아래 표대로 이길 확률을 걸어 두었고, 내가 고른 것은 결과에 아무 영향을 주지 못했습니다.</p>
@@ -1423,14 +1569,15 @@ async function end(id){
     <p style="font-size:14px;margin-top:8px">실제 불법 사이트는 누구의 감독도 받지 않습니다. 결과를 바꾸거나 환전을 거부해도 이용자는 따질 곳이 없고, 신고하려면 자신이 불법 도박을 했다는 사실부터 밝혀야 합니다. 조작이 전혀 없는 정식 카지노의 바카라도 걸 때마다 평균 1% 남짓씩 잃도록 만들어져 있어서, 오래 할수록 잃는 쪽으로 가까워집니다.</p></div></div>` : '';
   $('#end').innerHTML = `
     <div class="e-hero"><div class="bgimg" style="background-image:url(img/${E.img}.jpg)"></div><div class="shade"></div>
-      <div class="in"><span class="tag-ai">AI 재현 사진</span><div class="k">${E.k} / 7</div><h2>${esc(E.t)}</h2><p>${esc(E.d)}</p></div></div>
+      <div class="in"><span class="tag-ai">AI 재현 사진</span><div class="k">${E.k} / ${NE}</div><h2>${esc(E.t)}</h2><p>${esc(E.d)}</p></div></div>
     <div class="e-body">
       <div class="sec"><h3>일주일 결산</h3>
         <div class="nums"><div><small>${A ? '사이트에 넣은 돈' : '빌려준 돈'}</small><b class="${lost ? 'bad' : ''}">${won(lost)}</b></div><div><small>돌려받은 돈</small><b>0원</b></div>${
-          A ? `<div><small>${id === 'A2' && S.debt ? '요구받은 돈(신고함)' : '남은 빚'}</small><b class="${S.debt ? 'bad' : ''}">${won(S.debt)}</b></div>`
-            : `<div><small>서준이의 빚</small><b class="bad">40만 원+</b></div>`}</div></div>
+          id === 'A5' ? `<div><small>받은 수당(환전 불가)</small><b>${won(S.promo)}</b></div>`
+          : A ? `<div><small>${id === 'A2' && S.debt ? '요구받은 돈(신고함)' : '남은 빚'}</small><b class="${S.debt ? 'bad' : ''}">${won(S.debt)}</b></div>`
+            : `<div><small>서준이의 빚</small><b class="bad">40만 원+</b></div>`}</div>${S.bets.length ? `<p class="tline">사이트에 머문 시간 <b>${fmtT(S.siteMs)}</b> · 베팅 <b>${S.bets.length}번</b>. 돈과 함께 그만큼의 잠과 수업 시간도 사이트에 넣었다.</p>` : ''}</div>
       <div class="sec"><h3>그 뒤</h3><div class="box"><p class="epi" style="margin-top:0">${esc(epi(id))}</p></div></div>
-      <div class="sec"><h3>내 선택 돌아보기</h3><div class="box">${S.picks.map(p => `<div class="pick"><div class="q">DAY ${p.day} · ${esc(p.q)}</div><div class="a"><span class="chip ${gl[p.g][0]}">${gl[p.g][1]}</span><span>${esc(p.a)}</span></div><div class="w">${esc(p.why)}</div></div>`).join('')}</div></div>
+      <div class="sec"><h3>내 선택 돌아보기</h3><div class="box">${S.picks.map((p, i) => `<div class="pick"><div class="q">${p.day > 7 ? p.day + '일 뒤' : 'DAY ' + p.day} · ${esc(p.q)}</div><div class="a"><span class="chip ${gl[p.g][0]}">${gl[p.g][1]}</span><span>${esc(p.a)}</span></div><div class="w">${esc(p.why)}</div><button class="jp" data-j="${i}">이 갈림길부터 다시 고르기</button></div>`).join('')}</div></div>
       ${othersHTML}
       ${betHTML}
       <div class="sec aside"><h3>도움 받을 곳</h3><h4>본인 일이 아니어도, 친구 일로도 연락할 수 있습니다</h4><div class="box">
@@ -1448,7 +1595,7 @@ async function end(id){
         <div class="stat"><b>54.0%</b><p>청소년 절반 이상이 도박 광고를 본 적이 있습니다. 배너·팝업 38.7%, 문자 33.6%, SNS 19.3%.</p></div>
       </div>
       <p class="src">한국도박문제예방치유원 「2025년 청소년 도박 실태조사」(전국 633개교 13,481명, 2025년 12월 발표) · 서울시 청소년 대리입금 집중 수사 발표(2025년 10월) · 형법 제246조, 전자금융거래법, 대부업법(2025년 7월 22일 개정 시행)</p></div>
-      <div class="sec"><h3>이야기 속 장치</h3><details class="fold"><summary>우연처럼 보였던 일 7가지<span class="o">펼치기</span><span class="c">접기</span></summary><div class="in">
+      <div class="sec"><h3>이야기 속 장치</h3><details class="fold"><summary>우연처럼 보였던 일 13가지<span class="o">펼치기</span><span class="c">접기</span></summary><div class="in">
         <div class="dev"><b>수익 인증과 추천 코드</b><p>딴 날의 화면만 올라오고 잃은 날은 올라오지 않습니다. 추천 코드로 가입시킨 사람은 수당을 받기 때문에 친구가 홍보를 맡게 됩니다.</p></div>
         <div class="dev"><b>첫 충전 보너스</b><p>보너스를 받는 순간 "합계의 300%를 베팅해야 환전" 같은 조건이 붙습니다. 돈을 더 주는 장치가 아니라 못 나가게 묶는 장치입니다.</p></div>
         <div class="dev"><b>처음에 따는 경험</b><p>처음 며칠 딴 기억이 "나는 된다"는 믿음을 만듭니다. 그 뒤에 잃은 돈은 실력이 아니라 운이 나빴던 탓으로 돌리게 됩니다.</p></div>
@@ -1456,6 +1603,12 @@ async function end(id){
         <div class="dev"><b>환전 보류와 보증금</b><p>큰돈을 따면 "비정상 베팅"을 이유로 계정을 묶고 해제 비용을 요구합니다. 돈을 넣으면 또 다른 비용이 생기고, 마지막에는 연락이 끊깁니다.</p></div>
         <div class="dev"><b>대리입금</b><p>수고비는 원금의 20~30%, 지각비는 시간당 1천~1만 원 수준입니다. 10만 원을 3일 쓰고 3만 원을 더 갚으면 연이율 3,650%입니다. 받아 둔 학생증과 부모 연락처는 독촉에 씁니다.</p></div>
         <div class="dev"><b>통장 대여</b><p>빚에 몰린 사람에게 마지막으로 오는 제안입니다. 빌려준 통장은 사기와 도박 자금 세탁에 쓰이고 책임은 명의자가 집니다.</p></div>
+        <div class="dev"><b>가짜 채팅과 환전 알림</b><p>화면 아래로 «방금 30 먹음», «120만 원 환전 완료»가 쉬지 않고 올라옵니다. 접속자 수와 함께 사이트가 지어낸 숫자입니다. 다들 따는데 나만 잃는 것처럼 느끼게 만듭니다.</p></div>
+        <div class="dev"><b>라이브 딜러와 본매</b><p>사람이 직접 카드를 돌리는 화면은 조작이 없을 것 같은 믿음을 줍니다. 지난 결과를 줄 세운 표는 «흐름»이 있는 것처럼 보이게 하지만 다음 판과는 아무 상관이 없습니다.</p></div>
+        <div class="dev"><b>아깝게 빗나감</b><p>슬롯에서 두 개가 맞고 하나가 어긋나는 장면을 일부러 자주 보여 줍니다. 진 판인데도 거의 이겼다고 느껴 한 번 더 누르게 됩니다.</p></div>
+        <div class="dev"><b>잔액 0원일 때 뜨는 충전 창</b><p>돈이 떨어진 바로 그 순간 «본전 회복 보너스»와 «급전 상담»을 띄웁니다. 가장 후회하고 가장 되찾고 싶은 때를 노립니다.</p></div>
+        <div class="dev"><b>추천 수당</b><p>내 코드로 가입한 사람이 잃을수록 수당이 쌓입니다. 수당은 대개 환전되지 않고 보유머니로만 들어와 다시 걸게 만듭니다. 링크를 돌리면 도박을 돕거나 홍보한 것으로 처벌받을 수 있습니다.</p></div>
+        <div class="dev"><b>복귀 보너스</b><p>끊고 한참 지난 뒤에도 «휴면 회원 복귀 보너스» 문자가 옵니다. 다시 하고 싶은 마음은 흔한 일이고, 그때 차단하고 상담을 이용하면 됩니다.</p></div>
       </div></details></div>
       <div class="sec"><h3>법은 이렇게 봅니다</h3><details class="fold"><summary>도박·통장 대여·대리입금<span class="o">펼치기</span><span class="c">접기</span></summary><div class="in">
         <div class="dev"><b>도박을 한 사람</b><p>만 14세 이상이면 청소년도 처벌 대상이고, 그보다 어려도 소년법에 따른 보호처분을 받을 수 있습니다. 형법상 도박은 1천만 원 이하 벌금, 불법 스포츠 도박은 이용만 해도 5년 이하 징역 또는 5천만 원 이하 벌금입니다.</p></div>
@@ -1463,12 +1616,22 @@ async function end(id){
         <div class="dev"><b>대리입금으로 돈을 빌린 사람</b><p>법정 최고금리는 연 20%입니다. 2025년 7월 22일부터 등록하지 않은 업자와 맺은 이자 약정은 무효이고, 연 60%를 넘는 계약은 원금과 이자 모두 무효입니다. 빌린 쪽은 신고해도 됩니다.</p></div>
       </div></details></div>
       ${quizHTML}
-      <div class="sec"><h3>결말 모으기 ${col.length} / 7</h3><div class="ends">${Object.keys(ENDS).map(k => col.includes(k) ? `<div><small>${ENDS[k].k}</small>${esc(ENDS[k].t)}</div>` : `<div class="no"><small>${ENDS[k].k}</small>아직 보지 못함</div>`).join('')}</div></div>
+      <div class="sec"><h3>결말 모으기 ${col.length} / ${NE}</h3><div class="ends">${Object.keys(ENDS).map(k => col.includes(k) ? `<div><small>${ENDS[k].k}</small>${esc(ENDS[k].t)}</div>` : `<div class="no"><small>${ENDS[k].k}</small>아직 보지 못함</div>`).join('')}</div></div>
       <p class="src" id="clsSt"></p>
       <button class="btn pri" onclick="location.reload()">다른 선택으로 다시 하기</button>
       <p class="src" style="text-align:center">등장하는 사람·사이트·계좌는 모두 지어낸 것이며, 사진은 AI로 재현한 장면입니다.</p>
     </div>`;
   $('#game').classList.remove('on'); $('#end').classList.add('on'); window.scrollTo(0, 0);
+  // 갈림길부터 다시: 그 선택 직전까지의 기록만 남기고 이어하기로 연다
+  const LOGc = LOG.slice();
+  $('#end').onclick = e => {
+    const b = e.target.closest('.jp'); if (!b) return;
+    let k = +b.dataset.j, idx = -1;
+    for (let q = 0; q < LOGc.length; q++) if (LOGc[q].t === 'c' && k-- === 0) { idx = q; break; }
+    if (idx < 0) return;
+    try { localStorage.setItem('tok7.save', JSON.stringify({ v:4, log:LOGc.slice(0, idx) })); sessionStorage.setItem('tok7.jump', '1'); } catch (x) {}
+    location.reload();
+  };
   // 확인 문제
   let right = 0, doneQ = 0;
   $('#quiz').onclick = e => {
@@ -1507,9 +1670,11 @@ function startGame(resume){
 }
 (function init(){
   const n = getCol().length;
-  $('#colInfo').textContent = [CLS ? `반 코드 ${CLS}` : '', n ? `지금까지 본 결말 ${n} / 7` : ''].filter(Boolean).join(' · ');
+  $('#colInfo').textContent = [CLS ? `반 코드 ${CLS}` : '', n ? `지금까지 본 결말 ${n} / ${NE}` : ''].filter(Boolean).join(' · ');
+  let jump = false; try { jump = !!sessionStorage.getItem('tok7.jump'); sessionStorage.removeItem('tok7.jump'); } catch (e) {}
+  if (jump && !loadLog()) { $('#btnStart').textContent = '처음 갈림길부터 하기'; }
   if (loadLog()) {
-    $('#btnStart').textContent = '이어서 하기';
+    $('#btnStart').textContent = jump ? '고른 갈림길부터 하기' : '이어서 하기';
     $('#btnNew').hidden = false;
     $('#btnStart').onclick = () => startGame(true);
     $('#btnNew').onclick = () => startGame(false);

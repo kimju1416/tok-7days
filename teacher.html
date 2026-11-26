@@ -72,7 +72,7 @@ details .in{padding:0 16px 16px}
 <div class="bar"><b>7일의 톡 · 선생님용 안내</b><a href="./">게임 열기</a></div>
 <main>
   <h1>도박 예방 시나리오 게임 「7일의 톡」 수업 안내</h1>
-  <p class="lead">학생이 폰 메신저 화면에서 일곱 날 동안 답장을 직접 고르는 게임입니다. 한 번 하는 데 10분 안팎이고 결말은 7가지입니다. 중·고등학생 대상입니다.</p>
+  <p class="lead">학생이 폰 메신저 화면에서 일곱 날 동안 답장을 직접 고르는 게임입니다. 한 번 하는 데 10분 안팎이고 결말은 8가지입니다. 중·고등학생 대상입니다.</p>
 
   <section>
     <h2>반 결과 모으기</h2>
@@ -121,18 +121,19 @@ details .in{padding:0 16px 16px}
 
   <section>
     <h2>결말과 갈림길 (학생에게 미리 보여 주지 마세요)</h2>
-    <details><summary>결말 7가지 펼치기<span>스포일러</span></summary><div class="in">
+    <details><summary>결말 8가지 펼치기<span>스포일러</span></summary><div class="in">
       <table>
         <tr><th>결말</th><th>도착하는 길</th></tr>
         <tr><td>1. 만 원에서 멈춘 사람 <span class="tag g">좋음</span></td><td>가입은 했지만 3일째 다 잃은 밤에 그만둠</td></tr>
-        <tr><td>2. 털어놓은 사람 <span class="tag g">좋음</span></td><td>4일째 또는 6일째에 엄마나 담임에게 사실대로 말함</td></tr>
+        <tr><td>2. 털어놓은 사람 <span class="tag g">좋음</span></td><td>2일째·4일째·6일째 가운데 한 번 엄마나 담임에게 사실대로 말함</td></tr>
         <tr><td>3. 끝까지 숨긴 사람 <span class="tag b">나쁨</span></td><td>6일째에 아무에게도 말하지 않음. 독촉 전화나 학원 연락으로 부모가 먼저 알게 됨</td></tr>
         <tr><td>4. 통장을 넘긴 사람 <span class="tag b">나쁨</span></td><td>6일째에 통장·카드를 빌려주고 30만 원을 받음</td></tr>
         <tr><td>5. 같이 가 준 친구 <span class="tag g">좋음</span></td><td>링크를 두 번 거절하고, 서준이의 통장 부탁을 거절하며 선생님에게 같이 가자고 함</td></tr>
         <tr><td>6. 지켜본 친구 <span class="tag n">아쉬움</span></td><td>거절만 하고 연락을 끊거나, 단톡방에 폭로한 경우</td></tr>
         <tr><td>7. 통장을 빌려준 친구 <span class="tag b">나쁨</span></td><td>도박은 하지 않았지만 서준이에게 통장을 빌려줌</td></tr>
+        <tr><td>8. 링크를 돌린 사람 <span class="tag b">나쁨</span></td><td>4일째 잃은 돈을 메꾸려고 내 추천 코드를 단톡방에 돌림. 친구와 후배가 잃고 내가 불려 감</td></tr>
       </table>
-      <p class="note">극 중 사이트에서는 바카라·슬롯·홀짝을 골라 금액을 직접 겁니다. 승패는 학생이 무엇을 고르든 운영자가 날마다 걸어 둔 승률(1일째 72%, 2일째 68%, 3일째 25%에서 0%, 4일째 45%, 5일째 90%)로 정해지고, 엔딩의 «사이트 기록»에서 이 표를 공개합니다. 실제 돈은 오가지 않습니다.</p>
+      <p class="note">극 중 사이트에서는 바카라·슬롯·홀짝을 골라 금액을 직접 겁니다. 승패는 학생이 무엇을 고르든 운영자가 날마다 걸어 둔 승률(1일째 72%, 2일째 68%, 3일째 25%에서 0%, 4일째 45%, 5일째 90%)로 정해지고, 엔딩의 «사이트 기록»에서 이 표를 공개합니다. 돈이 바닥나면 충전 창이 뜨고, 결말 1·2·5에는 «30일 뒤» 복귀 보너스 문자가 와서 한 번 더 고릅니다. 엔딩의 «내 선택 돌아보기»에서 원하는 갈림길부터 다시 할 수 있습니다. 실제 돈은 오가지 않습니다.</p>
     </div></details>
   </section>
 
@@ -169,7 +170,7 @@ const API = 'https://script.google.com/macros/s/AKfycbwVTCQ-sSk13MpNOj39jREqWNGN
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RE = /^[A-Za-z0-9가-힣-]{2,20}$/;
-const ENDS = { A1:'1. 만 원에서 멈춘 사람', A2:'2. 털어놓은 사람', A3:'3. 끝까지 숨긴 사람', A4:'4. 통장을 넘긴 사람', B1:'5. 같이 가 준 친구', B2:'6. 지켜본 친구', B3:'7. 통장을 빌려준 친구' };
+const ENDS = { A1:'1. 만 원에서 멈춘 사람', A2:'2. 털어놓은 사람', A3:'3. 끝까지 숨긴 사람', A4:'4. 통장을 넘긴 사람', B1:'5. 같이 가 준 친구', B2:'6. 지켜본 친구', B3:'7. 통장을 빌려준 친구', A5:'8. 링크를 돌린 사람' };
 const base = location.href.replace(/teacher\.html.*$/, '');
 function code(){
   const c = $('#code').value.trim();
