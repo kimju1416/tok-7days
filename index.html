@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>7일의 톡 — 도박 예방 시나리오 게임</title>
+<meta name="description" content="월요일 밤, 친구가 링크 하나를 보냈습니다. 일곱 날 동안 답장을 직접 고르는 도박 예방 시나리오 게임.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7일의 톡">
+<meta property="og:description" content="월요일 밤, 친구가 링크 하나를 보냈습니다. 답장은 직접 고릅니다. 약 10분, 결말 7가지.">
+<meta property="og:image" content="https://kimju1416.github.io/tok-7days/img/og.jpg">
+<meta property="og:url" content="https://kimju1416.github.io/tok-7days/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E05A1E'/%3E%3Ctext x='32' y='47' font-size='42' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E7%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -245,6 +253,40 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ends div.no{color:#A39384;background:transparent;border-style:dashed}
 .ends div small{display:block;font-size:11px;font-weight:600;color:var(--sub)}
 .e-body .btn{margin-top:28px}
+.m .ph{display:block;width:190px;height:190px;object-fit:cover;border-radius:14px;background:#dfe5ea}
+.m .rd{display:block;color:#9a7800;font-weight:700;font-size:11px;text-align:right}
+.rhead .ttl em{display:block;font-style:normal;font-size:11px;font-weight:500;color:#4c5963;line-height:1.15}
+#lock{z-index:45;flex-direction:column;align-items:center;color:#fff;background:#10141c url(img/lock.jpg) center/cover;padding:52px 14px 22px}
+#lock::before{content:"";position:absolute;inset:0;background:rgba(10,12,18,.32)}
+#lock>*{position:relative}
+.lk-d{font-size:15px;font-weight:600;opacity:.92;text-align:center}
+.lk-t{font-size:68px;font-weight:300;line-height:1.1;letter-spacing:-.02em;margin-top:2px}
+.lk-n{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden}
+.lk-c{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(246,246,246,.9);color:#1b1b1b;border-radius:14px;padding:10px 12px;animation:in .25s ease-out;min-height:56px}
+.lk-c .mid{min-width:0;flex:1}
+.lk-c b{display:block;font-size:13px}
+.lk-c .tx{display:block;font-size:13px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-h{font-size:13px;opacity:.85;margin-top:12px}
+.hud .c.tick .v{animation:tk .5s ease-in-out}
+@keyframes tk{50%{transform:scale(1.14)}}
+.epi{font-size:15px;white-space:pre-wrap;margin-top:12px;color:#5b4c3e}
+.quiz .qq{padding:16px 0;border-bottom:1px solid var(--bd)}
+.quiz .qq:first-child{padding-top:0}.quiz .qq:last-child{border:0;padding-bottom:0}
+.quiz .t{font-weight:700;margin-bottom:10px}
+.quiz button{display:block;width:100%;text-align:left;min-height:46px;padding:10px 14px;border:1px solid var(--bd);border-radius:10px;background:#fff;margin-bottom:6px;font-size:15px;line-height:1.4}
+.quiz button.r{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:700}
+.quiz button.w{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.quiz .ex{font-size:14px;color:#5b4c3e;margin-top:8px;display:none}
+.quiz .qq.done .ex{display:block}
+.cert{border:1px solid var(--tx);border-radius:14px;padding:20px;background:#fff;margin-top:16px;display:none}
+.cert.on{display:block}
+.cert h5{font-size:20px;font-weight:800}
+.cert dl{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;margin-top:12px;font-size:15px}
+.cert dt{color:#6F6052;font-weight:600;font-size:13px;padding-top:2px}
+.cert input{width:100%;height:48px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:inherit;margin-top:14px}
+.cert input:focus{outline:0;border-color:var(--pt);box-shadow:0 0 0 3px rgba(224,90,30,.12)}
+.cert p{font-size:13px;color:#6F6052;margin-top:8px}
+.tlink{display:block;text-align:center;font-size:13px;color:rgba(255,255,255,.75);margin-top:10px;padding:8px}
 #msgs,#rooms,.st-body,#narr .bx{scrollbar-width:none}
 #msgs::-webkit-scrollbar,#rooms::-webkit-scrollbar,.st-body::-webkit-scrollbar,#narr .bx::-webkit-scrollbar{display:none}
 details.fold{background:#fff;border:1px solid var(--bd);border-radius:14px}
@@ -312,6 +354,7 @@ details.fold .in{padding:0 16px 16px}
     <button class="btn pri" id="btnStart">시작</button>
     <button class="btn" id="btnNew" hidden>처음부터 다시</button>
     <p class="col" id="colInfo"></p>
+    <a class="tlink" href="teacher.html">선생님용 안내 · 반 결과 보기</a>
   </div>
 </section>
 
@@ -340,6 +383,7 @@ details.fold .in{padding:0 16px 16px}
         <div id="bottom"></div>
       </div>
       <button id="banner"></button>
+      <div id="lock" class="ovl"></div>
       <div id="site" class="ovl"></div>
       <div id="narr" class="ovl"></div>
       <div id="dayc" class="ovl"></div>
@@ -392,23 +436,29 @@ function take(t){
 }
 function endReplay(){ if (!replay) return; replay = null; hud(); showList(); }
 function ovSync(){
-  const any = ['#site', '#narr', '#dayc'].some(q => $(q).classList.contains('on'));
+  const any = ['#site', '#narr', '#dayc', '#lock'].some(q => $(q).classList.contains('on'));
   ['#vList', '#vRoom', '#banner'].forEach(q => { $(q).inert = any; });
 }
 
 /* ---------- 소리 ---------- */
-function beep(f = 880, d = .09){
+function beep(f = 880, d = .09, type = 'sine', vol = .12){
   if (!sndOn || !actx || replay) return;
   try {
     if (actx.state !== 'running') actx.resume();
     const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = f; o.type = 'sine';
+    o.frequency.value = f; o.type = type;
     g.gain.setValueAtTime(.0001, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.12, actx.currentTime + .01);
+    g.gain.exponentialRampToValueAtTime(vol, actx.currentTime + .01);
     g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
     o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d + .02);
   } catch (e) {}
 }
+function buzz(pt){ if (!sndOn || replay) return; try { if (navigator.vibrate) navigator.vibrate(pt); } catch (e) {} }
+function chime(){ beep(1046, .09, 'triangle', .16); setTimeout(() => beep(1568, .16, 'triangle', .14), 95); buzz(70); }
+function pop(){ beep(660, .05, 'triangle', .07); }
+function thud(){ beep(160, .28, 'sawtooth', .09); setTimeout(() => beep(110, .3, 'sine', .14), 60); buzz([90, 50, 90]); }
+function ding(){ beep(1175, .1, 'triangle', .14); setTimeout(() => beep(1760, .2, 'triangle', .12), 100); }
+function tick(){ if (replay) return; const c = $('#hDebt').parentElement; c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); beep(420, .06, 'square', .05); buzz(40); }
 $('#btnSnd').onclick = () => { sndOn = !sndOn; $('#btnSnd').innerHTML = '소리 <br>' + (sndOn ? '켬' : '끔'); $('#btnSnd').setAttribute('aria-pressed', sndOn); };
 
 /* ---------- HUD ---------- */
@@ -444,7 +494,7 @@ function avHTML(o, cls = ''){
 function preview(m){
   if (m.kind === 'proof') return '사진';
   if (m.kind === 'link') return 'ACE 홀짝 초대 링크';
-  if (m.kind === 'img') return '사진';
+  if (m.kind === 'img' || m.kind === 'photo') return '사진';
   return m.text.replace(/\n/g, ' ');
 }
 function renderList(){
@@ -466,9 +516,10 @@ function msgHTML(room, m, prev){
   let body;
   if (m.kind === 'proof') body = `<div class="proof"><span class="h">ACE</span> 환전 완료<b>${esc(m.text)}</b><span class="f">처리 시간 4분 · 수수료 0원</span></div>`;
   else if (m.kind === 'link') body = `<div class="linkc"><div class="t">ACE 홀짝</div><div class="d">첫 충전 30% 추가 지급<br>추천인 코드 ${esc(m.text)}</div></div>`;
+  else if (m.kind === 'photo') body = `<img class="ph" src="img/${m.text}.jpg" alt="${esc(m.alt || '사진')}">`;
   else if (m.kind === 'img') body = `<div class="imgc"><b>사진</b>${esc(m.text)}</div>`;
   else body = `<div class="bb">${esc(m.text)}</div>`;
-  if (m.who === 'me') return `<div class="m me"><div class="bx"><div class="ln">${body}<span class="tm">${m.time}</span></div></div></div>`;
+  if (m.who === 'me') return `<div class="m me"><div class="bx"><div class="ln">${body}<span class="tm">${m.read ? '' : `<b class="rd" data-id="${m.id}">${m.rc || 1}</b>`}${m.time}</span></div></div></div>`;
   const same = prev && prev.who === m.who && prev.kind !== 'sys';
   const p = PEOPLE[m.who] || ROOMS[room];
   return `<div class="m">${same ? '<span class="sp"></span>' : avHTML(p, 's')}<div class="bx">${same ? '' : `<div class="who">${esc(m.who)}</div>`}<div class="ln">${body}<span class="tm">${m.time}</span></div></div></div>`;
@@ -496,7 +547,7 @@ function openRoom(k){
   if (waitRoom && waitRoom.room === k) { const w = waitRoom; waitRoom = null; w.res(); }
   $('#vList').classList.remove('on'); $('#vRoom').classList.add('on');
   $('#vRoom').classList.toggle('sms', !!ROOMS[k].sms);
-  $('#rTitle').innerHTML = esc(ROOMS[k].name) + (ROOMS[k].count ? `<small>${ROOMS[k].count}</small>` : '');
+  $('#rTitle').innerHTML = esc(ROOMS[k].name) + (ROOMS[k].count ? `<small>${ROOMS[k].count}</small>` : '') + (ROOMS[k].status ? `<em>${esc(ROOMS[k].status)}</em>` : '');
   const ms = R[k].msgs;
   $('#msgs').innerHTML = ms.map((m, i) => msgHTML(k, m, ms[i - 1])).join('');
   const tg = target();
@@ -523,10 +574,27 @@ function banner(room, who, text){
 function hideBanner(){ $('#banner').classList.remove('on'); }
 $('#banner').onclick = () => { if (bannerRoom) openRoom(bannerRoom); };
 
+/* ---------- 잠금 화면 ---------- */
+let mid = 0, lockOn = false;
+function lockShow(sub){
+  lockOn = true;
+  $('#lock').innerHTML = `<div class="lk-d">${esc(sub)}</div><div class="lk-t">${esc(clock.replace(/^(오전|오후)\s*/, ''))}</div><div class="lk-n" id="lkN"></div><div class="lk-h">화면을 누르면 열립니다</div>`;
+  $('#lock').classList.add('on');
+}
+function lockAdd(room, who, text){
+  const o = PEOPLE[who] || ROOMS[room];
+  $('#lkN').insertAdjacentHTML('afterbegin', `<button class="lk-c" data-r="${room}">${avHTML(o, 's')}<span class="mid"><b>${esc(ROOMS[room].count && who ? ROOMS[room].name + ' · ' + who : ROOMS[room].name)}</b><span class="tx">${esc(text)}</span></span></button>`);
+}
+$('#lock').onclick = e => {
+  const n = e.target.closest('[data-r]');
+  lockOn = false; $('#lock').classList.remove('on'); ovSync();
+  if (n) openRoom(n.dataset.r);
+};
+
 /* ---------- 이야기 도구 ---------- */
 async function say(room, who, text, o = {}){
   const r = R[room];
-  if (replay) { r.msgs.push({ who, text, kind: o.kind || 'text', time: clock }); r.last = ++seq; return; }
+  if (replay) { r.msgs.push({ who, text, kind: o.kind || 'text', time: clock, alt: o.alt, id: ++mid, read: !o.unread }); r.last = ++seq; return; }
   if (cur === room && who !== 'me' && o.kind !== 'sys') {
     const p = PEOPLE[who] || ROOMS[room];
     const t = document.createElement('div'); t.className = 'm typing';
@@ -535,14 +603,15 @@ async function say(room, who, text, o = {}){
     await sleep(o.d ?? Math.min(1500, 480 + text.length * 30));
     t.remove();
   } else await sleep(o.d ?? (who === 'me' ? 250 : 550));
-  const m = { who, text, kind: o.kind || 'text', time: clock };
+  const m = { who, text, kind: o.kind || 'text', time: clock, alt: o.alt, id: ++mid, read: false, rc: ROOMS[room].count ? ROOMS[room].count - 1 : 1 };
+  if (who === 'me' && !o.unread) setTimeout(() => { m.read = true; const e = document.querySelector(`.rd[data-id="${m.id}"]`); if (e) e.remove(); }, 900 + Math.random() * 700);
   const prev = r.msgs[r.msgs.length - 1];
   r.msgs.push(m); r.last = ++seq;
   if (cur === room) {
     $('#msgs').insertAdjacentHTML('beforeend', msgHTML(room, m, prev)); scrollEnd();
-    if (who !== 'me' && o.kind !== 'sys') beep(740, .05);
+    if (who !== 'me' && o.kind !== 'sys') pop();
   } else if (who !== 'me' && o.kind !== 'sys') {
-    r.unread++; banner(room, who, preview(m)); beep(990, .12);
+    r.unread++; if (lockOn) lockAdd(room, who, preview(m)); else banner(room, who, preview(m)); chime();
   }
   renderList();
   await sleep(who === 'me' ? 420 : 300);
@@ -596,8 +665,9 @@ async function narr(text, opts, q, formHTML){
   if (opts) { pick(i); LOG.push({ t:'c', i }); saveLog(); }
   return i;
 }
-function day(n, title, sub, time){
-  S.day = n; T(time);
+const SEO_ST = { 1:'인생 한 방', 2:'오늘도 수익', 3:'쉿', 4:'.', 5:'', 6:'', 7:'' };
+function day(n, title, sub, time, lock = true){
+  S.day = n; T(time); ROOMS.seo.status = SEO_ST[n] || '';
   $('#side').innerHTML = `<div class="n">DAY ${n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="h">대화 화면을 누르면 빨리 넘어갑니다.<br>진행은 자동으로 저장됩니다.</div>`;
   if (replay) { if (ri < replay.length) return Promise.resolve(); endReplay(); }
   hud(); fast = false; showList(); hideBanner();
@@ -606,7 +676,7 @@ function day(n, title, sub, time){
     el.innerHTML = `<div class="n">DAY ${n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="go">화면을 누르면 넘어갑니다</div>`;
     el.classList.add('on'); ovSync();
     const t = setTimeout(done, 4200);
-    function done(){ clearTimeout(t); el.onclick = null; el.classList.remove('on'); ovSync(); res(); }
+    function done(){ clearTimeout(t); el.onclick = null; el.classList.remove('on'); if (lock) lockShow(sub); ovSync(); res(); }
     setTimeout(() => { el.onclick = done; }, 500);
   });
 }
@@ -678,8 +748,8 @@ function siteLive(cfg){
       await wait(1300); clearInterval(sp);
       ne.textContent = num; ne.classList.add(resSide);
       his.push(resSide === 'o' ? '홀' : '짝'); drawHis(true);
-      if (out === 'W') { const g = Math.round(stake * .95); money({ site:g }); me_.textContent = `적중  +${g.toLocaleString('ko-KR')}원`; me_.classList.add('w'); beep(1180, .15); }
-      else { money({ site:-stake }); me_.textContent = `미적중  −${stake.toLocaleString('ko-KR')}원`; me_.classList.add('l'); beep(220, .2); }
+      if (out === 'W') { const g = Math.round(stake * .95); money({ site:g }); me_.textContent = `적중  +${g.toLocaleString('ko-KR')}원`; me_.classList.add('w'); ding(); }
+      else { money({ site:-stake }); me_.textContent = `미적중  −${stake.toLocaleString('ko-KR')}원`; me_.classList.add('l'); thud(); }
       S.bets.push({ day:S.day, out, stake }); sess.push([out, stake]); bal();
       await wait(650); busy = false;
       if (S.site <= 0 || (!cfg.bust && i >= cfg.rounds.length)) finish(); else lock(false);
@@ -691,7 +761,7 @@ function siteLive(cfg){
         $('#stWd').disabled = true;
         await modal('환전 신청 접수', `${won(S.site)} 환전을 신청했습니다.\n심사 후 5분 안에 입금됩니다.`);
         $('#stMsg').className = 'msg'; $('#stMsg').textContent = '환전 심사 중';
-        await wait(2400); beep(220, .3);
+        await wait(2400); thud();
         await modal('계정 이용 정지', '비정상 베팅 패턴이 감지되어 환전이 보류되었습니다.\n자세한 내용은 고객센터로 문의하세요.');
         close();
       } else if (cfg.wd === 'rolling') {
@@ -713,6 +783,7 @@ async function story(){
   await say('grp', '도윤', '그거 30 넘는 거잖아');
   await say('grp', '민재', '알바함?');
   await say('grp', '서준', 'ㄴㄴ');
+  await say('grp', '서준', 'p-shoes', { kind:'photo', alt:'새 운동화를 신은 발', d:700 });
   T('오후 9:40');
   await say('grp', '서준', '320,000원', { kind:'proof', d:900 });
   await say('grp', '서준', '어제 자기 전에 30분');
@@ -759,7 +830,7 @@ async function routeA(){
   await need('seo');
   await say('seo', '한서준', '내일은 좀 크게 가자');
 
-  await day(2, '따는 날', '화요일, 3교시 수학 시간', '오전 11:12');
+  await day(2, '따는 날', '화요일, 3교시 수학 시간', '오전 11:12', false);
   await narr('선생님이 칠판에 문제를 푸는 동안 책상 아래로 사이트를 켰다.\n어제 딴 돈이 그대로 있다.');
   await site({ rounds:['W','W','L','W','W'], chips:[5000,10000], wd:'rolling',
     note: b => `보유머니 ${won(b)}. 수업 내용은 하나도 기억나지 않는다.` });
@@ -769,6 +840,7 @@ async function routeA(){
   T('오후 7:20');
   await say('mom', '엄마', '밥 먹어라');
   await need('mom');
+  await say('mom', '엄마', 'p-dinner', { kind:'photo', alt:'차려 놓은 저녁상', d:700 });
   await say('mom', '엄마', '요즘 폰만 붙들고 있네. 무슨 일 있어?');
   await choose('mom', '엄마가 요즘 무슨 일 있냐고 물었다', [
     { t:'아무 일 없어', g:'b', why:'첫 거짓말입니다. 도박 문제는 대부분 돈보다 거짓말이 먼저 불어납니다.' },
@@ -776,7 +848,7 @@ async function routeA(){
   ]);
   await say('mom', '엄마', '적당히 하고 일찍 자');
 
-  await day(3, '잃는 날', '수요일, 새벽 1시', '오전 1:04');
+  await day(3, '잃는 날', '수요일, 새벽 1시', '오전 1:04', false);
   await narr('잠이 안 온다. 불을 끄고 이불 속에서 사이트를 켰다.\n오늘은 판돈을 올려 보기로 했다.');
   await site({ rounds:['L','L','W','L','L'], bust:true, chips:[10000,20000,'all'], wd:'rolling',
     note:'보유머니 0원. 이틀 동안 딴 돈과 처음 넣은 만 원이 20분 만에 사라졌다.' });
@@ -799,6 +871,10 @@ async function routeA(){
     note:'보유머니 0원. 통장에는 6,000원이 남았다. 일주일 용돈이 사흘 만에 사라졌다.' });
 
   await day(4, '빌리는 날', '목요일, 하교 시간', '오후 4:48');
+  await say('grp', '도윤', '나 그거 지웠다. 5만 잃고 정신 차림');
+  await say('grp', '민재', '쫄보ㅋㅋ 난 어제 20 땀');
+  await say('grp', '도윤', '따도 못 빼잖아 그거');
+  T('오후 4:52');
   await say('mom', '엄마', '학원비 30만원 보냈다');
   money({ wallet:300000 });
   await need('mom');
@@ -823,7 +899,7 @@ async function routeA(){
     await need('loan');
     await me('loan', '10만원 빌릴게요');
     await say('loan', '급전해결 김팀장', '학생증 앞면, 어머니 번호 보내세요');
-    await me('loan', '학생증 앞면', { kind:'img' });
+    await me('loan', 'p-idcard', { kind:'photo', alt:'학생증을 든 손' });
     await me('loan', '엄마 번호 보냈습니다');
     await say('loan', '급전해결 김팀장', '입금했습니다. 일요일 오후 6시까지 13만원');
     await say('loan', '급전해결 김팀장', '늦으면 지각비 시간당 5천원입니다');
@@ -842,7 +918,7 @@ async function routeA(){
   await site({ rounds:['W','L','L','W','L'], chips:[20000,50000], wd:'rolling',
     note: b => `보유머니 ${won(b)}. 따고 잃기를 반복하다 넣은 돈보다 줄었다. 내일 한 번만 더 하면 된다.` });
 
-  await day(5, '묶인 돈', '금요일, 점심시간 화장실', '오후 12:41');
+  await day(5, '묶인 돈', '금요일, 점심시간 화장실', '오후 12:41', false);
   await narr('급식은 건너뛰었다. 화장실 칸 문을 잠그고 사이트를 켰다.\n오늘은 느낌이 좋다.');
   await site({ rounds:['W','W','W','W'], chips:[20000,50000,'all'], wd:'freeze',
     note: b => `네 판을 내리 맞혔다. 보유머니 ${won(b)}. 지금 환전하면 ${S.flags.tuition ? (S.debt > 0 ? '빚도, 학원비도' : '학원비도') : '빌린 돈도'} 메꾸고 남는다.` });
@@ -864,7 +940,7 @@ async function routeA(){
     if (S.flags.loan) await say('loan', '급전해결 김팀장', '기존 건 합쳐서 일요일 6시까지 26만원입니다. 입금했습니다');
     else {
       await say('loan', '급전해결 김팀장', '학생증 앞면, 어머니 번호 보내세요');
-      await me('loan', '학생증 앞면', { kind:'img' });
+      await me('loan', 'p-idcard', { kind:'photo', alt:'학생증을 든 손' });
       await me('loan', '엄마 번호 보냈습니다');
       await say('loan', '급전해결 김팀장', '입금했습니다. 일요일 오후 6시까지 13만원');
       await say('loan', '급전해결 김팀장', '늦으면 지각비 시간당 5천원입니다');
@@ -876,7 +952,7 @@ async function routeA(){
     await me('cs', '보증금 입금했습니다');
     await say('cs', 'ACE 고객센터', '확인되었습니다');
     await say('cs', 'ACE 고객센터', '고액 환전 건으로 추가 본인 인증 비용 200,000원 입금 바랍니다');
-    await me('cs', '아까는 10만원이면 된다고 했잖아요');
+    await me('cs', '아까는 10만원이면 된다고 했잖아요', { unread:true });
     await sys('cs', '상대방이 채팅방을 나갔습니다');
     money({ site:-S.site });
     await narr('사이트 주소는 더 이상 열리지 않았다.\n보증금 10만 원도 함께 사라졌다.');
@@ -889,9 +965,10 @@ async function routeA(){
   if (S.debt > 0) {
     await say('loan', '급전해결 김팀장', '학생, 내일 6시입니다');
     await need('loan');
-    await say('loan', '급전해결 김팀장', '1분이라도 늦으면 시간당 5천원씩 붙습니다');
-    await say('loan', '급전해결 김팀장', '어머니 번호도, 학교랑 반도 다 압니다');
-    await say('loan', '급전해결 김팀장', '학생증 사진이 반 애들한테 돌아다니는 일 없게 합시다');
+    await say('loan', '급전해결 김팀장', '1분이라도 늦으면 시간당 5천원씩 붙습니다', { d:380 });
+    await say('loan', '급전해결 김팀장', '어머니 번호도, 학교랑 반도 다 압니다', { d:380 });
+    await say('loan', '급전해결 김팀장', '학생증 사진이 반 애들한테 돌아다니는 일 없게 합시다', { d:380 });
+    await say('loan', '급전해결 김팀장', '읽으셨으면 답하세요', { d:380 });
   }
   if (S.flags.tuition) {
     await say('mom', '엄마', '학원에서 전화 왔다. 학원비 안 냈다며');
@@ -901,6 +978,8 @@ async function routeA(){
     await say('mom', '엄마', '요즘 왜 이렇게 말이 없어. 밥도 안 먹고');
     await need('mom');
   }
+  await say('grp', '도윤', '민재 어제 엄마 카드로 50 충전했다가 걸림');
+  await say('grp', '도윤', '폰 압수당했대');
   T('오전 10:40');
   await say('seo', '한서준', '야 나 큰일남. 나도 다 털림');
   await need('seo');
@@ -928,13 +1007,18 @@ async function routeA(){
     return end('A4');
   }
   if (c === 1) {
-    await day(7, '들킨 날', '일요일 밤', '오후 9:10');
+    await day(7, '들킨 날', S.debt > 0 ? '일요일 저녁, 마감이 지났다' : '일요일 밤', S.debt > 0 ? '오후 6:01' : '오후 9:10');
     if (S.debt > 0) {
-      await say('loan', '급전해결 김팀장', '3시간 지났습니다. 지각비 15,000원 추가');
-      money({ debt:15000 });
+      await say('loan', '급전해결 김팀장', '6시 지났습니다. 지금부터 지각비 붙습니다');
       await need('loan');
+      for (let h = 1; h <= 4; h++) {
+        T(`오후 ${6 + h}:0${h}`);
+        await say('loan', '급전해결 김팀장', `${h}시간 경과. 지각비 +5,000원`, { d:420 });
+        money({ debt:5000 }); tick();
+        await sleep(650);
+      }
       await say('loan', '급전해결 김팀장', '전화 안 받으시네요. 어머니께 연락드립니다');
-      T('오후 9:26');
+      T('오후 10:26');
       await say('mom', '엄마', '모르는 남자가 전화해서 네가 돈을 빌렸다는데');
     } else {
       await say('mom', '엄마', '학원 원장님이랑 통화했다. 이번 주 내내 안 왔다며');
@@ -1031,6 +1115,7 @@ async function routeB(){
   await say('grp', '민재', '서준이 나한테도 3만원 빌려갔는데 안 줌');
   await need('grp');
   await say('grp', '도윤', '걔 오늘 하루종일 잤음');
+  await say('grp', '도윤', 'p-sleep', { kind:'photo', alt:'책상에 엎드려 자는 학생 뒷모습', d:700 });
   T('오후 6:05');
   await say('seo', '한서준', '너한테만 말함');
   await need('seo');
@@ -1126,6 +1211,41 @@ const ENDS = {
   B3:{ t:'통장을 빌려준 친구', k:'결말 7', img:'e-police', tone:'b', order:7,
     d:'도박은 한 판도 하지 않았다. 친구를 돕는다고 생각했다.\n그런데 조사를 받는 사람은 통장 주인인 나다.\n\n통장과 카드를 빌려주는 것은 5년 이하 징역 또는 3천만 원 이하 벌금에 해당한다.' },
 };
+const API = 'https://script.google.com/macros/s/AKfycbwVTCQ-sSk13MpNOj39jREqWNGNQci70sSrFgoSlI2JPhu_QbevuJdxIK9uC9AJ6BPUUg/exec';
+const CLS = (() => {   // 반 코드: 주소 끝의 ?c=코드
+  try {
+    const c = new URLSearchParams(location.search).get('c');
+    if (c && /^[A-Za-z0-9가-힣-]{2,20}$/.test(c)) sessionStorage.setItem('tok7.cls', c);
+    return sessionStorage.getItem('tok7.cls') || '';
+  } catch (e) { return ''; }
+})();
+const MUSIC = '';   // 엔딩 음악 파일 경로(비어 있으면 틀지 않음)
+function epi(id){
+  const f = S.flags, L = [];
+  if (id === 'A1') L.push('통장에는 76,000원이 남았다. 서준이는 그 뒤로도 몇 번 더 링크를 보냈다.');
+  if (id === 'A2') {
+    if (!f.loan && !f.tuition) L.push('빚은 없었다. 잃은 8만 원은 용돈에서 나눠 메꾸기로 했고, 학원비는 그날 저녁 엄마와 같이 가서 냈다.');
+    else {
+      if (f.tuition) L.push('없어진 학원비는 부모님이 다시 냈다. 용돈에서 조금씩 갚기로 했다.');
+      if (S.debt > 0) L.push('신고한 뒤 김팀장의 연락은 끊겼다. 넘겨준 학생증 사진 때문에 한동안 모르는 번호가 뜰 때마다 가슴이 내려앉았다.');
+      L.push('폰에는 도박 사이트 차단 앱을 깔았다. 상담은 매주 수요일에 간다.');
+    }
+  }
+  if (id === 'A3') L.push(S.debt > 0 ? `갚으라는 돈은 ${won(S.debt)}까지 불었다. 부모님이 경찰에 신고하고 나서야 독촉이 멈췄다.` : '학원비 30만 원이 어디로 갔는지 설명하는 데 사흘이 걸렸다. 거짓말이 하나씩 드러날 때마다 처음부터 다시 말해야 했다.');
+  if (id === 'A4') L.push('내 이름으로 된 계좌가 모두 묶였다. 내 통장으로 지나간 돈의 주인이 누구였는지는 경찰서에서 처음 들었다.');
+  if (id === 'B1') L.push(f.lent ? '빌려준 5만 원은 서준이가 아르바이트를 해서 두 달 뒤에 갚았다.' : '서준이는 한 달 뒤 단톡방에 다시 들어왔다. 인증 사진은 더 올라오지 않았다.');
+  if (id === 'B2') L.push(f.exposed ? '단톡방에 올린 글은 지웠지만 캡처는 이미 다른 반까지 돌았다.' : (f.lent ? '빌려준 5만 원은 돌려받지 못했다.' : '서준이에게 마지막으로 온 메시지는 그대로 남아 있다.'));
+  if (id === 'B3') L.push('서준이가 나눠 주겠다던 돈은 오지 않았다. 조사가 끝날 때까지 내 이름으로 된 계좌는 쓸 수 없었다.');
+  return L.join('\n');
+}
+const QUIZ = [
+  { t:'1.95배를 주는 홀짝에 만 원씩 100번을 걸면 평균적으로 어떻게 될까요?', o:['본전이다', '2만 5천 원쯤 잃는다', '2만 5천 원쯤 딴다'], a:1,
+    ex:'맞힐 확률이 절반이어도 돌려받는 돈이 2배가 안 되기 때문에, 한 판마다 평균 250원씩 사라집니다. 오래 할수록 잃는 쪽으로 가까워집니다.' },
+  { t:'친구가 "통장이랑 체크카드 하루만 빌려주면 30만 원 준대"라고 합니다.', o:['하루뿐이니 괜찮다', '내가 직접 쓰는 것이 아니니 책임이 없다', '대가를 받고 빌려주면 처벌받고, 통장은 범죄에 쓰인다'], a:2,
+    ex:'전자금융거래법 위반으로 5년 이하 징역 또는 3천만 원 이하 벌금입니다. 빌려준 통장은 사기 피해금을 받는 데 쓰이고 조사는 통장 주인이 받습니다.' },
+  { t:'친구가 대리입금 빚을 털어놓으며 비밀로 해 달라고 합니다. 가장 도움이 되는 것은?', o:['끝까지 비밀을 지켜 준다', '갚을 돈을 빌려준다', '믿을 만한 어른이나 1336에 같이 연결한다'], a:2,
+    ex:'불법 독촉과 협박은 어른이 끼어들어야 끊깁니다. 빌려준 돈은 판돈이 되기 쉽고, 비밀은 친구를 혼자 두게 됩니다.' },
+];
 function getCol(){ try { const a = JSON.parse(localStorage.getItem('tok7.ends') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 async function end(id){
   await sleep(1400);
@@ -1135,6 +1255,14 @@ async function end(id){
   const lost = A ? S.put : (S.flags.lent ? 50000 : 0);
   const gl = { g:['g','좋은 선택'], b:['b','위험한 선택'], n:['n','아쉬운 선택'] };
   const days = [...new Set(S.bets.map(b => b.day))];
+  const seoLine = id === 'B1' ? '치유원 상담을 시작했다. 돈을 빌려준 사람들은 경찰에 신고됐다.' : (A ? '추천 코드로 받은 수당보다 잃은 돈이 훨씬 많았다. 링크를 돌린 것도 본전을 찾으려는 방법이었다.' : '대리입금 빚이 40만 원을 넘긴 뒤 학교에 나오지 않았다.');
+  const othersHTML = `<div class="sec"><h3>다른 아이들</h3><h4>같은 링크를 받은 세 사람</h4><div class="box">
+    <div class="dev"><b>도윤</b><p>5만 원을 잃은 날 사이트를 지웠다. 한 번도 딴 적이 없어서 미련이 없었다고 했다.</p></div>
+    <div class="dev"><b>민재</b><p>첫 주에 20만 원을 땄다. 그 기억 때문에 셋 중 가장 오래 했고, 엄마 카드에 손을 댔다가 들켰다.</p></div>
+    <div class="dev"><b>서준</b><p>${seoLine}</p></div></div></div>`;
+  const quizHTML = `<div class="sec"><h3>확인 문제</h3><h4>세 문제를 풀면 수료 화면이 나옵니다</h4><div class="box quiz" id="quiz">${QUIZ.map((q, i) => `<div class="qq" data-q="${i}"><p class="t">${i + 1}. ${esc(q.t)}</p>${q.o.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}<p class="ex">${esc(q.ex)}</p></div>`).join('')}</div>
+    <div class="cert" id="cert"><h5>7일의 톡 수료</h5><dl><dt>날짜</dt><dd>${new Date().toLocaleDateString('ko-KR')}</dd><dt>내가 본 결말</dt><dd>${E.k} · ${esc(E.t)}</dd><dt>확인 문제</dt><dd id="certScore"></dd></dl>
+    <input id="certName" placeholder="학번과 이름" maxlength="20" aria-label="학번과 이름"><p>이름은 이 화면에만 표시되고 어디에도 저장하거나 보내지 않습니다. 화면을 캡처해 제출하세요.</p></div></div>`;
   const betHTML = S.bets.length ? `
     <div class="sec"><h3>사이트 기록</h3><h4>${S.bets.length}판의 결과는 시작하기 전에 정해져 있었습니다</h4>
     <div class="box"><p style="font-size:14px">홀을 골랐든 짝을 골랐든 결과는 같았습니다. 이 게임은 아래 순서대로 이기고 지도록 미리 짜 두었습니다. 처음 이틀은 이기게, 판돈이 커진 뒤에는 지게 했습니다.</p>
@@ -1148,7 +1276,9 @@ async function end(id){
         <div class="nums"><div><small>${A ? '사이트에 넣은 돈' : '빌려준 돈'}</small><b class="${lost ? 'bad' : ''}">${won(lost)}</b></div><div><small>돌려받은 돈</small><b>0원</b></div>${
           A ? `<div><small>${id === 'A2' && S.debt ? '요구받은 돈(신고함)' : '남은 빚'}</small><b class="${S.debt ? 'bad' : ''}">${won(S.debt)}</b></div>`
             : `<div><small>서준이의 빚</small><b class="bad">40만 원+</b></div>`}</div></div>
+      <div class="sec"><h3>그 뒤</h3><div class="box"><p class="epi" style="margin-top:0">${esc(epi(id))}</p></div></div>
       <div class="sec"><h3>내 선택 돌아보기</h3><div class="box">${S.picks.map(p => `<div class="pick"><div class="q">DAY ${p.day} · ${esc(p.q)}</div><div class="a"><span class="chip ${gl[p.g][0]}">${gl[p.g][1]}</span><span>${esc(p.a)}</span></div><div class="w">${esc(p.why)}</div></div>`).join('')}</div></div>
+      ${othersHTML}
       ${betHTML}
       <div class="sec aside"><h3>도움 받을 곳</h3><h4>본인 일이 아니어도, 친구 일로도 연락할 수 있습니다</h4><div class="box">
         <div class="help"><b><a href="tel:1336">1336</a></b><p>한국도박문제예방치유원. 24시간 무료 전화 상담, 문자는 #1336, 온라인 채팅 상담 넷라인.</p></div>
@@ -1179,11 +1309,32 @@ async function end(id){
         <div class="dev"><b>통장·카드를 빌려준 사람</b><p>전자금융거래법 위반으로 5년 이하 징역 또는 3천만 원 이하 벌금입니다.</p></div>
         <div class="dev"><b>대리입금으로 돈을 빌린 사람</b><p>법정 최고금리는 연 20%입니다. 2025년 7월 22일부터 등록하지 않은 업자와 맺은 이자 약정은 무효이고, 연 60%를 넘는 계약은 원금과 이자 모두 무효입니다. 빌린 쪽은 신고해도 됩니다.</p></div>
       </div></details></div>
+      ${quizHTML}
       <div class="sec"><h3>결말 모으기 ${col.length} / 7</h3><div class="ends">${Object.keys(ENDS).map(k => col.includes(k) ? `<div><small>${ENDS[k].k}</small>${esc(ENDS[k].t)}</div>` : `<div class="no"><small>${ENDS[k].k}</small>아직 보지 못함</div>`).join('')}</div></div>
+      <p class="src" id="clsSt"></p>
       <button class="btn pri" onclick="location.reload()">다른 선택으로 다시 하기</button>
       <p class="src" style="text-align:center">등장하는 사람·사이트·계좌는 모두 지어낸 것이며, 사진은 AI로 재현한 장면입니다.</p>
     </div>`;
   $('#game').classList.remove('on'); $('#end').classList.add('on'); window.scrollTo(0, 0);
+  // 확인 문제
+  let right = 0, doneQ = 0;
+  $('#quiz').onclick = e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const qq = b.closest('.qq'); if (qq.classList.contains('done')) return;
+    const q = QUIZ[+qq.dataset.q], k = +b.dataset.k;
+    qq.classList.add('done'); doneQ++;
+    if (k === q.a) right++; else b.classList.add('w');
+    qq.querySelector(`button[data-k="${q.a}"]`).classList.add('r');
+    if (doneQ === QUIZ.length) { $('#certScore').textContent = `${QUIZ.length}문제 중 ${right}문제 맞힘`; $('#cert').classList.add('on'); }
+  };
+  // 반 결과 보내기(이름 없이 결말과 선택만)
+  if (CLS) {
+    $('#clsSt').textContent = `반 코드 ${CLS}: 결과를 보내는 중입니다.`;
+    fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain' }, redirect:'follow', body: JSON.stringify({ code:CLS, end:id, picks:S.picks.map(p => ({ q:p.q, a:p.a })) }) })
+      .then(r => r.json()).then(d => { $('#clsSt').textContent = d.ok ? `반 코드 ${CLS}: 결말과 선택이 이름 없이 집계됐습니다.` : `반 코드 ${CLS}: ${d.error || '보내지 못했습니다.'}`; })
+      .catch(() => { $('#clsSt').textContent = `반 코드 ${CLS}: 보내지 못했습니다. 네트워크를 확인하세요.`; });
+  }
+  if (MUSIC && sndOn) { try { const a = new Audio(MUSIC); a.volume = .5; a.play().catch(() => {}); } catch (e) {} }
 }
 
 /* ---------- 시작 ---------- */
@@ -1196,7 +1347,7 @@ function startGame(resume){
 }
 (function init(){
   const n = getCol().length;
-  $('#colInfo').textContent = n ? `지금까지 본 결말 ${n} / 7` : '';
+  $('#colInfo').textContent = [CLS ? `반 코드 ${CLS}` : '', n ? `지금까지 본 결말 ${n} / 7` : ''].filter(Boolean).join(' · ');
   if (loadLog()) {
     $('#btnStart').textContent = '이어서 하기';
     $('#btnNew').hidden = false;

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7일의 톡 — 선생님용 안내</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--pt:#2456A6;--pt-d:#1C4487;--bg:#F6F8FB;--bd:#E3E9F2;--tx:#1B2A41;--sub:#64748B;--ok:#1D7A4D;--ok-bg:#E7F3EC;--err:#C0392B;--err-bg:#F9E8E6;--warn:#B26B0F;--warn-bg:#FBF0DE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.bar b{font-size:17px;font-weight:600}
+.bar a{color:var(--pt);font-weight:600;font-size:14px;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:24px;font-weight:700;line-height:1.35}
+.lead{color:var(--sub);margin-top:6px}
+section{margin-top:36px}
+h2{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.02em;margin-bottom:10px}
+h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input{flex:1;min-width:0;height:48px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+input:focus{outline:0;border-color:var(--pt);box-shadow:0 0 0 3px rgba(36,86,166,.12)}
+button{font:inherit;cursor:pointer;height:48px;border-radius:10px;padding:0 18px;font-weight:600;border:1px solid var(--bd);background:#fff;color:var(--tx)}
+button.pri{background:var(--pt);color:#fff;border-color:var(--pt)}
+button.pri:hover{background:var(--pt-d)}
+button:disabled{opacity:.5}
+.url{margin-top:12px;font-size:14px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;word-break:break-all;display:none}
+.url.on{display:block}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+tr:last-child td{border-bottom:0}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.big small{font-size:13px;color:var(--sub);font-weight:600;margin-left:4px}
+.q{margin-top:20px}
+.q .t{font-weight:700;font-size:14px;margin-bottom:4px}
+ol,ul{padding-left:20px}
+li{margin:6px 0}
+.flow td:first-child{white-space:nowrap;font-weight:600;width:76px}
+details{background:#fff;border:1px solid var(--bd);border-radius:14px}
+summary{cursor:pointer;padding:16px;font-weight:700;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary span{font-size:13px;color:var(--sub);font-weight:600}
+details .in{padding:0 16px 16px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.tag.g{background:var(--ok-bg);color:var(--ok)}.tag.b{background:var(--err-bg);color:var(--err)}.tag.n{background:var(--warn-bg);color:var(--warn)}
+.ws{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:24px}
+.ws h3{font-size:20px}
+.ws .who{display:flex;gap:24px;margin:12px 0 18px;font-size:14px}
+.ws .who span{flex:1;border-bottom:1px solid var(--tx);padding-bottom:4px}
+.ws .item{margin-top:18px;font-weight:600}
+.ws .lines{height:84px;border-bottom:1px solid var(--bd);background:repeating-linear-gradient(transparent,transparent 27px,var(--bd) 27px,var(--bd) 28px)}
+.msg{font-size:14px;color:var(--sub);margin-top:12px}
+.msg.err{color:var(--err)}
+@media print{
+  .bar,section:not(#wsSec),h1,.lead,.noprint{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  section{margin:0}
+  .ws{border:0;padding:0}
+  .ws .lines{height:110px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><b>7일의 톡 · 선생님용 안내</b><a href="./">게임 열기</a></div>
+<main>
+  <h1>도박 예방 시나리오 게임 「7일의 톡」 수업 안내</h1>
+  <p class="lead">학생이 폰 메신저 화면에서 일곱 날 동안 답장을 직접 고르는 게임입니다. 한 번 하는 데 10분 안팎이고 결말은 7가지입니다. 중·고등학생 대상입니다.</p>
+
+  <section>
+    <h2>반 결과 모으기</h2>
+    <div class="box">
+      <h3>1. 반 코드로 학생용 주소 만들기</h3>
+      <label for="code">반 코드 (한글·영문·숫자·하이픈, 2~20자)</label>
+      <div class="row"><input id="code" placeholder="예: 2-3-1127" maxlength="20" autocomplete="off"><button class="pri" id="btnMake">주소 만들기</button></div>
+      <div class="url" id="url"></div>
+      <div class="row" style="margin-top:8px"><button id="btnCopy" hidden>주소 복사</button></div>
+      <p class="note">이 주소로 들어온 학생이 결말에 도착하면 «어떤 결말을 봤는지, 갈림길에서 무엇을 골랐는지»만 반 코드 아래에 숫자로 쌓입니다. 이름·학번·기기 정보는 받지 않습니다. 남이 짐작하기 어려운 코드를 쓰고, 기록은 120일 뒤 자동으로 지워집니다.</p>
+    </div>
+    <div class="box" style="margin-top:12px">
+      <h3>2. 반 결과 보기</h3>
+      <div class="row"><button class="pri" id="btnLoad">결과 불러오기</button></div>
+      <p class="msg" id="msg">위 칸에 반 코드를 넣고 누르세요.</p>
+      <div id="res"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>수업 흐름 (45~50분)</h2>
+    <div class="box">
+      <table class="flow">
+        <tr><td>도입 5분</td><td>"친구가 돈 되는 링크를 보내면 어떻게 할까"를 손들기로만 묻습니다. 경험을 말하게 하지 않습니다.</td></tr>
+        <tr><td>플레이 12분</td><td>각자 폰으로 한 번 끝까지 합니다. 일찍 끝난 학생은 다른 선택으로 한 번 더 합니다. 소리는 이어폰이나 끔으로.</td></tr>
+        <tr><td>모둠 15분</td><td>서로 다른 결말을 본 학생끼리 3~4명으로 묶어 아래 토론 질문 중 두세 개를 나눕니다.</td></tr>
+        <tr><td>전체 10분</td><td>반 결과 화면을 띄워 가장 많이 나온 결말과 갈린 선택을 같이 봅니다. 엔딩의 «사이트 기록»(승패가 미리 정해져 있었다는 화면)을 꼭 짚습니다.</td></tr>
+        <tr><td>정리 5분</td><td>도움 받을 곳(1336, 1388, 담임·상담 선생님)을 다시 안내하고, 확인 문제 수료 화면이나 활동지를 받습니다.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>토론 질문</h2>
+    <div class="box">
+      <ol>
+        <li>처음 링크를 받았을 때 거절하기 어렵게 만든 말은 무엇이었나요. 그 말에는 어떻게 답할 수 있을까요.</li>
+        <li>처음 이틀 동안 돈을 딴 것이 뒤의 선택에 어떤 영향을 주었나요.</li>
+        <li>"본전만 찾고 그만둔다"는 계획은 왜 지켜지지 않을까요.</li>
+        <li>서준이는 왜 친구들에게 링크를 돌렸을까요. 서준이는 가해자일까요, 피해자일까요.</li>
+        <li>비밀을 지켜 주는 것과 친구를 지키는 것이 다를 때는 언제인가요.</li>
+        <li>내 주변에 서준이 같은 친구가 있다면 처음 건넬 한마디는 무엇일까요.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>결말과 갈림길 (학생에게 미리 보여 주지 마세요)</h2>
+    <details><summary>결말 7가지 펼치기<span>스포일러</span></summary><div class="in">
+      <table>
+        <tr><th>결말</th><th>도착하는 길</th></tr>
+        <tr><td>1. 만 원에서 멈춘 사람 <span class="tag g">좋음</span></td><td>가입은 했지만 3일째 다 잃은 밤에 그만둠</td></tr>
+        <tr><td>2. 털어놓은 사람 <span class="tag g">좋음</span></td><td>4일째 또는 6일째에 엄마나 담임에게 사실대로 말함</td></tr>
+        <tr><td>3. 끝까지 숨긴 사람 <span class="tag b">나쁨</span></td><td>6일째에 아무에게도 말하지 않음. 독촉 전화나 학원 연락으로 부모가 먼저 알게 됨</td></tr>
+        <tr><td>4. 통장을 넘긴 사람 <span class="tag b">나쁨</span></td><td>6일째에 통장·카드를 빌려주고 30만 원을 받음</td></tr>
+        <tr><td>5. 같이 가 준 친구 <span class="tag g">좋음</span></td><td>링크를 두 번 거절하고, 서준이의 통장 부탁을 거절하며 선생님에게 같이 가자고 함</td></tr>
+        <tr><td>6. 지켜본 친구 <span class="tag n">아쉬움</span></td><td>거절만 하고 연락을 끊거나, 단톡방에 폭로한 경우</td></tr>
+        <tr><td>7. 통장을 빌려준 친구 <span class="tag b">나쁨</span></td><td>도박은 하지 않았지만 서준이에게 통장을 빌려줌</td></tr>
+      </table>
+      <p class="note">극 중 홀짝 사이트의 결과는 학생이 무엇을 고르든 대본대로 나옵니다. 처음 이틀은 이기고 판돈이 커지면 집니다. 엔딩의 «사이트 기록»에서 이 사실을 공개합니다.</p>
+    </div></details>
+  </section>
+
+  <section>
+    <h2>지도할 때 살필 점</h2>
+    <div class="box">
+      <ul>
+        <li>실제 도박 경험을 묻거나 발표하게 하지 않습니다. 경험이 있는 학생이 드러나면 수업 뒤에 따로, 혼내는 말 없이 상담으로 잇습니다.</li>
+        <li>"한심하다", "저러면 인생 끝난다" 같은 낙인 표현은 도움을 청하는 길을 막습니다. 게임이 강조하는 것은 «빨리 말할수록 싸게 끝난다»입니다.</li>
+        <li>대리입금 빚이나 협박을 받고 있는 학생은 대화 내용을 지우지 않게 하고, 학교전담경찰관과 금융감독원(1332)으로 잇습니다.</li>
+        <li>수치는 한국도박문제예방치유원 「2025년 청소년 도박 실태조사」(2025년 12월 발표)와 서울시 대리입금 수사 발표(2025년 10월)를 따랐습니다. 처벌 조항은 형법 제246조, 국민체육진흥법, 전자금융거래법, 대부업법(2025년 7월 22일 개정 시행) 기준입니다.</li>
+        <li>등장인물·사이트·계좌는 모두 지어낸 것이고 사진은 AI로 재현한 장면입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="wsSec">
+    <h2 class="noprint">활동지 (이 부분만 인쇄됩니다)</h2>
+    <div class="row noprint" style="margin-bottom:12px"><button id="btnPrint">활동지 인쇄</button></div>
+    <div class="ws">
+      <h3>「7일의 톡」 활동지</h3>
+      <div class="who"><span>학년·반·번호</span><span>이름</span></div>
+      <p class="item">1. 내가 본 결말의 이름과, 그 결말로 가게 만든 가장 결정적인 선택을 적어 봅시다.</p><div class="lines"></div>
+      <p class="item">2. 이야기 속에서 «우연인 줄 알았는데 장치였던 것»을 두 가지 적어 봅시다.</p><div class="lines"></div>
+      <p class="item">3. 다시 한다면 어느 장면에서 무엇을 다르게 고르겠습니까. 이유도 함께 적습니다.</p><div class="lines"></div>
+      <p class="item">4. 친구가 도박으로 돈을 빌려 달라고 할 때 내가 할 수 있는 말을 한 문장으로 적어 봅시다.</p><div class="lines"></div>
+      <p class="item">5. 도움이 필요할 때 연락할 곳 두 군데를 적어 봅시다.</p><div class="lines"></div>
+    </div>
+  </section>
+</main>
+<script>
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbwVTCQ-sSk13MpNOj39jREqWNGNQci70sSrFgoSlI2JPhu_QbevuJdxIK9uC9AJ6BPUUg/exec';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RE = /^[A-Za-z0-9가-힣-]{2,20}$/;
+const ENDS = { A1:'1. 만 원에서 멈춘 사람', A2:'2. 털어놓은 사람', A3:'3. 끝까지 숨긴 사람', A4:'4. 통장을 넘긴 사람', B1:'5. 같이 가 준 친구', B2:'6. 지켜본 친구', B3:'7. 통장을 빌려준 친구' };
+const base = location.href.replace(/teacher\.html.*$/, '');
+function code(){
+  const c = $('#code').value.trim();
+  if (!RE.test(c)) { $('#msg').textContent = '반 코드는 한글·영문·숫자·하이픈으로 2~20자여야 합니다.'; $('#msg').className = 'msg err'; return ''; }
+  try { localStorage.setItem('tok7.tcode', c); } catch (e) {}
+  return c;
+}
+$('#btnMake').onclick = () => {
+  const c = code(); if (!c) return;
+  const u = base + '?c=' + encodeURIComponent(c);
+  $('#url').textContent = u; $('#url').classList.add('on'); $('#btnCopy').hidden = false;
+  $('#msg').textContent = '학생용 주소를 만들었습니다. 학급 단톡방이나 화면에 띄워 주세요.'; $('#msg').className = 'msg';
+};
+$('#btnCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#url').textContent); $('#btnCopy').textContent = '복사했습니다'; }
+  catch (e) { $('#btnCopy').textContent = '복사하지 못했습니다. 주소를 길게 눌러 복사하세요'; }
+  setTimeout(() => { $('#btnCopy').textContent = '주소 복사'; }, 2000);
+};
+$('#btnLoad').onclick = async () => {
+  const c = code(); if (!c) return;
+  const b = $('#btnLoad'); b.disabled = true; $('#msg').className = 'msg'; $('#msg').textContent = '불러오는 중입니다.';
+  try {
+    const r = await fetch(API + '?code=' + encodeURIComponent(c), { redirect:'follow' });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || '');
+    render(d.data, c);
+  } catch (e) {
+    $('#msg').className = 'msg err'; $('#msg').textContent = '불러오지 못했습니다. 네트워크 확인 후 다시 시도하세요.';
+  } finally { b.disabled = false; }
+};
+function render(d, c){
+  if (!d.n) { $('#msg').textContent = `반 코드 ${c}로 들어온 기록이 아직 없습니다.`; $('#res').innerHTML = ''; return; }
+  $('#msg').textContent = `반 코드 ${c} · 마지막 기록 ${new Date(d.ts).toLocaleString('ko-KR')}`;
+  const pct = n => Math.round(n / d.n * 100) + '%';
+  let h = `<p class="big" style="margin-top:14px">${d.n}<small>번 끝까지 함</small></p>
+    <div class="q"><p class="t">결말별</p><table>${Object.keys(ENDS).map(k => `<tr><td>${ENDS[k]}</td><td class="n">${d.ends[k] || 0}번</td><td class="n">${pct(d.ends[k] || 0)}</td></tr>`).join('')}</table></div>`;
+  for (const q of Object.keys(d.picks)) {
+    const as = d.picks[q], tot = Object.values(as).reduce((a, b) => a + b, 0);
+    h += `<div class="q"><p class="t">${esc(q)}</p><table>${Object.keys(as).sort((a, b) => as[b] - as[a]).map(a => `<tr><td>${esc(a)}</td><td class="n">${as[a]}번</td><td class="n">${Math.round(as[a] / tot * 100)}%</td></tr>`).join('')}</table></div>`;
+  }
+  $('#res').innerHTML = h + '<p class="note">한 학생이 여러 번 하면 여러 번으로 셉니다. 길에 따라 만나는 질문이 달라 질문별 합계는 서로 다릅니다.</p>';
+}
+$('#btnPrint').onclick = () => window.print();
+try { const c = localStorage.getItem('tok7.tcode'); if (c) $('#code').value = c; } catch (e) {}
+</script>
+</body>
+</html>
