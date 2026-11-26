@@ -1219,7 +1219,7 @@ const CLS = (() => {   // 반 코드: 주소 끝의 ?c=코드
     return sessionStorage.getItem('tok7.cls') || '';
   } catch (e) { return ''; }
 })();
-const MUSIC = '';   // 엔딩 음악 파일 경로(비어 있으면 틀지 않음)
+const MUSIC = 'audio/ending.mp3';   // 엔딩 음악 파일 경로(비어 있으면 틀지 않음)
 function epi(id){
   const f = S.flags, L = [];
   if (id === 'A1') L.push('통장에는 76,000원이 남았다. 서준이는 그 뒤로도 몇 번 더 링크를 보냈다.');
@@ -1334,7 +1334,14 @@ async function end(id){
       .then(r => r.json()).then(d => { $('#clsSt').textContent = d.ok ? `반 코드 ${CLS}: 결말과 선택이 이름 없이 집계됐습니다.` : `반 코드 ${CLS}: ${d.error || '보내지 못했습니다.'}`; })
       .catch(() => { $('#clsSt').textContent = `반 코드 ${CLS}: 보내지 못했습니다. 네트워크를 확인하세요.`; });
   }
-  if (MUSIC && sndOn) { try { const a = new Audio(MUSIC); a.volume = .5; a.play().catch(() => {}); } catch (e) {} }
+  // 엔딩 음악: 시작 버튼에서 풀어 둔 오디오 장치로 틀어 자동 재생 차단을 피한다
+  if (MUSIC && sndOn && actx) {
+    fetch(MUSIC).then(r => r.arrayBuffer()).then(b => actx.decodeAudioData(b)).then(buf => {
+      if (actx.state !== 'running') actx.resume();
+      const src = actx.createBufferSource(), g = actx.createGain();
+      src.buffer = buf; g.gain.value = .55; src.connect(g).connect(actx.destination); src.start();
+    }).catch(() => {});
+  }
 }
 
 /* ---------- 시작 ---------- */
