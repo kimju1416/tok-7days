@@ -282,18 +282,53 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ld-st .cv.off{opacity:0}
 .ld-st .tg{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#c8d0da}
 .ld-st .st-his{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 6px;background:rgba(0,0,0,.55);flex-wrap:nowrap;overflow:hidden;justify-content:center}
-.ld-st .st-his i{flex:none}
+.ld-st .st-his i{flex:none;font-size:10px;height:20px;padding:0 5px}
+.ld-st .st-his{gap:3px}
 .st-stake span,.st-stake button{white-space:nowrap;flex:none}
 .st-his i.ld{width:auto;padding:0 6px;border-radius:10px}
-.st-bet.lad{flex-wrap:wrap;gap:6px}
-.st-bet.lad button{flex:1 1 30%;height:44px;font-size:15px}
-.st-bet.lad button small{display:inline;margin-left:4px;font-size:10px}
+.st-bet.lad{gap:4px}
+.st-bet.lad button{flex:1;min-width:0;font-size:16px;padding:0}
+.st-bet.lad button small{font-size:10px}
 .st-bet .lr{background:#7a5a1c}
 .st-bet .tot{background:#f3c64b;color:#11151c;font-size:17px}
 .st-tabs{overflow-x:auto;scrollbar-width:none}
 .st-tabs::-webkit-scrollbar{display:none}
 .st-tabs button{flex:none;padding:0 10px;font-size:13.5px}
 @media(max-width:420px){.st-live{display:none}}
+/* 가로로 눕힌 폰: 화면 높이가 모자라 게임판·단추가 잘리므로 세로로 돌리라고 안내 */
+#rot{display:none}
+@media(orientation:landscape) and (max-height:500px){
+  #rot{display:flex;position:fixed;inset:0;z-index:200;background:#14110e;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+  #rot b{font-size:20px}
+  #rot span{font-size:14px;color:#b9a998}
+}
+/* 키가 작은 폰(360×640 등): 위·아래 틀을 줄여 게임판이 조작판에 가리지 않게 */
+@media(max-height:820px){
+  .st-top{padding:6px 12px}
+  .st-top .lg{font-size:16px}
+  .st-top .bal{font-size:11px;line-height:1.3}
+  .st-top .bal b{font-size:16px}
+  .st-mq{padding:3px 12px;font-size:11px}
+  .st-tabs{padding:5px 8px}
+  .st-tabs button{height:32px}
+  .st-body{padding:8px 12px}
+  .st-ban{height:58px;margin-bottom:8px}
+  .st-ban b{font-size:19px}
+  .st-ban span{font-size:11px}
+  .lv{height:78px}
+  .st-msg{margin-top:6px;min-height:22px;font-size:13px}
+  .st-ctl{padding:6px 12px calc(8px + env(safe-area-inset-bottom))}
+  .st-ctl .st-stake{padding:5px 10px}
+  .st-stake b{font-size:18px}
+  .st-stake button{height:28px}
+  .st-ctl .st-chips{margin:6px 0}
+  .st-ctl .st-chips button{height:34px}
+  .st-ctl .st-bet button{height:52px;font-size:18px}
+  .st-ctl .st-act{margin-top:6px}
+  .st-ctl .st-act button{height:36px;font-size:13px}
+  .st-hint{margin-top:4px;font-size:12px}
+}
+@media(max-width:370px){.hud .c{padding:7px 5px}.hud .c.day,.hud .c.snd{width:40px}.hud .v{font-size:14px}.hud .v small{font-size:10px}.hud .l{font-size:10.5px}.hud .dl{left:5px}}
 @media(max-width:360px){.st-stake b{font-size:17px}.st-tabs{gap:2px;padding:8px 6px}.st-tabs button{padding:0 6px;font-size:13px}}
 .st-chat{margin-top:12px;font-size:12px;color:#6f7a88;line-height:1.7;height:62px;overflow:hidden}
 .st-chat b{color:#9aa6b5;font-weight:600}
@@ -459,6 +494,7 @@ details.fold .in{padding:0 16px 16px}
 <body>
 
 <!-- 시작 -->
+<div id="rot" role="alert"><b>폰을 세로로 돌려 주세요</b><span>메신저와 사이트 화면은 세로에 맞춰 만들었습니다.</span></div>
 <section id="start" class="scr on">
   <div class="bgimg"></div><div class="shade"></div>
   <div class="in">
@@ -582,7 +618,8 @@ try { if (localStorage.getItem('tok7.big')) setBig(true); } catch (e) {}
 $('#btnSnd').onclick = () => { sndOn = !sndOn; $('#btnSnd').innerHTML = '소리 <br>' + (sndOn ? '켬' : '끔'); $('#btnSnd').setAttribute('aria-pressed', sndOn); };
 
 /* ---------- HUD ---------- */
-const hw = n => (n >= 1e6 ? (n / 1e4).toFixed(1).replace(/\.0$/, '') + '만' : Math.round(n).toLocaleString('ko-KR')) + '<small>원</small>';
+// 칸이 좁아 1만 원부터는 «만» 단위로 줄여 쓴다(33만, 1.3만)
+const hw = n => (n >= 1e4 ? (n / 1e4).toFixed(n >= 1e6 ? 0 : 1).replace(/\.0$/, '') + '만' : Math.round(n).toLocaleString('ko-KR')) + '<small>원</small>';
 function hud(){
   $('#hDay').textContent = S.day;
   $('#hWallet').innerHTML = hw(S.wallet);
@@ -854,7 +891,7 @@ function siteLive(cfg){
     const lhis = ['좌3짝', '우4짝', '우3홀', '좌4홀', '좌3짝', '우3홀', '우4짝', '좌3짝'];
     let ldRound = 180 + (Math.random() * 100 | 0);
     const ldAttr = (s, k) => [s, String(k), (s === 'L') === (k === 3) ? 'E' : 'O'];
-    const ldRoad = nw => lhis.slice(-5).map((h, k, a) => `<i class="ld ${h.endsWith('짝') ? 'e' : ''} ${nw && k === a.length - 1 ? 'nw' : ''}">${h}</i>`).join('');
+    const ldRoad = nw => lhis.slice(-4).map((h, k, a) => `<i class="ld ${h.endsWith('짝') ? 'e' : ''} ${nw && k === a.length - 1 ? 'nw' : ''}">${h}</i>`).join('');
     const ldBase = () => `<g stroke="rgba(243,198,75,.6)" stroke-width="5" stroke-linecap="round"><line x1="110" y1="${LT}" x2="110" y2="${LB}"/><line x1="290" y1="${LT}" x2="290" y2="${LB}"/></g><g id="ldRungs"></g>${[['좌', 110, 106, '#1c2230'], ['우', 290, 106, '#1c2230'], ['홀', 110, 334, '#2c6bc0'], ['짝', 290, 334, '#c0425e']].map(([t, x, y, f]) => `<g id="ldN${t}"><circle cx="${x}" cy="${y}" r="19" fill="${f}" stroke="#f3c64b" stroke-width="1.5"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="Pretendard,sans-serif">${t}</text></g>`).join('')}<path id="ldPath" fill="none" stroke="#5fe08a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g id="ldBall" style="opacity:0"><circle r="9" fill="#fff" stroke="#5fe08a" stroke-width="3"/></g>`;
     function ladRender(){ $('#stStage').innerHTML = `<div class="st-his" id="stRoad">${ldRoad()}</div><svg viewBox="0 0 400 500" id="ldSvg" aria-hidden="true">${ldBase()}</svg><div class="cv" id="ldCv">5분 사다리 · ${ldRound}회차</div>`; }
     el.innerHTML = `
@@ -903,7 +940,7 @@ function siteLive(cfg){
         st.className = 'st-stage ld-st';
         ladRender();
         bt.className = 'st-bet lad';
-        bt.innerHTML = '<button class="lr" data-s="L">좌<small>1.95</small></button><button class="t" data-s="3">3줄<small>1.95</small></button><button class="o" data-s="O">홀<small>1.95</small></button><button class="lr" data-s="R">우<small>1.95</small></button><button class="t" data-s="4">4줄<small>1.95</small></button><button class="e" data-s="E">짝<small>1.95</small></button>';
+        bt.innerHTML = '<button class="lr" data-s="L">좌<small>1.95</small></button><button class="lr" data-s="R">우<small>1.95</small></button><button class="t" data-s="3">3줄<small>1.95</small></button><button class="t" data-s="4">4줄<small>1.95</small></button><button class="o" data-s="O">홀<small>1.95</small></button><button class="e" data-s="E">짝<small>1.95</small></button>';
         say_('출발·줄 수·도착 중 하나를 골라 거세요');
       } else if (game === 'bac') {
         st.className = 'st-stage';
@@ -921,8 +958,24 @@ function siteLive(cfg){
         bt.innerHTML = '<button class="o" data-s="o">홀<small>1.95배</small></button><button class="e" data-s="e">짝<small>1.95배</small></button>';
         say_('홀 또는 짝을 고르세요');
       }
-      $('.st-body').scrollTop = 0;
+      fit();
+      { const bd = $('.st-body'), st = $('#stStage'), top = st.getBoundingClientRect().top - bd.getBoundingClientRect().top + bd.scrollTop;
+        bd.scrollTop = top + st.offsetHeight + 40 > bd.clientHeight ? top - 6 : 0; }   // 판이 다 안 들어오면 배너를 밀어 올린다
     }
+    // 게임판이 읽는 칸보다 크면 줄여서 한 화면에 들어오게(키 작은 폰)
+    function fit(){
+      const st = $('#stStage'), bd = $('.st-body'); if (!st || !bd) return;
+      st.style.width = ''; st.style.margin = ''; const lv = st.querySelector('.lv'); if (lv) lv.style.height = '';
+      const avail = bd.clientHeight - $('#stMsg').offsetHeight - 20, over = st.offsetHeight - avail;
+      if (over <= 0 || avail < 120) return trimRoad();
+      if (game === 'slot' || game === 'lad') { st.style.width = Math.floor(avail * (game === 'lad' ? .8 : 1.5)) + 'px'; st.style.margin = '0 auto'; }
+      else if (game === 'bac' && lv) lv.style.height = Math.max(36, lv.offsetHeight - over) + 'px';
+      trimRoad();
+    }
+    // 사다리 기록 칩이 판 폭을 넘으면 오래된 것부터 뺀다
+    function trimRoad(){ const r = game === 'lad' && $('#stRoad'); if (!r) return; while (r.children.length > 1 && r.scrollWidth > r.clientWidth + 1) r.firstElementChild.remove(); }
+    const onRz = () => fit();
+    window.addEventListener('resize', onRz);
     stage(); bal(); showStake();
     $('#stStage').onclick = e => {
       const b = e.target.closest('.od button'); if (!b || game !== 'toto' || busy || done || mod) return;
@@ -992,6 +1045,7 @@ function siteLive(cfg){
           const [hg, ag] = opts[Math.random() * opts.length | 0];
           const gl = [...Array(hg).fill('h'), ...Array(ag).fill('a')].map(t => ({ t, m:5 + (Math.random() * 80 | 0) })).sort((x, y) => x.m - y.m);
           if (late) gl[gl.length - 1].m = 88;
+          { const bd = $('.st-body'), rr = row.getBoundingClientRect(), br = bd.getBoundingClientRect(); if (rr.bottom > br.bottom) bd.scrollTop += rr.bottom - br.bottom + 8; else if (rr.top < br.top) bd.scrollTop -= br.top - rr.top + 8; }   // 지금 진행 중인 경기가 보이게
           let ch = 0, ca = 0; sc.textContent = '0 : 0';
           for (const m of [15, 30, 45, 60, 75, 85, 90]) {
             mi.textContent = m === 45 ? '전반 종료' : m < 45 ? `전반 ${m}'` : `후반 ${m}'`;
@@ -1034,7 +1088,7 @@ function siteLive(cfg){
           d += ` L${nx} ${ny}`; if (py === ny) pop();
         }
         $(`#ldN${par === 'O' ? '홀' : '짝'} circle`).setAttribute('stroke-width', '4');
-        lhis.push(`${s === 'L' ? '좌' : '우'}${k}${par === 'O' ? '홀' : '짝'}`); $('#stRoad').innerHTML = ldRoad(true);
+        lhis.push(`${s === 'L' ? '좌' : '우'}${k}${par === 'O' ? '홀' : '짝'}`); $('#stRoad').innerHTML = ldRoad(true); trimRoad();
         $('#stMsg').textContent = '';
         say_(`${s === 'L' ? '좌' : '우'} 출발 · ${k}줄 · ${par === 'O' ? '홀' : '짝'}`);
         await wait(350);
@@ -1080,12 +1134,13 @@ function siteLive(cfg){
       if (w) { wins++; say_(winMsg || `적중  +${nf(delta)}원`, 'w'); ding(); } else { say_(lossMsg || `미적중  −${nf(amt)}원`, 'l'); thud(); }
       S.bets.push({ day:S.day, out: w ? 'W' : 'L', stake:amt, game }); sess.push([w ? 'W' : 'L', amt, delta, game]);
       bal(); showStake();
+      if (game === 'toto') { const bd = $('.st-body'), mr = $('#stMsg').getBoundingClientRect(), br = bd.getBoundingClientRect(); if (mr.bottom > br.bottom) bd.scrollTop += mr.bottom - br.bottom + 8; }   // 적중·낙첨 문구가 보이게
       await wait(600); busy = false;
       if (S.site <= 0 && cfg.topup) { thud(); await modal(cfg.topup[0], cfg.topup[1], cfg.topup[2], true); }
       if (S.site <= 0 || n >= cfg.max || (!cfg.bust && limit() <= 0)) return finish();
       if (game === 'toto' || game === 'lad') {   // 다음 판: 새 경기표 / 새 회차
         await wait(900);
-        if (game === 'toto') { newMatches(); ttRender(); } else { ldRound++; ladRender(); }
+        if (game === 'toto') { newMatches(); ttRender(); const bd = $('.st-body'), st = $('#stStage'); bd.scrollTop += st.getBoundingClientRect().top - bd.getBoundingClientRect().top - 6; } else { ldRound++; ladRender(); fit(); }
       }
       lock(false);
       if (!cfg.bust && n >= cfg.min) { if (cfg.wd === 'freeze') $('#stWd').classList.add('hot'); else $('#stOut').disabled = false; }
@@ -1106,7 +1161,7 @@ function siteLive(cfg){
       } else modal('환전 불가', '최소 환전 금액은 50,000원입니다.');
     };
     $('#stOut').onclick = () => { if (busy || mod) return; if (!done) return finish(); close(); };
-    function close(){ clearInterval(feedT); el.classList.remove('on'); el.innerHTML = ''; ovSync(); res({ b:sess, ms:Date.now() - t0 }); }
+    function close(){ clearInterval(feedT); window.removeEventListener('resize', onRz); el.classList.remove('on'); el.innerHTML = ''; ovSync(); res({ b:sess, ms:Date.now() - t0 }); }
   });
 }
 
