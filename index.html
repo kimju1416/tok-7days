@@ -344,6 +344,85 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .st-modal .bx.hot{border:2px solid #d4a017}
 .st-modal .bx.hot b{color:#b3261e;font-size:20px}
 .st-modal .bx.hot button{background:#d4a017;color:#11151c}
+/* 로비·연출 */
+#site{overflow:hidden}
+#site.lob .st-stake,#site.lob .st-chips,#site.lob .st-bet,#site.lob #stBan,#site.lob #stMsg{display:none}
+.st-top .lg{background:linear-gradient(100deg,#f3c64b 0%,#fff3c4 45%,#f3c64b 60%,#c8962a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 3.2s linear infinite}
+@keyframes shn{from{background-position:120% 0}to{background-position:-100% 0}}
+.st-top .bal b{transition:color .2s}
+.st-top .bal b.up{color:#5fe08a;text-shadow:0 0 12px rgba(95,224,138,.7)}
+.st-top .bal b.dn{color:#ff7d7d}
+.st-tabs button.lb{color:#f3c64b}
+.st-tabs button.lb.on{color:#11151c}
+.st-stage.lb-st{background:none;border:0;border-radius:0;min-height:0;overflow:visible}
+.lobby{display:flex;flex-direction:column;gap:10px}
+.jp{position:relative;border-radius:14px;padding:12px 14px 13px;background:radial-gradient(ellipse at 50% 0%,#5b3d0b 0%,#1a1206 70%);border:1px solid #8a6a22;text-align:center;overflow:hidden}
+.jp::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 20deg,rgba(243,198,75,.13) 20deg 30deg,transparent 30deg 60deg,rgba(243,198,75,.13) 60deg 70deg,transparent 70deg 110deg,rgba(243,198,75,.13) 110deg 120deg,transparent 120deg 180deg,rgba(243,198,75,.13) 180deg 190deg,transparent 190deg 250deg,rgba(243,198,75,.13) 250deg 260deg,transparent 260deg 300deg,rgba(243,198,75,.13) 300deg 310deg,transparent 310deg);animation:rot 14s linear infinite}
+.jp small{position:relative;display:block;font-size:11px;font-weight:800;letter-spacing:.2em;color:#f3c64b}
+.jp b{position:relative;display:block;font-size:30px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-shadow:0 0 14px rgba(243,198,75,.75),0 2px 0 #7a5410}
+.jp span{position:relative;display:block;font-size:11px;color:#d9c48f;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes rot{to{transform:rotate(360deg)}}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gc{position:relative;height:112px;border-radius:12px;overflow:hidden;background:#11151c center/cover;border:1px solid #2a3240;text-align:left;padding:0;color:#fff;display:block;width:100%}
+.gc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.85) 100%)}
+.gc::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:swp 3.6s ease-in-out infinite}
+.gc:nth-child(2)::after{animation-delay:.7s}.gc:nth-child(3)::after{animation-delay:1.4s}.gc:nth-child(4)::after{animation-delay:2.1s}.gc:nth-child(5)::after{animation-delay:2.8s}
+@keyframes swp{0%,55%{left:-60%}85%,100%{left:130%}}
+.gc.wd{grid-column:1/3;height:96px}
+.gc em{position:absolute;left:8px;top:8px;z-index:1;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:4px;padding:1px 6px;background:#d92d2d;color:#fff}
+.gc em.hot{background:#f3c64b;color:#11151c;animation:hb 1s ease-in-out infinite}
+@keyframes hb{50%{transform:scale(1.12)}}
+.gc u{position:absolute;right:8px;top:8px;z-index:1;text-decoration:none;font-size:10px;background:rgba(0,0,0,.6);border-radius:4px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.gc u i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5fe08a;margin-right:4px;vertical-align:1px;animation:ty 1.4s infinite}
+.gc b{position:absolute;left:10px;bottom:24px;z-index:1;font-size:18px;font-weight:800;text-shadow:0 1px 4px #000}
+.gc small{position:absolute;left:10px;right:8px;bottom:8px;z-index:1;font-size:11px;color:#d6dbe2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc:active{transform:scale(.97)}
+.lb-tk{height:20px;overflow:hidden;font-size:12px;color:#c8d0da;background:#11151c;border:1px solid #232a35;border-radius:8px;padding:0 10px;line-height:20px;white-space:nowrap;text-overflow:ellipsis}
+.lb-tk b{color:#f3c64b}
+.lb-tk div{animation:in .35s ease-out}
+/* 칩 날아가기·동전·떠오르는 금액 */
+.fx{position:absolute;left:0;top:0;z-index:9;pointer-events:none}
+.fx.chip{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,#f3c64b 0 38%,#11151c 39% 46%,#f3c64b 47% 100%);border:3px dashed #fff;box-shadow:0 3px 8px rgba(0,0,0,.6);animation:chipf .45s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes chipf{from{transform:translate(var(--x0),var(--y0)) scale(1)}to{transform:translate(var(--x1),var(--y1)) scale(.6);opacity:.2}}
+.fx.coin{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c9,#f3c64b 45%,#a8761a);box-shadow:0 0 6px rgba(243,198,75,.8);animation:coin var(--t) cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes coin{0%{transform:translate(var(--x0),var(--y0)) scale(.4) rotateY(0)}30%{opacity:1}100%{transform:translate(var(--x1),var(--y1)) scale(1) rotateY(720deg);opacity:0}}
+.fx.flt{font-size:22px;font-weight:900;color:#5fe08a;text-shadow:0 0 10px rgba(95,224,138,.8),0 2px 0 #0b0e14;white-space:nowrap;animation:flt 1.3s ease-out forwards}
+.fx.flt.l{color:#ff7d7d;text-shadow:0 2px 0 #0b0e14}
+@keyframes flt{from{transform:translate(var(--x0),var(--y0)) translateX(-50%) scale(.7);opacity:0}15%{opacity:1}to{transform:translate(var(--x0),calc(var(--y0) - 70px)) translateX(-50%) scale(1.1);opacity:0}}
+.st-stage.shk{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.vg{position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 90px 30px rgba(217,45,45,.65);animation:vg .7s ease-out forwards}
+@keyframes vg{from{opacity:1}to{opacity:0}}
+.st-stage.glow{box-shadow:0 0 0 2px #f3c64b,0 0 26px rgba(243,198,75,.7);animation:glw .5s ease-in-out 3 alternate}
+@keyframes glw{to{box-shadow:0 0 0 2px #fff3c4,0 0 40px rgba(243,198,75,.95)}}
+/* 큰 당첨 */
+.bw{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(60,38,4,.92),rgba(0,0,0,.94) 70%);overflow:hidden;animation:in .25s ease-out}
+.bw::before{content:"";position:absolute;left:50%;top:45%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(from 0deg,rgba(243,198,75,.22) 0 9deg,transparent 9deg 22deg);animation:rot 9s linear infinite}
+.bw small{position:relative;font-size:13px;font-weight:800;letter-spacing:.3em;color:#f3c64b}
+.bw b{position:relative;font-size:54px;font-weight:900;line-height:1;margin:6px 0 10px;background:linear-gradient(180deg,#fffbe6 0%,#f3c64b 55%,#b57f15 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #5a3c06) drop-shadow(0 0 18px rgba(243,198,75,.6));animation:bwp .6s cubic-bezier(.3,1.6,.5,1) both}
+.bw.mg b{font-size:60px}
+@keyframes bwp{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.bw strong{position:relative;font-size:34px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(95,224,138,.8)}
+.bw p{position:relative;font-size:13px;color:#e6d6a8;margin-top:10px;text-align:center;padding:0 24px}
+/* 판 연출 */
+.bc .cd{animation:deal .38s cubic-bezier(.25,.8,.35,1) both;transform-origin:50% 50%}
+@keyframes deal{0%{transform:translate(70px,-90px) rotate(-25deg) rotateY(180deg) scale(.7);opacity:0}55%{transform:translate(0,0) rotate(0) rotateY(90deg) scale(1);opacity:1}100%{transform:none}}
+.bc .hand.win .cards{animation:hwin .6s ease-in-out 2 alternate}
+@keyframes hwin{to{filter:drop-shadow(0 0 10px rgba(243,198,75,.95))}}
+.bc .hand.win .tt{animation:bwp .45s cubic-bezier(.3,1.6,.5,1) both}
+.sl-st .reel.spn{filter:blur(2.5px) brightness(1.15);animation:rspin .09s linear infinite}
+@keyframes rspin{from{background-position:center -30%}to{background-position:center 130%}}
+.sl-st .reel.stp{animation:rstop .35s cubic-bezier(.3,1.7,.5,1)}
+@keyframes rstop{0%{transform:translateY(-14%)}100%{transform:none}}
+.sl-st.win .reel{animation:rwin .4s ease-in-out 4 alternate}
+@keyframes rwin{to{box-shadow:0 0 0 3px #f3c64b,0 0 22px rgba(243,198,75,.95)}}
+.oe-st .num.drop{animation:bdrop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bdrop{0%{transform:translateY(-120px) scale(.6)}60%{transform:translateY(8px) scale(1.06)}100%{transform:none}}
+.oe-st .num.rol{animation:brol .25s linear infinite}
+@keyframes brol{50%{transform:translateY(-6px) rotate(25deg)}}
+.stk{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:#11151c;background:#f3c64b;border-radius:4px;padding:1px 6px;vertical-align:2px;animation:hb .8s ease-in-out infinite}
+@media(max-height:820px){.gc{height:92px}.gc.wd{height:80px}.jp{padding:8px 12px 9px}.jp b{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.gc::after,.jp::before,.bw::before,.st-top .lg{animation:none}}
 body.big .m .bb,body.big .chs button,body.big #narr .ops button,body.big .row .pv{font-size:18px}
 body.big #narr p{font-size:19px}
 body.big .row .nm,body.big .rhead .ttl{font-size:17px}
@@ -840,7 +919,9 @@ function day(n, title, sub, time, lock = true){
 
 /* ---------- 도박 사이트(극 중) ---------- */
 // 승률 설정표: 이 사이트 «운영자»가 날마다 걸어 둔 값. 어느 게임을 고르든 같은 값으로 굴러간다.
-const RIG = { 1:.72, 2:.68, 3:.25, 4:.45, 5:.9 };
+const RIG = { 1:.85, 2:.8, 3:.25, 4:.45, 5:.9 };
+// 처음 몇 판은 승률표와 상관없이 무조건 이긴다(cfg.firstN). 그 판들은 «이벤트»라며 배당도 두 배(cfg.boost).
+const FIRSTN = { 1:3, 2:2, 5:1 };
 // cfg: {floor:시작 잔액의 이 비율은 못 걸게(1회 한도), min:최소 판, max:최대 판, bust:true면 0원 될 때까지, first:'W'면 첫 판은 이김,
 //       wd:'min'|'rolling'|'freeze', note:(잔액, {n, wins, start}) => 끝났을 때 문구}
 async function site(cfg){
@@ -858,12 +939,23 @@ async function site(cfg){
 function siteLive(cfg){
   return new Promise(res => {
     const el = $('#site'), start = S.site, P0 = RIG[S.day] || .45, sess = [], t0 = Date.now();
-    let game = 'bac', stake = 0, n = 0, wins = 0, busy = false, done = false, mod = false;
+    let game = 'lobby', stake = 0, n = 0, wins = 0, busy = false, done = false, mod = false, streak = 0, shown = S.site;
+    const fN = cfg.firstN || (cfg.first === 'W' ? 1 : 0);   // 처음 몇 판은 무조건 이기게(미끼)
+    let jp = 1284000000 + (Math.random() * 9e6 | 0);
+    const GAMES = [
+      { g:'slot', n:'잭팟 슬롯', s:'그림 3개 맞추면 최대 5배 · 잭팟 적립 중', img:'s-slotbg', b:'HOT', wd:1 },
+      { g:'bac', n:'라이브 바카라', s:'테이블 07 · 실시간 딜러', img:'s-dealer', b:'LIVE' },
+      { g:'oe', n:'홀짝', s:'1분 추첨 · 1.95배', img:'s-ball', b:'LIVE' },
+      { g:'toto', n:'스포츠', s:'해외 축구 · 묶으면 배당 UP', img:'s-stadium', b:'HOT' },
+      { g:'lad', n:'사다리', s:'5분 회차 · 1.95배', img:'s-ladder', b:'NEW' },
+    ];
+    const GNM = { slot:'슬롯', bac:'바카라', oe:'홀짝', toto:'스포츠', lad:'사다리' };
+    const lobHTML = () => `<div class="lobby"><div class="jp"><small>PROGRESSIVE JACKPOT</small><b id="jpV">${nf(jp)}원</b><span id="jpL">누적 잭팟은 슬롯 그림 3개가 맞을 때 터집니다</span></div><div class="gg">${GAMES.map(x => `<button class="gc ${x.wd ? 'wd' : ''}" data-g="${x.g}" style="background-image:url(img/${x.img}.jpg)"><em class="${x.b === 'HOT' ? 'hot' : ''}">${x.b}</em><u><i></i><span>${nf(120 + (Math.random() * 700 | 0))}</span>명</u><b>${x.n}</b><small>${x.s}</small></button>`).join('')}</div><div class="lb-tk" id="lbTk"><div><b>${names[0]}</b> 님 슬롯 5배 +${nf(480000)}원</div></div></div>`;
     const road = ['B','P','B','B','P','T','P','B','P','P','B','P'], his = ['홀','짝','짝','홀','짝','홀','홀','짝','홀','짝','짝','홀'];
     const names = ['kim***','ace77**','도**','lucky**','seo***','민**','jjang**','vip***','won2**','하**'];
     const talk = ['뱅커 줄 탔다 따라와', '방금 30 먹음', '환전 5분 컷 ㄹㅇ', '오늘 느낌 옴', '슬롯 터짐ㅋㅋ', '3연승 중', '본전 찾았다', '플 플 플 간다', '충전하고 옴', '이번 판 뱅커'];
     const minBet = cfg.bust ? Math.max(1000, Math.round(start * .2 / 1000) * 1000) : 1000;
-    const limit = () => cfg.bust ? S.site : Math.max(0, Math.floor((S.site - (cfg.floor || 0) * start) / 1000) * 1000);
+    const limit = () => cfg.bust ? S.site : Math.min(cfg.cap || 1e9, Math.max(0, Math.floor((S.site - (cfg.floor || 0) * start) / 1000) * 1000));
     const nf = v => v.toLocaleString('ko-KR');
     // 스포츠(토토): 가상의 팀·리그. 배당은 실제 사설 사이트에서 흔한 범위로 둔다.
     const CLUBS = ['아르벤 FC', '칼도르 시티', '노르빅 유나이티드', '세라드 로버스', '몬테비 FC', '렌하임 SC', '올트란 시티', '베스카 FC', '트리안 유나이티드', '케이린 SC', '도르마 FC', '살벤 시티'];
@@ -897,7 +989,7 @@ function siteLive(cfg){
     el.innerHTML = `
       <div class="st-top"><span class="lg">ACE CASINO</span><span class="bal">보유머니<b id="stBal"></b></span></div>
       <div class="st-mq"><span>${'첫충 30% · 매충 10% · 5분 환전 · 24시간 고객센터 · 추천인 수당 지급 · 미성년자 인증 없음 · '.repeat(4)}</span></div>
-      <div class="st-tabs" id="stTabs"><button data-g="bac" class="on">바카라</button><button data-g="slot">슬롯</button><button data-g="oe">홀짝</button><button data-g="toto">스포츠</button><button data-g="lad">사다리</button><span class="st-live">접속 <b id="stOn">2,481</b>명</span></div>
+      <div class="st-tabs" id="stTabs"><button data-g="lobby" class="lb on">로비</button><button data-g="bac">바카라</button><button data-g="slot">슬롯</button><button data-g="oe">홀짝</button><button data-g="toto">스포츠</button><button data-g="lad">사다리</button><span class="st-live">접속 <b id="stOn">2,481</b>명</span></div>
       <div class="st-body">
         <div class="st-ban" id="stBan"><b>첫충 30%</b><span>신규 가입 즉시 지급 · 5분 환전 · 매충 10%</span></div>
         <div class="st-stage" id="stStage"></div>
@@ -915,7 +1007,34 @@ function siteLive(cfg){
       <div class="st-modal" id="stModal" role="dialog" aria-modal="true"><div class="bx"><b id="stMT"></b><p id="stMP"></p><button id="stMB">확인</button></div></div>`;
     el.classList.add('on'); ovSync();
     const say_ = (t, c) => { const m = $('#stMsg'); m.textContent = t; m.className = 'st-msg ' + (c || ''); };
-    const bal = () => { $('#stBal').textContent = won(S.site); };
+    const bal = () => {
+      const b = $('#stBal'), to = S.site, fr = shown; shown = to; clearInterval(bal.t);
+      if (fr === to) { b.textContent = won(to); return; }
+      b.className = to > fr ? 'up' : 'dn';
+      const t1 = Date.now(), D = Math.min(1300, 450 + Math.abs(to - fr) / 150);
+      bal.t = setInterval(() => { const p = Math.min(1, (Date.now() - t1) / D); b.textContent = won(Math.round(fr + (to - fr) * (1 - Math.pow(1 - p, 3)))); if (p >= 1) { clearInterval(bal.t); setTimeout(() => { b.className = ''; }, 600); } }, 40);
+    };
+    // 연출: 칩·동전·떠오르는 금액·흔들림·큰 당첨 화면
+    const ctr = nd => { const r = nd.getBoundingClientRect(), E = el.getBoundingClientRect(); return [r.left - E.left + r.width / 2, r.top - E.top + r.height / 2]; };
+    const fx = (cls, x0, y0, x1, y1, t, txt) => { const d = document.createElement('div'); d.className = 'fx ' + cls; d.style.cssText = `--x0:${x0}px;--y0:${y0}px;--x1:${x1}px;--y1:${y1}px;--t:${t}s`; if (txt) d.textContent = txt; el.appendChild(d); setTimeout(() => d.remove(), t * 1000 + 300); };
+    const thudS = () => beep(230, .06, 'square', .06);
+    const coinSnd = () => [1319, 1568, 2093, 2637, 3136].forEach((f, k) => setTimeout(() => beep(f, .09, 'triangle', .1), k * 65));
+    const burst = (x, y, k) => { for (let q = 0; q < k; q++) { const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130; fx('coin', x, y, x + Math.cos(a) * d, y + Math.sin(a) * d - 50, .7 + Math.random() * .5); } };
+    const rain = k => { const W = el.clientWidth, H = el.clientHeight; for (let q = 0; q < k; q++) { const x = Math.random() * W; setTimeout(() => fx('coin', x, -20, x + (Math.random() * 80 - 40), H + 20, 1.1 + Math.random() * 1.1), Math.random() * 900); } };
+    const floatTxt = (t, nd, cls) => { const [x, y] = ctr(nd); fx('flt ' + (cls || ''), x, y, 0, 0, 1.3, t); };
+    const shake = () => { const st = $('#stStage'); st.classList.remove('shk', 'glow'); void st.offsetWidth; st.classList.add('shk'); const v = document.createElement('div'); v.className = 'vg'; el.appendChild(v); setTimeout(() => v.remove(), 800); };
+    const glow = () => { const st = $('#stStage'); st.classList.remove('glow', 'shk'); void st.offsetWidth; st.classList.add('glow'); };
+    async function bigWin(v, mega, sub){
+      const o = document.createElement('div'); o.className = 'bw' + (mega ? ' mg' : '');
+      o.innerHTML = `<small>${mega ? 'CONGRATULATIONS' : 'WINNER'}</small><b>${mega ? 'MEGA WIN' : 'BIG WIN'}</b><strong>+0원</strong>${sub ? `<p>${sub}</p>` : ''}`;
+      el.appendChild(o); const s = o.querySelector('strong'); let skip = false; o.onclick = () => { skip = true; };
+      coinSnd(); rain(mega ? 44 : 28); buzz([60, 40, 60, 40, 120]);
+      const t1 = Date.now(), D = 1500;
+      for (;;) { const p = skip ? 1 : Math.min(1, (Date.now() - t1) / D); s.textContent = '+' + nf(Math.round(v * (1 - Math.pow(1 - p, 3)))) + '원'; if (p >= 1) break; if (Math.random() < .35) beep(1700 + Math.random() * 900, .04, 'triangle', .05); await wait(45); }
+      coinSnd();
+      for (let k = 0; k < 28 && !skip; k++) await wait(45);
+      o.remove();
+    }
     const showStake = () => { stake = Math.max(0, Math.min(stake, limit())); $('#stStake').textContent = won(stake); slipUI(); };
     const lock = v => el.querySelectorAll('#stBet button,#stChips button,#stTabs button,#stClr').forEach(b => b.disabled = v);
     const modal = (t, p, btn, hot) => new Promise(r => {
@@ -928,6 +1047,8 @@ function siteLive(cfg){
       const st = $('#stStage'), bt = $('#stBet');
       el.querySelectorAll('#stTabs button').forEach(b => b.classList.toggle('on', b.dataset.g === game));
       bt.className = 'st-bet';
+      el.classList.toggle('lob', game === 'lobby');
+      if (game === 'lobby') { st.className = 'st-stage lb-st'; st.innerHTML = lobHTML(); bt.innerHTML = ''; $('.st-body').scrollTop = 0; return; }
       const ban = $('#stBan'); ban.classList.toggle('tt', game === 'toto');
       ban.innerHTML = game === 'toto' ? '<b>스포츠 첫충 30%</b><span>실시간 배당 · 묶을수록 배당 UP</span>' : '<b>첫충 30%</b><span>신규 가입 즉시 지급 · 5분 환전 · 매충 10%</span>';
       if (game === 'toto') {
@@ -964,7 +1085,7 @@ function siteLive(cfg){
     }
     // 게임판이 읽는 칸보다 크면 줄여서 한 화면에 들어오게(키 작은 폰)
     function fit(){
-      const st = $('#stStage'), bd = $('.st-body'); if (!st || !bd) return;
+      const st = $('#stStage'), bd = $('.st-body'); if (!st || !bd || game === 'lobby') return;
       st.style.width = ''; st.style.margin = ''; const lv = st.querySelector('.lv'); if (lv) lv.style.height = '';
       const avail = bd.clientHeight - $('#stMsg').offsetHeight - 20, over = st.offsetHeight - avail;
       if (over <= 0 || avail < 120) return trimRoad();
@@ -978,6 +1099,8 @@ function siteLive(cfg){
     window.addEventListener('resize', onRz);
     stage(); bal(); showStake();
     $('#stStage').onclick = e => {
+      const gc = e.target.closest('.gc');
+      if (gc) { if (busy || done || mod) return; game = gc.dataset.g; pop(); stage(); return; }
       const b = e.target.closest('.od button'); if (!b || game !== 'toto' || busy || done || mod) return;
       const q = b.dataset.q, k = +b.dataset.k;
       if (slip[q] === k) delete slip[q]; else slip[q] = k;
@@ -991,7 +1114,15 @@ function siteLive(cfg){
       c.insertAdjacentHTML('beforeend', `<div>${line}</div>`);
       while (c.children.length > 3) c.firstChild.remove();
       $('#stOn').textContent = nf(2400 + (Math.random() * 180 | 0));
+      const tk = $('#lbTk');
+      if (tk) {
+        const g = ['slot', 'bac', 'oe', 'toto', 'lad'][Math.random() * 5 | 0], m = g === 'slot' ? [2, 5, 5][Math.random() * 3 | 0] : g === 'toto' ? (Math.random() * 12 + 3).toFixed(1) : '1.95';
+        tk.innerHTML = `<div><b>${names[Math.random() * names.length | 0]}</b> 님 ${GNM[g]} ${m}배 +${nf(((Math.random() * 90 | 0) + 4) * 5000)}원</div>`;
+        el.querySelectorAll('.gc u span').forEach(s => { s.textContent = nf(Math.max(60, +s.textContent.replace(/,/g, '') + (Math.random() * 30 - 14 | 0))); });
+        if (Math.random() < .25) $('#jpL').textContent = `방금 ${names[Math.random() * names.length | 0]} 님 잭팟 ${nf(((Math.random() * 40 | 0) + 8) * 100000)}원 당첨`;
+      }
     }, 1700);
+    const jpT = setInterval(() => { jp += 1000 + (Math.random() * 9000 | 0); const v = $('#jpV'); if (v) v.textContent = nf(jp) + '원'; }, 110);
     function finish(){
       done = true; lock(true);
       const nt = $('#stNote'); nt.textContent = typeof cfg.note === 'function' ? cfg.note(S.site, { n, wins, start }) : cfg.note; nt.classList.add('on');
@@ -1011,11 +1142,13 @@ function siteLive(cfg){
     const handFor = t => { const k = t <= 5 ? 3 : 2, v = []; let sum = 0; for (let q = 0; q < k - 1; q++) { const x = Math.random() * 10 | 0; v.push(x); sum += x; } v.push(((t - sum) % 10 + 10) % 10); return v; };
     $('#stBet').onclick = async e => {
       const b = e.target.closest('button'); if (!b || busy || done || mod) return;
+      if (game === 'lobby') return;
       const pick = b.dataset.s, amt = Math.min(stake, limit());
       if (pick === 'TT' && !Object.keys(slip).length) return say_('경기 결과를 하나 이상 고르세요');
       if (amt <= 0) return say_(limit() <= 0 ? '베팅 한도에 걸렸습니다. 환전하거나 닫으세요' : '베팅 금액을 먼저 고르세요');
       if (amt < minBet && amt < S.site) return say_(`이 방의 최소 베팅은 ${won(minBet)}입니다`);
       busy = true; lock(true); n++;
+      { const [x0, y0] = ctr($('#stStake')), [x1, y1] = ctr($('#stStage')); fx('chip', x0, y0, x1, y1, .45); beep(520, .04, 'square', .05); }
       { const bd = $('.st-body'), sg = $('#stStage'); bd.scrollTop += sg.getBoundingClientRect().top - bd.getBoundingClientRect().top - 6; }   // 배너는 밀어 올리고 판이 보이게
       // 승패는 여기서 정해진다. 무엇을 골랐는지는 보지 않는다.
       let pw = P0;
@@ -1024,7 +1157,10 @@ function siteLive(cfg){
       // 토토는 묶은 배당만큼 맞힐 확률을 깎는다: 배당이 두 배가 되면 확률은 절반.
       if (pick === 'TT') pw = Math.min(.95, pw * 1.9 / totOdds());
       let w = Math.random() < pw;
-      if (n === 1 && cfg.first && pick !== 'T' && (pick !== 'TT' || totOdds() <= 4)) w = cfg.first === 'W';
+      // 처음 fN판은 무조건 이기게 한다(타이·배당 4 넘는 묶음은 빼고). boost가 있으면 배당도 두 배로 «이벤트»를 붙인다.
+      const forced = n <= fN && pick !== 'T' && (pick !== 'TT' || totOdds() <= 4);
+      if (forced) w = true;
+      const boosted = forced && !!cfg.boost;
       let delta = -amt, lossMsg = null, winMsg = null;
       if (game === 'toto') {
         const ks = Object.keys(slip).map(Number).sort(), to = totOdds(), st = $('#stStage'), miss = new Set();
@@ -1061,7 +1197,7 @@ function siteLive(cfg){
           }
           await wait(picked ? 260 : 80);
         }
-        if (w) { delta = Math.round(amt * (to - 1)); if (delta > 200000) { delta = 200000; winMsg = `적중  +200,000원 (1회 최대 적중금 제한)`; } }
+        if (w) delta = Math.round(amt * (to - 1));
         else if (near) lossMsg = `한 경기 차이로 낙첨  −${nf(amt)}원`;
       } else if (game === 'lad') {
         const want = w ? pick : LOPP[pick];
@@ -1115,23 +1251,34 @@ function siteLive(cfg){
         if (w) { const k = rnd(); fin = [k, k, k]; }
         else if (Math.random() < .45) { const k = rnd(); let o2; do { o2 = rnd(); } while (o2 === k); fin = [k, k, o2]; }
         else { fin = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5).slice(0, 3); }
-        say_(`${nf(amt)}원`);
+        say_(`${nf(amt)}원`); $('#stStage').classList.remove('win');
         const set = (r, v) => { r.style.backgroundImage = `url(img/sym${v}.jpg)`; };
-        const sp = setInterval(() => rs.forEach(r => { if (!r.dataset.stop) set(r, rnd()); }), 80);
-        for (let q = 0; q < 3; q++) { await wait(q === 2 && fin[0] === fin[1] ? 900 : 480); rs[q].dataset.stop = 1; set(rs[q], fin[q]); pop(); }
+        rs.forEach(r => { r.classList.remove('stp'); r.classList.add('spn'); });
+        const sp = setInterval(() => { rs.forEach(r => { if (!r.dataset.stop) set(r, rnd()); }); beep(300 + Math.random() * 200, .025, 'square', .025); }, 80);
+        for (let q = 0; q < 3; q++) { await wait(q === 2 && fin[0] === fin[1] ? 1100 : 520); rs[q].dataset.stop = 1; rs[q].classList.remove('spn'); set(rs[q], fin[q]); void rs[q].offsetWidth; rs[q].classList.add('stp'); thudS(); }
         clearInterval(sp); rs.forEach(r => delete r.dataset.stop);
-        if (w) { const r = Math.random(), mult = r < .6 ? 1.5 : r < .9 ? 2 : 5; delta = Math.round(amt * (mult - 1)); }
+        if (w) { const r = Math.random(), mult = boosted ? 5 : r < .6 ? 1.5 : r < .9 ? 2 : 5; delta = Math.round(amt * (mult - 1)); $('#stStage').classList.add('win'); }
       } else {
         const side = w ? pick : (pick === 'o' ? 'e' : 'o'), num = (Math.random() * 14 | 0) * 2 + (side === 'o' ? 1 : 2), ne = $('#stNum');
-        ne.className = 'num'; say_(`${pick === 'o' ? '홀' : '짝'}에 ${nf(amt)}원`);
-        const sp = setInterval(() => { ne.textContent = (Math.random() * 28 | 0) + 1; }, 70);
-        await wait(1300); clearInterval(sp);
-        ne.textContent = num; ne.classList.add(side);
+        ne.className = 'num rol'; say_(`${pick === 'o' ? '홀' : '짝'}에 ${nf(amt)}원`);
+        const sp = setInterval(() => { ne.textContent = (Math.random() * 28 | 0) + 1; beep(500 + Math.random() * 300, .02, 'triangle', .03); }, 70);
+        await wait(1400); clearInterval(sp);
+        ne.textContent = num; ne.className = 'num drop ' + side; thudS();
         his.push(side === 'o' ? '홀' : '짝'); $('#stRoad').innerHTML = roadHTML(his, true);
         if (w) delta = Math.round(amt * .95);
       }
+      if (w && boosted && game !== 'slot') delta *= 2;
+      if (game === 'toto' && delta > 200000) { delta = 200000; winMsg = `적중  +200,000원 (1회 최대 적중금 제한)`; }
       money({ site: delta });
-      if (w) { wins++; say_(winMsg || `적중  +${nf(delta)}원`, 'w'); ding(); } else { say_(lossMsg || `미적중  −${nf(amt)}원`, 'l'); thud(); }
+      streak = w ? streak + 1 : 0;
+      if (w) {
+        wins++; say_(winMsg || `${boosted ? (game === 'slot' ? '이벤트 잭팟 5배 · ' : '이벤트 배당 2배 · ') : ''}적중  +${nf(delta)}원`, 'w');
+        if (streak >= 2) $('#stMsg').insertAdjacentHTML('beforeend', `<span class="stk">${streak}연승</span>`);
+        glow();
+        if (boosted || delta >= amt * 2) { bal(); await bigWin(delta, delta >= amt * 4 || delta >= 100000, boosted ? (game === 'slot' ? cfg.boost.replace('배당 2배', '슬롯 잭팟 5배') : cfg.boost) : ''); }
+        else { ding(); coinSnd(); const [x, y] = ctr($('#stStage')); burst(x, y, 16); }
+        floatTxt('+' + nf(delta), $('#stBal'));
+      } else { say_(lossMsg || `미적중  −${nf(amt)}원`, 'l'); thud(); shake(); floatTxt('−' + nf(amt), $('#stBal'), 'l'); }
       S.bets.push({ day:S.day, out: w ? 'W' : 'L', stake:amt, game }); sess.push([w ? 'W' : 'L', amt, delta, game]);
       bal(); showStake();
       if (game === 'toto') { const bd = $('.st-body'), mr = $('#stMsg').getBoundingClientRect(), br = bd.getBoundingClientRect(); if (mr.bottom > br.bottom) bd.scrollTop += mr.bottom - br.bottom + 8; }   // 적중·낙첨 문구가 보이게
@@ -1161,7 +1308,7 @@ function siteLive(cfg){
       } else modal('환전 불가', '최소 환전 금액은 50,000원입니다.');
     };
     $('#stOut').onclick = () => { if (busy || mod) return; if (!done) return finish(); close(); };
-    function close(){ clearInterval(feedT); window.removeEventListener('resize', onRz); el.classList.remove('on'); el.innerHTML = ''; ovSync(); res({ b:sess, ms:Date.now() - t0 }); }
+    function close(){ clearInterval(feedT); clearInterval(jpT); clearInterval(bal.t); window.removeEventListener('resize', onRz); el.classList.remove('on'); el.innerHTML = ''; ovSync(); res({ b:sess, ms:Date.now() - t0 }); }
   });
 }
 
@@ -1214,7 +1361,7 @@ async function routeA(){
   await narr('링크를 누르자 가입 화면이 떴다.\n신분증도, 나이 확인도 없다.', null, null,
     `<div class="form"><div><span>이름</span><span>입력함</span></div><div><span>휴대전화</span><span>입력함</span></div><div><span>환전 계좌</span><span>내 통장 번호</span></div><div><span>추천인 코드</span><span>SJ0412</span></div><div><span>충전 입금 계좌</span><span>개인 명의 (박*호)</span></div></div>`);
   money({ wallet:-10000, site:13000 }); S.put += 10000;
-  await site({ floor:.5, min:3, max:8, first:'W', wd:'min',
+  await site({ floor:.5, min:3, max:8, cap:30000, firstN:3, boost:'신규 회원 이벤트 · 처음 세 판 배당 2배', wd:'min',
     note: (b, t) => b > 13000 ? `${t.n}판 만에 만 원이 ${won(b)}이 됐다. 오늘은 여기까지 하고 자자.` : `보유머니 ${won(b)}. 조금 잃었지만 감은 잡은 것 같다. 내일 다시 해 보자.` });
   T('오후 10:31');
   await say('seo', '한서준', S.site > 13000 ? '봤지? 되잖아ㅋㅋ' : '첫날은 원래 그럼. 내일 감 옴');
@@ -1223,7 +1370,7 @@ async function routeA(){
 
   await day(2, '따는 날', '화요일, 3교시 수학 시간', '오전 11:12', false);
   await narr('선생님이 칠판에 문제를 푸는 동안 책상 아래로 사이트를 켰다.\n어제 딴 돈이 그대로 있다.');
-  await site({ floor:.5, min:4, max:10, first:'W', wd:'rolling',
+  await site({ floor:.5, min:4, max:10, cap:30000, firstN:2, boost:'출석 이벤트 · 오늘 첫 두 판 배당 2배', wd:'rolling',
     note: b => `보유머니 ${won(b)}. 수업 내용은 하나도 기억나지 않는다.` });
   await narr(S.flags.rolling
     ? '환전은 막혀 있었다. 300%를 채우려면 계속 걸어야 한다.\n화면 속 돈은 아직 내 돈이 아니다.'
@@ -1788,10 +1935,11 @@ async function end(id){
     <div class="box"><p style="font-size:14px">바카라를 하든 슬롯을 돌리든, 어디에 걸든 상관없었습니다. 이 사이트는 아래 표대로 이길 확률을 걸어 두었고, 내가 고른 것은 결과에 아무 영향을 주지 못했습니다.</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px">
       <tr style="color:#6F6052;font-size:12px"><td style="padding:6px 0">날</td><td>운영자가 건 승률</td><td style="text-align:right">내 결과</td></tr>
-      ${days.map(d => { const a = S.bets.filter(b => b.day === d), w = a.filter(b => b.out === 'W').length; return `<tr style="border-top:1px solid var(--bd)"><td style="padding:8px 0;font-weight:700">DAY ${d}</td><td>${d === 3 ? '25%, 여섯 판 뒤 0%' : Math.round(RIG[d] * 100) + '%'}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${a.length}판 중 ${w}판</td></tr>`; }).join('')}
+      ${days.map(d => { const a = S.bets.filter(b => b.day === d), w = a.filter(b => b.out === 'W').length; return `<tr style="border-top:1px solid var(--bd)"><td style="padding:8px 0;font-weight:700">DAY ${d}</td><td>${d === 3 ? '25%, 여섯 판 뒤 0%' : (FIRSTN[d] ? `처음 ${'한두세'[FIRSTN[d] - 1]} 판 100%, 그 뒤 ` : '') + Math.round(RIG[d] * 100) + '%'}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${a.length}판 중 ${w}판</td></tr>`; }).join('')}
     </table>
     <div class="seq">${days.map(d => `<span>DAY ${d}</span>` + S.bets.filter(b => b.day === d).map(b => `<i class="${b.out === 'W' ? 'w' : 'l'}" title="${GN[b.game] || ''}">${b.out === 'W' ? '승' : '패'}</i>`).join('')).join('')}</div>
-    <p style="font-size:14px;margin-top:12px">처음 이틀은 따게 해서 붙잡고, 판돈이 커진 날 걷어 갔습니다. 다섯째 날에 다시 크게 따게 한 것은 환전을 막고 보증금을 받아 내기 위해서였습니다. 슬롯에서 그림 두 개가 맞고 하나만 어긋난 것도, 스포츠에서 여러 경기를 묶은 표가 마지막 한 경기에서 자주 깨진 것도 «아깝다»고 느끼게 하려고 넣은 장치입니다.</p>
+    <p style="font-size:14px;margin-top:12px">첫날 처음 세 판과 둘째 날 처음 두 판은 무엇을 고르든 이기게 되어 있었습니다. «신규 회원 이벤트», «출석 이벤트»라며 배당까지 두 배로 얹어 준 것도, 화면 가득 터지는 BIG WIN과 동전 소리도 처음 만 원이 금세 몇 배로 불어나는 경험을 몸에 새기려는 장치입니다. 처음에 크게 딴 기억이 있는 사람일수록 잃기 시작한 뒤에도 그만두지 못합니다.</p>
+    <p style="font-size:14px;margin-top:8px">처음 이틀은 따게 해서 붙잡고, 판돈이 커진 날 걷어 갔습니다. 다섯째 날에 다시 크게 따게 한 것은 환전을 막고 보증금을 받아 내기 위해서였습니다. 슬롯에서 그림 두 개가 맞고 하나만 어긋난 것도, 스포츠에서 여러 경기를 묶은 표가 마지막 한 경기에서 자주 깨진 것도 «아깝다»고 느끼게 하려고 넣은 장치입니다.</p>
     <p style="font-size:14px;margin-top:8px">스포츠에서 경기를 묶으면 배당은 곱해서 커지지만, 맞힐 확률은 그보다 더 빨리 줄어듭니다. 이 사이트는 배당이 두 배가 되면 맞힐 확률을 절반으로 깎았습니다. 사다리도 출발·줄 수·도착이 미리 정해진 결과를 그림으로 보여 줄 뿐, 공이 내려가는 길은 내가 건 것과 상관이 없었습니다.</p>
     <p style="font-size:14px;margin-top:8px">실제 불법 사이트는 누구의 감독도 받지 않습니다. 결과를 바꾸거나 환전을 거부해도 이용자는 따질 곳이 없고, 신고하려면 자신이 불법 도박을 했다는 사실부터 밝혀야 합니다. 조작이 전혀 없는 정식 카지노의 바카라도 걸 때마다 평균 1% 남짓씩 잃도록 만들어져 있어서, 오래 할수록 잃는 쪽으로 가까워집니다.</p></div></div>` : '';
   $('#end').innerHTML = `
@@ -1822,7 +1970,7 @@ async function end(id){
         <div class="stat"><b>54.0%</b><p>청소년 절반 이상이 도박 광고를 본 적이 있습니다. 배너·팝업 38.7%, 문자 33.6%, SNS 19.3%.</p></div>
       </div>
       <p class="src">한국도박문제예방치유원 「2025년 청소년 도박 실태조사」(전국 633개교 13,481명, 2025년 12월 발표) · 서울시 청소년 대리입금 집중 수사 발표(2025년 10월) · 형법 제246조, 전자금융거래법, 대부업법(2025년 7월 22일 개정 시행)</p></div>
-      <div class="sec"><h3>이야기 속 장치</h3><details class="fold"><summary>우연처럼 보였던 일 15가지<span class="o">펼치기</span><span class="c">접기</span></summary><div class="in">
+      <div class="sec"><h3>이야기 속 장치</h3><details class="fold"><summary>우연처럼 보였던 일 17가지<span class="o">펼치기</span><span class="c">접기</span></summary><div class="in">
         <div class="dev"><b>수익 인증과 추천 코드</b><p>딴 날의 화면만 올라오고 잃은 날은 올라오지 않습니다. 추천 코드로 가입시킨 사람은 수당을 받기 때문에 친구가 홍보를 맡게 됩니다.</p></div>
         <div class="dev"><b>첫 충전 보너스</b><p>보너스를 받는 순간 "합계의 300%를 베팅해야 환전" 같은 조건이 붙습니다. 돈을 더 주는 장치가 아니라 못 나가게 묶는 장치입니다.</p></div>
         <div class="dev"><b>처음에 따는 경험</b><p>처음 며칠 딴 기억이 "나는 된다"는 믿음을 만듭니다. 그 뒤에 잃은 돈은 실력이 아니라 운이 나빴던 탓으로 돌리게 됩니다.</p></div>
@@ -1834,6 +1982,8 @@ async function end(id){
         <div class="dev"><b>라이브 딜러와 본매</b><p>사람이 직접 카드를 돌리는 화면은 조작이 없을 것 같은 믿음을 줍니다. 지난 결과를 줄 세운 표는 «흐름»이 있는 것처럼 보이게 하지만 다음 판과는 아무 상관이 없습니다.</p></div>
         <div class="dev"><b>아깝게 빗나감</b><p>슬롯에서 두 개가 맞고 하나가 어긋나는 장면을 일부러 자주 보여 줍니다. 진 판인데도 거의 이겼다고 느껴 한 번 더 누르게 됩니다.</p></div>
         <div class="dev"><b>경기 묶기와 최대 적중금</b><p>스포츠 화면은 경기를 여러 개 묶을수록 배당이 곱해져 커 보이게 만듭니다. 하지만 맞혀야 할 경기도 함께 늘어 확률은 더 빨리 줄어들고, 크게 맞혀도 «1회 최대 적중금»에 막힙니다. 마지막 경기 막판 실점으로 떨어지는 장면은 «거의 맞혔다»는 느낌을 남깁니다.</p></div>
+        <div class="dev"><b>처음엔 무조건 따게</b><p>첫날 처음 세 판, 둘째 날 처음 두 판은 무엇을 고르든 이기도록 정해져 있었고 «이벤트»라며 배당도 두 배였습니다. 처음 크게 딴 경험은 «나는 감이 있다»는 착각을 남기고, 잃기 시작해도 그때의 돈을 되찾으려 계속 걸게 만듭니다.</p></div>
+        <div class="dev"><b>화려한 화면과 소리</b><p>잭팟 금액이 쉬지 않고 올라가고, 딸 때마다 동전이 쏟아지고 BIG WIN이 화면을 덮습니다. 질 때는 화면이 잠깐 흔들릴 뿐 금방 다음 판이 열립니다. 이긴 기억은 크게, 진 기억은 작게 남도록 꾸민 것입니다. 로비에 뜨는 다른 사람의 당첨 소식도 모두 지어낸 것입니다.</p></div>
         <div class="dev"><b>5분마다 돌아오는 회차</b><p>사다리·홀짝 같은 게임은 몇 분마다 새 회차가 열려 쉴 틈을 주지 않습니다. 공이 내려가는 그림은 이미 정해진 결과를 보여 주는 연출일 뿐이고, 판이 짧을수록 같은 시간에 잃는 돈은 커집니다.</p></div>
         <div class="dev"><b>잔액 0원일 때 뜨는 충전 창</b><p>돈이 떨어진 바로 그 순간 «본전 회복 보너스»와 «급전 상담»을 띄웁니다. 가장 후회하고 가장 되찾고 싶은 때를 노립니다.</p></div>
         <div class="dev"><b>추천 수당</b><p>내 코드로 가입한 사람이 잃을수록 수당이 쌓입니다. 수당은 대개 환전되지 않고 보유머니로만 들어와 다시 걸게 만듭니다. 링크를 돌리면 도박을 돕거나 홍보한 것으로 처벌받을 수 있습니다.</p></div>
