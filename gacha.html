@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뽑기 실험실 — STOP 도박예방교육</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="확률 1% 뽑기를 직접 실험해 보는 수업용 모의실험. 1학년 «게임 속 뽑기와 도박 구별하기» 활동지와 함께 씁니다.">
+<meta property="og:title" content="뽑기 실험실 — STOP 도박예방교육">
+<meta property="og:description" content="확률 1% 뽑기, 100번이면 나올까요. 수업용 모의실험입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:80px}
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;counter-reset:sec}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
+
+/* 위 띠 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar .top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;max-width:1200px;margin:0 auto}
+.bar b{font-size:16px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px;display:flex;align-items:center;gap:10px}
+.bar b::before{content:'';flex:none;width:18px;height:18px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+
+/* 단추 */
+.btn{font:inherit;font-size:16px;font-weight:700;height:52px;padding:0 24px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.inv{background:var(--ink);color:var(--bg)}
+.btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* 첫 화면 */
+.hero{padding:64px 0 0}
+.over{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:16px}
+h1{font-size:56px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.lead{font-size:20px;margin-top:14px;max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:40px}
+.facts div{padding:16px 24px 18px 0;border-right:1px solid var(--line)}
+.facts div+div{padding-left:24px}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:14px;font-weight:600;color:var(--sub)}
+.facts dd{font-size:52px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.facts small{font-size:17px;color:var(--sub);font-weight:600;margin-left:4px;letter-spacing:0}
+.sim{font-size:13px;color:var(--sub);margin-top:12px}
+
+/* 단계: 왼쪽에 번호와 이름, 오른쪽에 내용 */
+section{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;padding-top:88px}
+section>*{grid-column:2;min-width:0}
+h2{grid-column:1!important;grid-row:1/span 40;align-self:start;position:sticky;top:80px;font-size:15px;font-weight:800;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:12px}
+h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;margin-bottom:10px}
+h3{font-size:36px;font-weight:800;line-height:1.3;letter-spacing:-.025em;margin-bottom:10px}
+h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:40px 0 4px}
+.desc{color:var(--sub);margin-bottom:24px;max-width:680px}
+.note{font-size:14px;color:var(--sub);margin-top:12px}
+.say{font-size:24px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:24px;min-height:1.45em}
+.say em{font-style:normal;color:var(--red)}
+.key{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 20px;margin-top:28px;font-size:22px;font-weight:700;line-height:1.5;letter-spacing:-.015em}
+
+/* 숫자 줄 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:24px}
+.nums.two{grid-template-columns:repeat(2,1fr)}
+.nums div{padding:12px 20px 14px 0;border-right:1px solid var(--line)}
+.nums div+div{padding-left:20px}
+.nums div:last-child{border-right:0}
+.nums dt{font-size:14px;font-weight:600;color:var(--sub)}
+.nums dd{font-size:44px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.nums small{font-size:16px;color:var(--sub);font-weight:600;margin-left:3px;letter-spacing:0}
+
+/* 뽑은 칸 */
+.cells{display:grid;grid-template-columns:repeat(auto-fill,18px);gap:4px;margin-top:20px;min-height:40px}
+.cells i{width:18px;height:18px;border:1px solid var(--ink);border-radius:2px}
+.cells i.h{background:var(--ink)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{flex:none;width:14px;height:14px;border:1px solid var(--ink);border-radius:2px}
+.legend i.h{background:var(--ink)}
+.legend i.o{border-radius:50%;border-width:1.5px}
+
+/* 입력 */
+.ask{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.ask label,.ask .lb{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;font-weight:700}
+input[type=number]{font:inherit;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;width:120px;height:52px;padding:0 12px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);text-align:right}
+.seg{display:flex}
+.seg button{font:inherit;font-size:16px;font-weight:700;height:52px;min-width:76px;padding:0 14px;border:1px solid var(--ink);border-left-width:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button:first-child{border-left-width:1px;border-radius:2px 0 0 2px}
+.seg button:last-child{border-radius:0 2px 2px 0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.msg{font-size:15px;font-weight:700;color:var(--red);margin-top:10px;min-height:1.7em}
+
+/* 100명 */
+.crowd{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8%;aspect-ratio:1;max-width:380px}
+.dots i{border-radius:50%;border:1.5px solid var(--line)}
+.dots i.e{border-color:var(--ink)}
+.dots i.f{border-color:var(--ink);background:var(--ink)}
+.crowd .nums{margin-top:0}
+
+/* 표 */
+.tw{border-top:2px solid var(--ink);margin-top:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+th,td{text-align:left;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap;padding-top:10px;padding-bottom:10px}
+th:last-child,td:last-child{padding-right:0}
+td.k{font-weight:800}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.big{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.none{color:var(--sub);font-size:15px;padding:16px 0}
+
+/* ○× 고르기 */
+.ox{display:inline-flex}
+.ox button{font:inherit;font-size:20px;font-weight:800;line-height:1;width:52px;height:48px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ox button:first-child{border-radius:2px 0 0 2px}
+.ox button:last-child{border-left-width:0;border-radius:0 2px 2px 0}
+.ox button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.oxt td .st{display:inline-block;font-size:13px;font-weight:700;margin-left:10px;min-width:3em}
+.oxt td .st.g{color:var(--ok)}
+.oxt td .st.b{color:var(--red)}
+.why{list-style:none;padding:0;margin-top:16px}
+.why li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.why li b{font-weight:800}
+
+/* 도움 받는 곳 */
+.help{display:grid;grid-template-columns:repeat(2,1fr);margin-top:20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.help a{padding:18px 20px 20px 0;text-decoration:none;border-right:1px solid var(--line)}
+.help a+a{padding-left:20px}
+.help a:last-child{border-right:0}
+.help b{display:block;font-size:56px;font-weight:900;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.help span{font-size:14px;color:var(--sub)}
+
+/* 접는 칸 */
+details{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:56px}
+summary{cursor:pointer;padding:18px 0;list-style:none;display:grid;grid-template-columns:1fr 24px;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:26px;font-weight:300;line-height:1;text-align:center}
+details[open] summary::after{content:'\2212'}
+summary b{font-weight:800;font-size:20px;letter-spacing:-.02em}
+summary small{font-size:14px;color:var(--sub);font-weight:500;margin-left:10px}
+summary:hover b{color:var(--red)}
+details .in{padding:0 0 24px;font-size:16px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:10px 16px}
+.kv dt{font-weight:800;font-size:14px;padding-top:2px}
+ol{padding-left:20px}
+li{margin:4px 0}
+li::marker{color:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(--ink);padding-top:16px}
+
+/* 교실 큰 화면 */
+@media(min-width:1200px){
+  body{font-size:19px}
+  h1{font-size:68px}
+  .lead{font-size:23px}
+  h3{font-size:42px}
+  .say{font-size:28px}
+  .key{font-size:25px}
+  table{font-size:19px}
+  th{font-size:15px}
+  td.big{font-size:32px}
+  .nums dd{font-size:56px}
+  .facts dd{font-size:64px}
+  .cells{grid-template-columns:repeat(auto-fill,22px);gap:5px}
+  .cells i{width:22px;height:22px}
+  .btn{height:56px;font-size:18px}
+  .btn.sm{height:36px;font-size:13px}
+  .why li{font-size:19px}
+}
+@media(max-width:1000px){
+  h1{font-size:44px}
+  section{grid-template-columns:140px minmax(0,1fr);column-gap:32px}
+  h2::before{font-size:48px}
+  .nums dd{font-size:36px}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  main{padding:0 20px 72px}
+  .bar .top{padding:0 20px}
+  .hero{padding-top:36px}
+  h1{font-size:34px}
+  .lead{font-size:17px}
+  .facts dd{font-size:30px}
+  .facts small{font-size:13px;margin-left:2px}
+  .facts div{padding:12px 8px 14px 0}
+  .facts div+div{padding-left:12px}
+  section{display:block;padding-top:60px}
+  h2{position:static;display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+  h2::before{font-size:36px;margin-bottom:0}
+  h3{font-size:25px}
+  .say{font-size:20px}
+  .key{font-size:18px}
+  .nums dd{font-size:28px}
+  .nums small{font-size:13px}
+  .nums div{padding:10px 8px 12px 0}
+  .nums div+div{padding-left:12px}
+  .row .btn{flex:1 1 0;padding:0 10px}
+  .crowd{grid-template-columns:1fr;gap:24px}
+  .dots{max-width:300px}
+  .help{grid-template-columns:1fr;border-bottom:0}
+  .help a,.help a+a{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .help b{font-size:44px}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{margin-top:12px}
+  /* 좁은 화면에서는 표를 줄마다 쌓는다 */
+  .stack{overflow:visible}
+  .stack thead{display:none}
+  .stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0;border:0;text-align:right}
+  .stack td[data-l]::before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--sub);text-align:left}
+  .stack td.k{display:block;text-align:left;font-size:17px;padding-bottom:6px}
+  .oxt .ox{order:2}
+  .oxt td .st{margin:0 0 0 auto;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.btn,.seg{display:none!important}h2{position:static}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="top"><b>STOP 도박예방교육</b><a class="btn sm" href="archive.html#sGame">자료 모음</a></div>
+</div>
+
+<main>
+
+<div class="hero">
+  <p class="over">1학년 창의적 체험활동 1회 · 게임 속 뽑기와 도박 구별하기</p>
+  <h1>뽑기 실험실</h1>
+  <p class="lead">확률이 1%면 100번 뽑으면 꼭 나올까요. 먼저 예상하고, 실험으로 확인합니다.</p>
+  <dl class="facts">
+    <div><dt>한 번 뽑는 값</dt><dd>1,000<small>원</small></dd></div>
+    <div><dt>원하는 것이 나올 확률</dt><dd>1<small>%</small></dd></div>
+    <div><dt>100번 뽑으면 쓰는 돈</dt><dd>100,000<small>원</small></dd></div>
+  </dl>
+  <p class="sim">수업용 모의실험, 실제 돈이 아닙니다.</p>
+</div>
+
+<!-- 단계 1 -->
+<section id="s1">
+  <h2>혼자 뽑아 보기</h2>
+  <h3>몇 번째에 나올까요</h3>
+  <p class="desc">단추를 눌러 뽑습니다. 네모 한 칸이 뽑기 한 번입니다.</p>
+  <div class="row">
+    <button class="btn inv" id="d1" type="button">1번 뽑기</button>
+    <button class="btn inv" id="d10" type="button">10번 뽑기</button>
+    <button class="btn" id="dR" type="button">처음부터</button>
+  </div>
+  <dl class="nums" aria-live="polite">
+    <div><dt>뽑은 횟수</dt><dd><span id="aN">0</span><small>번</small></dd></div>
+    <div><dt>쓴 돈</dt><dd><span id="aM">0</span><small>원</small></dd></div>
+    <div><dt>나온 횟수</dt><dd><span id="aH">0</span><small>번</small></dd></div>
+  </dl>
+  <p class="say" id="aSay" aria-live="polite">아직 뽑지 않았습니다.</p>
+  <div class="cells" id="aCells" aria-hidden="true"></div>
+  <p class="legend"><span><i></i>나오지 않음</span><span><i class="h"></i>나옴</span></p>
+</section>
+
+<!-- 단계 2 -->
+<section id="s2">
+  <h2>100명이 뽑으면</h2>
+  <h3><span class="bCnt">100</span>번씩 뽑으면 100명 가운데 몇 명이 한 번도 못 뽑을까요</h3>
+  <p class="desc">먼저 예상을 적습니다. 그다음 실험합니다.</p>
+  <div class="ask">
+    <div>
+      <span class="lb" id="bSegL">한 사람이 뽑는 횟수</span>
+      <div class="seg" id="bSeg" role="group" aria-labelledby="bSegL">
+        <button type="button" data-n="50" aria-pressed="false">50번</button>
+        <button type="button" data-n="100" aria-pressed="true">100번</button>
+        <button type="button" data-n="200" aria-pressed="false">200번</button>
+      </div>
+    </div>
+    <div>
+      <label for="bGuess">내 예상</label>
+      <div class="inp"><input type="number" id="bGuess" min="0" max="100" step="1" inputmode="numeric" placeholder="0~100"><span>명</span></div>
+    </div>
+    <button class="btn inv" id="bRun" type="button">실험하기</button>
+  </div>
+  <p class="msg" id="bMsg" aria-live="polite"></p>
+
+  <div class="crowd">
+    <div>
+      <div class="dots" id="bDots" aria-hidden="true"></div>
+      <p class="legend"><span><i class="o"></i>한 번도 못 뽑은 사람</span><span><i class="o h"></i>한 번 이상 뽑은 사람</span></p>
+    </div>
+    <div>
+      <dl class="nums two" aria-live="polite">
+        <div><dt>내 예상</dt><dd><span id="bG">–</span><small>명</small></dd></div>
+        <div><dt>실험 결과</dt><dd><span id="bE">–</span><small>명</small></dd></div>
+      </dl>
+      <p class="say" id="bSay" aria-live="polite">점 하나가 한 사람입니다.</p>
+      <p class="note">실험할 때마다 값이 조금씩 달라집니다. 여러 번 해 보고 활동지에 옮겨 적습니다.</p>
+    </div>
+  </div>
+
+  <h4>실험 기록</h4>
+  <div class="tw stack">
+    <table>
+      <thead><tr><th>회차</th><th class="n">뽑는 횟수</th><th class="n">한 사람이 쓴 돈</th><th class="n">내 예상</th><th class="n">빈손 수</th></tr></thead>
+      <tbody id="bLog"></tbody>
+    </table>
+    <p class="none" id="bNone">아직 실험하지 않았습니다.</p>
+  </div>
+</section>
+
+<!-- 단계 3 -->
+<section id="s3">
+  <h2>계산으로 확인</h2>
+  <h3>한 번도 못 뽑을 확률</h3>
+  <p class="desc">한 번 뽑아서 나오지 않을 확률은 0.99입니다. 한 번도 못 뽑을 확률은 0.99를 뽑는 횟수만큼 곱한 값입니다.</p>
+  <div class="tw stack">
+    <table>
+      <thead><tr><th>뽑는 횟수</th><th class="n">쓴 돈</th><th class="n">식</th><th class="n">한 번도 못 뽑을 확률</th><th class="n">100명이면</th></tr></thead>
+      <tbody>
+        <tr><td class="k">50번</td><td class="n" data-l="쓴 돈">50,000원</td><td class="n" data-l="식">0.99를 50번 곱함 = 0.605</td><td class="n big" data-l="한 번도 못 뽑을 확률">약 61%</td><td class="n" data-l="100명이면">약 61명</td></tr>
+        <tr><td class="k">100번</td><td class="n" data-l="쓴 돈">100,000원</td><td class="n" data-l="식">0.99를 100번 곱함 = 0.366</td><td class="n big" data-l="한 번도 못 뽑을 확률">약 37%</td><td class="n" data-l="100명이면">약 37명</td></tr>
+        <tr><td class="k">200번</td><td class="n" data-l="쓴 돈">200,000원</td><td class="n" data-l="식">0.99를 200번 곱함 = 0.134</td><td class="n big" data-l="한 번도 못 뽑을 확률">약 13%</td><td class="n" data-l="100명이면">약 13명</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="key">확률 1%는 100번에 한 번 보장이 아닙니다. 뽑기는 앞 결과를 기억하지 않아서 매번 1%입니다.</p>
+</section>
+
+<!-- 단계 4 -->
+<section id="s4">
+  <h2>뽑기와 도박</h2>
+  <h3>세 조건에 맞춰 봅니다</h3>
+  <p class="desc">도박은 돈이나 값진 것을 걸고, 우연으로 정해지는 결과에 따라 얻거나 잃는 일입니다. 조건에 맞으면 ○, 아니면 ×를 누릅니다.</p>
+  <div class="tw stack oxt">
+    <table>
+      <thead><tr><th>사례</th><th>돈이나 값진 것을 건다</th><th>우연으로 정해진다</th><th>얻거나 잃는다</th></tr></thead>
+      <tbody id="cBody"></tbody>
+    </table>
+  </div>
+  <div class="row" style="margin-top:20px">
+    <button class="btn inv" id="cCheck" type="button">확인하기</button>
+    <button class="btn" id="cReset" type="button">다시 하기</button>
+  </div>
+  <p class="say" id="cSay" aria-live="polite"></p>
+  <ul class="why" id="cWhy"></ul>
+  <p class="key" id="cKey" hidden>돈을 내고 하는 뽑기는 세 조건에 모두 맞습니다. 참가비 없는 추첨은 거는 것이 없어서 잃는 것도 없습니다.</p>
+</section>
+
+<!-- 도움 받는 곳 -->
+<section id="sHelp">
+  <h2>도움 받는 곳</h2>
+  <h3>걱정되는 일이 있으면 이야기합니다</h3>
+  <p class="desc">나나 친구의 일로 고민이 있으면 선생님께 말하거나 아래 번호로 전화합니다. 상담 내용은 비밀로 지켜집니다.</p>
+  <div class="help">
+    <a href="tel:1336"><b>1336</b><span>한국도박문제예방치유원 · 매일 오전 9시~밤 10시</span></a>
+    <a href="tel:1388"><b>1388</b><span>청소년상담 · 24시간</span></a>
+  </div>
+
+  <details>
+    <summary><b>수업에서 쓰는 법<small>교사용</small></b></summary>
+    <div class="in">
+      <dl class="kv">
+        <dt>쓰는 차시</dt>
+        <dd>1학년 창의적 체험활동 표준 프로그램 1회 «게임 속 뽑기와 도박 구별하기»(45분)</dd>
+        <dt>짝 활동지</dt>
+        <dd><a href="ws/g1-1.html">활동지 «게임 속 뽑기와 도박 구별하기»</a></dd>
+        <dt>진행 순서</dt>
+        <dd>
+          <ol>
+            <li>활동지 활동 1의 표를 학생이 먼저 채웁니다. 그다음 단계 4를 교사 화면에서 함께 눌러 확인합니다.</li>
+            <li>활동지 활동 2에 예상을 적게 한 뒤 단계 2를 50번, 100번으로 실험합니다. 결과를 활동지에 옮겨 적습니다.</li>
+            <li>[다시 실험]을 두세 번 눌러 값이 달라짐을 보여 주고, 단계 3의 계산값과 견줍니다.</li>
+            <li>단계 1은 도입이나 남는 시간에 씁니다. 학생의 실제 결제 경험과 금액은 묻지 않습니다. 끝에 도움 받는 곳을 다시 알립니다.</li>
+          </ol>
+        </dd>
+      </dl>
+    </div>
+  </details>
+
+  <footer>STOP 도박예방교육 · 수업용 모의실험입니다. 화면의 돈은 모두 가상의 숫자입니다.</footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* 설정: 한 번에 1,000원, 확률 1% */
+var PRICE=1000, P=0.01, MAX_SOLO=1000, PEOPLE=100;
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function $(id){return document.getElementById(id)}
+/* 세 자리마다 쉼표 */
+function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function txt(el,s){el.textContent=s}
+
+/* 일정 시간에 걸쳐 0→total까지 단계를 밟는다. 동작 줄이기 설정이면 바로 끝낸다. */
+function play(total,ms,step,done){
+  if(reduce||total<=1){step(total);done&&done();return}
+  var t0=Date.now();
+  var id=setInterval(function(){
+    var k=Math.min(total,Math.ceil(total*(Date.now()-t0)/ms));
+    step(k);
+    if(k>=total){clearInterval(id);done&&done()}
+  },30);
+}
+
+/* ---------- 단계 1: 혼자 뽑아 보기 ---------- */
+var solo={n:0,hit:0,busy:false};
+var aCells=$('aCells');
+
+function soloShow(){
+  txt($('aN'),num(solo.n));
+  txt($('aM'),num(solo.n*PRICE));
+  txt($('aH'),num(solo.hit));
+}
+function soloLock(on){
+  solo.busy=on;
+  var full=solo.n>=MAX_SOLO;
+  $('d1').disabled=on||full;
+  $('d10').disabled=on||full;
+  $('dR').disabled=on;
+}
+function soloDraw(k){
+  if(solo.busy)return;
+  k=Math.min(k,MAX_SOLO-solo.n);
+  if(k<=0)return;
+  /* 결과는 한 번에 정하고, 칸은 차례로 채운다 */
+  var res=[],i;
+  for(i=0;i<k;i++)res.push(Math.random()<P);
+  var shown=0,lastHit=0;
+  soloLock(true);
+  play(k,k*40,function(upto){
+    for(;shown<upto;shown++){
+      solo.n++;
+      var c=document.createElement('i');
+      if(res[shown]){solo.hit++;lastHit=solo.n;c.className='h'}
+      aCells.appendChild(c);
+    }
+    soloShow();
+  },function(){
+    var money=num(solo.n*PRICE)+'원';
+    if(lastHit){
+      txt($('aSay'),num(lastHit)+'번째에 나왔습니다. 쓴 돈 '+num(lastHit*PRICE)+'원.');
+    }else if(solo.hit===0){
+      txt($('aSay'),num(solo.n)+'번 뽑았습니다. 아직 나오지 않았습니다. 쓴 돈 '+money+'.');
+    }else{
+      txt($('aSay'),num(solo.n)+'번 뽑았습니다. 이번에는 나오지 않았습니다. 쓴 돈 '+money+'.');
+    }
+    if(solo.n>=MAX_SOLO)txt($('aSay'),$('aSay').textContent+' 1,000번까지 뽑았습니다.');
+    soloLock(false);
+  });
+}
+$('d1').addEventListener('click',function(){soloDraw(1)});
+$('d10').addEventListener('click',function(){soloDraw(10)});
+$('dR').addEventListener('click',function(){
+  if(solo.busy)return;
+  solo.n=0;solo.hit=0;aCells.textContent='';
+  soloShow();txt($('aSay'),'아직 뽑지 않았습니다.');soloLock(false);
+});
+
+/* ---------- 단계 2: 100명이 뽑으면 ---------- */
+var crowd={draws:100,round:0,busy:false};
+var bDots=$('bDots'),dots=[];
+(function(){
+  for(var i=0;i<PEOPLE;i++){var d=document.createElement('i');bDots.appendChild(d);dots.push(d)}
+})();
+
+/* 한 사람이 draws번 뽑아 한 번이라도 나왔는지 */
+function gotOne(draws){
+  for(var i=0;i<draws;i++){if(Math.random()<P)return true}
+  return false;
+}
+function setDraws(n){
+  crowd.draws=n;
+  var bs=$('bSeg').querySelectorAll('button'),i;
+  for(i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',String(+bs[i].getAttribute('data-n')===n));
+  var cs=document.querySelectorAll('.bCnt');
+  for(i=0;i<cs.length;i++)txt(cs[i],String(n));
+}
+$('bSeg').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button'):null;
+  if(!b||crowd.busy)return;
+  setDraws(+b.getAttribute('data-n'));
+});
+
+function crowdRun(){
+  if(crowd.busy)return;
+  var raw=$('bGuess').value.trim(), g=Number(raw);
+  if(raw===''||!isFinite(g)||g<0||g>PEOPLE||Math.floor(g)!==g){
+    txt($('bMsg'),'먼저 예상을 0부터 100 사이의 수로 적습니다.');
+    $('bGuess').focus();
+    return;
+  }
+  txt($('bMsg'),'');
+  var draws=crowd.draws, res=[], i;
+  for(i=0;i<PEOPLE;i++)res.push(gotOne(draws));
+  crowd.busy=true;$('bRun').disabled=true;
+  for(i=0;i<PEOPLE;i++)dots[i].className='';
+  txt($('bG'),String(g));txt($('bE'),'0');
+  txt($('bSay'),draws+'번씩 뽑는 중입니다.');
+  var shown=0,empty=0;
+  play(PEOPLE,600,function(upto){
+    for(;shown<upto;shown++){
+      if(res[shown]){dots[shown].className='f'}else{dots[shown].className='e';empty++}
+    }
+    txt($('bE'),String(empty));
+  },function(){
+    var say=$('bSay');
+    say.textContent='';
+    say.appendChild(document.createTextNode('100명 가운데 '));
+    var em=document.createElement('em');em.textContent=empty+'명';say.appendChild(em);
+    say.appendChild(document.createTextNode('은 '+num(draws*PRICE)+'원을 쓰고도 얻지 못했습니다.'));
+    crowd.round++;
+    var tr=document.createElement('tr');
+    var cells=[
+      ['k','',crowd.round+'회'],
+      ['n','뽑는 횟수',draws+'번'],
+      ['n','한 사람이 쓴 돈',num(draws*PRICE)+'원'],
+      ['n','내 예상',g+'명'],
+      ['n big','빈손 수',empty+'명']
+    ];
+    for(var j=0;j<cells.length;j++){
+      var td=document.createElement('td');
+      td.className=cells[j][0];
+      if(cells[j][1])td.setAttribute('data-l',cells[j][1]);
+      td.textContent=cells[j][2];
+      tr.appendChild(td);
+    }
+    $('bLog').appendChild(tr);
+    $('bNone').hidden=true;
+    crowd.busy=false;$('bRun').disabled=false;
+    txt($('bRun'),'다시 실험');
+  });
+}
+$('bRun').addEventListener('click',crowdRun);
+$('bGuess').addEventListener('keydown',function(e){if(e.key==='Enter')crowdRun()});
+
+/* ---------- 단계 4: 세 조건 ○× ---------- */
+var CONDS=['돈이나 값진 것을 건다','우연으로 정해진다','얻거나 잃는다'];
+var CASES=[
+  {name:'돈을 내고 하는 게임 속 뽑기',ans:[1,1,1],why:[
+    '돈을 내야 뽑을 수 있습니다.',
+    '무엇이 나올지는 확률로 정해집니다.',
+    '원하는 것을 얻기도 하고, 못 얻으면 쓴 돈만큼 잃습니다.']},
+  {name:'친구끼리 돈을 걸고 하는 내기',ans:[1,1,1],why:[
+    '서로 돈을 겁니다.',
+    '결과를 미리 알 수 없습니다. 실력이 섞인 내기도 돈이 걸리면 같은 구조입니다.',
+    '이기면 얻고 지면 잃습니다.']},
+  {name:'참가비 없는 경품 추첨',ans:[0,1,0],why:[
+    '참가비가 없어서 거는 것이 없습니다.',
+    '누가 뽑힐지는 우연으로 정해집니다.',
+    '걸지 않았으므로 잃는 것이 없습니다.']}
+];
+var pick=[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]];
+var cBody=$('cBody');
+
+(function(){
+  for(var r=0;r<CASES.length;r++){
+    var tr=document.createElement('tr');
+    var td=document.createElement('td');td.className='k';td.textContent=CASES[r].name;tr.appendChild(td);
+    for(var c=0;c<3;c++){
+      td=document.createElement('td');td.setAttribute('data-l',CONDS[c]);
+      var box=document.createElement('span');box.className='ox';
+      var marks=['○','×'],vals=[1,0];
+      for(var m=0;m<2;m++){
+        var b=document.createElement('button');
+        b.type='button';b.textContent=marks[m];
+        b.setAttribute('aria-pressed','false');
+        b.setAttribute('aria-label',CASES[r].name+', '+CONDS[c]+': '+(vals[m]?'맞음':'아님'));
+        b.setAttribute('data-r',r);b.setAttribute('data-c',c);b.setAttribute('data-v',vals[m]);
+        box.appendChild(b);
+      }
+      td.appendChild(box);
+      var st=document.createElement('span');st.className='st';td.appendChild(st);
+      tr.appendChild(td);
+    }
+    cBody.appendChild(tr);
+  }
+})();
+
+function oxClear(){
+  var st=cBody.querySelectorAll('.st');
+  for(var i=0;i<st.length;i++){st[i].textContent='';st[i].className='st'}
+  txt($('cSay'),'');$('cWhy').textContent='';$('cKey').hidden=true;
+}
+cBody.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button'):null;
+  if(!b)return;
+  var r=+b.getAttribute('data-r'),c=+b.getAttribute('data-c'),v=+b.getAttribute('data-v');
+  pick[r][c]=v;
+  var sib=b.parentNode.querySelectorAll('button');
+  for(var i=0;i<sib.length;i++)sib[i].setAttribute('aria-pressed',String(sib[i]===b));
+  oxClear();
+});
+$('cCheck').addEventListener('click',function(){
+  var r,c,blank=0,right=0;
+  for(r=0;r<3;r++)for(c=0;c<3;c++)if(pick[r][c]<0)blank++;
+  oxClear();
+  if(blank){txt($('cSay'),'빈칸이 '+blank+'개 남았습니다. 모두 고른 뒤 확인합니다.');return}
+  var rows=cBody.querySelectorAll('tr');
+  for(r=0;r<3;r++){
+    var sts=rows[r].querySelectorAll('.st');
+    for(c=0;c<3;c++){
+      var ok=pick[r][c]===CASES[r].ans[c];
+      sts[c].textContent=ok?'맞음':'다시';
+      sts[c].className='st '+(ok?'g':'b');
+      if(ok){right++}else{
+        var li=document.createElement('li');
+        var bb=document.createElement('b');
+        bb.textContent=CASES[r].name+' · '+CONDS[c]+' → '+(CASES[r].ans[c]?'○':'×');
+        li.appendChild(bb);
+        li.appendChild(document.createTextNode(' '+CASES[r].why[c]));
+        $('cWhy').appendChild(li);
+      }
+    }
+  }
+  txt($('cSay'),right===9?'9칸 모두 맞았습니다.':'9칸 가운데 '+right+'칸이 맞았습니다. 아래 이유를 읽고 다시 고릅니다.');
+  $('cKey').hidden=false;
+});
+$('cReset').addEventListener('click',function(){
+  pick=[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]];
+  var bs=cBody.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed','false');
+  oxClear();
+});
+
+soloShow();
+})();
+</script>
+</body>
+</html>

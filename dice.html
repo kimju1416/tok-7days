@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주사위 손익 실험 — STOP 도박예방교육</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="한 판에 1,000원을 거는 주사위 게임의 손익을 모의실험과 식으로 확인합니다. 수학 심화 «모의실험으로 베팅 손실 확인하기» 활동지와 함께 씁니다.">
+<meta property="og:title" content="주사위 손익 실험 — STOP 도박예방교육">
+<meta property="og:description" content="60판, 600판, 6,000판. 판 수가 늘면 손익은 어떻게 될까요. 수업용 모의실험입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:80px}
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;counter-reset:sec}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
+
+/* 위 띠 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar .top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;max-width:1200px;margin:0 auto}
+.bar b{font-size:16px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px;display:flex;align-items:center;gap:10px}
+.bar b::before{content:'';flex:none;width:18px;height:18px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+
+/* 단추 */
+.btn{font:inherit;font-size:16px;font-weight:700;height:52px;padding:0 24px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.inv{background:var(--ink);color:var(--bg)}
+.btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* 첫 화면 */
+.hero{padding:64px 0 0}
+.over{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:16px}
+h1{font-size:56px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.lead{font-size:20px;margin-top:14px;max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:40px}
+.facts div{padding:16px 24px 18px 0;border-right:1px solid var(--line)}
+.facts div+div{padding-left:24px}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:14px;font-weight:600;color:var(--sub)}
+.facts dd{font-size:52px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.facts small{font-size:17px;color:var(--sub);font-weight:600;margin-left:4px;letter-spacing:0}
+.sim{font-size:13px;color:var(--sub);margin-top:12px}
+
+/* 단계: 왼쪽에 번호와 이름, 오른쪽에 내용 */
+section{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;padding-top:88px}
+section>*{grid-column:2;min-width:0}
+h2{grid-column:1!important;grid-row:1/span 40;align-self:start;position:sticky;top:80px;font-size:15px;font-weight:800;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:12px}
+h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;margin-bottom:10px}
+h3{font-size:36px;font-weight:800;line-height:1.3;letter-spacing:-.025em;margin-bottom:10px}
+h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:40px 0 4px}
+.desc{color:var(--sub);margin-bottom:24px;max-width:680px}
+.note{font-size:14px;color:var(--sub);margin-top:12px}
+.say{font-size:24px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:24px;min-height:1.45em}
+.say em{font-style:normal;color:var(--red)}
+.key{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 20px;margin-top:28px;font-size:22px;font-weight:700;line-height:1.5;letter-spacing:-.015em}
+
+/* 숫자 줄 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:24px}
+.nums.two{grid-template-columns:repeat(2,1fr)}
+.nums div{padding:12px 20px 14px 0;border-right:1px solid var(--line)}
+.nums div+div{padding-left:20px}
+.nums div:last-child{border-right:0}
+.nums dt{font-size:14px;font-weight:600;color:var(--sub)}
+.nums dd{font-size:44px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.nums small{font-size:16px;color:var(--sub);font-weight:600;margin-left:3px;letter-spacing:0}
+
+/* 뽑은 칸 */
+.cells{display:grid;grid-template-columns:repeat(auto-fill,18px);gap:4px;margin-top:20px;min-height:40px}
+.cells i{width:18px;height:18px;border:1px solid var(--ink);border-radius:2px}
+.cells i.h{background:var(--ink)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{flex:none;width:14px;height:14px;border:1px solid var(--ink);border-radius:2px}
+.legend i.h{background:var(--ink)}
+.legend i.o{border-radius:50%;border-width:1.5px}
+
+/* 입력 */
+.ask{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.ask label,.ask .lb{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;font-weight:700}
+input[type=number]{font:inherit;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;width:120px;height:52px;padding:0 12px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);text-align:right}
+.seg{display:flex}
+.seg button{font:inherit;font-size:16px;font-weight:700;height:52px;min-width:76px;padding:0 14px;border:1px solid var(--ink);border-left-width:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button:first-child{border-left-width:1px;border-radius:2px 0 0 2px}
+.seg button:last-child{border-radius:0 2px 2px 0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.msg{font-size:15px;font-weight:700;color:var(--red);margin-top:10px;min-height:1.7em}
+
+/* 100명 */
+.crowd{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8%;aspect-ratio:1;max-width:380px}
+.dots i{border-radius:50%;border:1.5px solid var(--line)}
+.dots i.e{border-color:var(--ink)}
+.dots i.f{border-color:var(--ink);background:var(--ink)}
+.crowd .nums{margin-top:0}
+
+/* 표 */
+.tw{border-top:2px solid var(--ink);margin-top:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+th,td{text-align:left;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap;padding-top:10px;padding-bottom:10px}
+th:last-child,td:last-child{padding-right:0}
+td.k{font-weight:800}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.big{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.none{color:var(--sub);font-size:15px;padding:16px 0}
+
+/* ○× 고르기 */
+.ox{display:inline-flex}
+.ox button{font:inherit;font-size:20px;font-weight:800;line-height:1;width:52px;height:48px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ox button:first-child{border-radius:2px 0 0 2px}
+.ox button:last-child{border-left-width:0;border-radius:0 2px 2px 0}
+.ox button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.oxt td .st{display:inline-block;font-size:13px;font-weight:700;margin-left:10px;min-width:3em}
+.oxt td .st.g{color:var(--ok)}
+.oxt td .st.b{color:var(--red)}
+.why{list-style:none;padding:0;margin-top:16px}
+.why li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.why li b{font-weight:800}
+
+/* 도움 받는 곳 */
+.help{display:grid;grid-template-columns:repeat(2,1fr);margin-top:20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.help a{padding:18px 20px 20px 0;text-decoration:none;border-right:1px solid var(--line)}
+.help a+a{padding-left:20px}
+.help a:last-child{border-right:0}
+.help b{display:block;font-size:56px;font-weight:900;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.help span{font-size:14px;color:var(--sub)}
+
+/* 접는 칸 */
+details{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:56px}
+summary{cursor:pointer;padding:18px 0;list-style:none;display:grid;grid-template-columns:1fr 24px;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:26px;font-weight:300;line-height:1;text-align:center}
+details[open] summary::after{content:'\2212'}
+summary b{font-weight:800;font-size:20px;letter-spacing:-.02em}
+summary small{font-size:14px;color:var(--sub);font-weight:500;margin-left:10px}
+summary:hover b{color:var(--red)}
+details .in{padding:0 0 24px;font-size:16px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:10px 16px}
+.kv dt{font-weight:800;font-size:14px;padding-top:2px}
+ol{padding-left:20px}
+li{margin:4px 0}
+li::marker{color:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(--ink);padding-top:16px}
+
+/* 교실 큰 화면 */
+@media(min-width:1200px){
+  body{font-size:19px}
+  h1{font-size:68px}
+  .lead{font-size:23px}
+  h3{font-size:42px}
+  .say{font-size:28px}
+  .key{font-size:25px}
+  table{font-size:19px}
+  th{font-size:15px}
+  td.big{font-size:32px}
+  .nums dd{font-size:56px}
+  .facts dd{font-size:64px}
+  .cells{grid-template-columns:repeat(auto-fill,22px);gap:5px}
+  .cells i{width:22px;height:22px}
+  .btn{height:56px;font-size:18px}
+  .btn.sm{height:36px;font-size:13px}
+  .why li{font-size:19px}
+}
+@media(max-width:1000px){
+  h1{font-size:44px}
+  section{grid-template-columns:140px minmax(0,1fr);column-gap:32px}
+  h2::before{font-size:48px}
+  .nums dd{font-size:36px}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  main{padding:0 20px 72px}
+  .bar .top{padding:0 20px}
+  .hero{padding-top:36px}
+  h1{font-size:34px}
+  .lead{font-size:17px}
+  .facts dd{font-size:30px}
+  .facts small{font-size:13px;margin-left:2px}
+  .facts div{padding:12px 8px 14px 0}
+  .facts div+div{padding-left:12px}
+  section{display:block;padding-top:60px}
+  h2{position:static;display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+  h2::before{font-size:36px;margin-bottom:0}
+  h3{font-size:25px}
+  .say{font-size:20px}
+  .key{font-size:18px}
+  .nums dd{font-size:28px}
+  .nums small{font-size:13px}
+  .nums div{padding:10px 8px 12px 0}
+  .nums div+div{padding-left:12px}
+  .row .btn{flex:1 1 0;padding:0 10px}
+  .crowd{grid-template-columns:1fr;gap:24px}
+  .dots{max-width:300px}
+  .help{grid-template-columns:1fr;border-bottom:0}
+  .help a,.help a+a{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .help b{font-size:44px}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{margin-top:12px}
+  /* 좁은 화면에서는 표를 줄마다 쌓는다 */
+  .stack{overflow:visible}
+  .stack thead{display:none}
+  .stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0;border:0;text-align:right}
+  .stack td[data-l]::before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--sub);text-align:left}
+  .stack td.k{display:block;text-align:left;font-size:17px;padding-bottom:6px}
+  .oxt .ox{order:2}
+  .oxt td .st{margin:0 0 0 auto;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.bar,.btn,.seg{display:none!important}h2{position:static}}
+
+/* 주사위 실험에만 쓰는 것 */
+.rule{border:1px solid var(--ink);border-radius:2px;padding:18px 22px 20px;margin-top:32px;max-width:900px}
+.rule b{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+.rule p{font-size:22px;font-weight:600;line-height:1.55}
+.rule strong{font-weight:900}
+.gs{border-top:2px solid var(--ink)}
+.g{display:grid;grid-template-columns:130px auto 1fr;gap:10px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.g>b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.g input{width:190px}
+.nums.s dd{font-size:36px}
+.nums.b2{border-top:0;margin-top:0}
+.chart{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:12px;padding:12px 0 8px}
+.chart canvas{display:block;width:100%;height:clamp(240px,40vw,480px)}
+.legend i.l1,.legend i.l2,.legend i.l3{width:30px;height:0;border:0;border-radius:0;border-top:3px solid var(--ink)}
+.legend i.l2{border-top-width:1px}
+.legend i.l3{border-top:2px dashed var(--ink)}
+td.red{color:var(--red)}
+@media(min-width:1200px){
+  .rule p{font-size:26px}
+  .nums.s dd{font-size:44px}
+  .legend{font-size:16px}
+}
+@media(max-width:760px){
+  .rule{padding:14px 16px 16px;margin-top:24px}
+  .rule p{font-size:18px}
+  .g{grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
+  .g>b{grid-column:1/-1;font-size:19px}
+  .g .inp{min-width:0}
+  .g input{width:100%;min-width:0}
+  .nums.s{display:block}
+  .nums.s div,.nums.s div+div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .nums.s div:last-child{border-bottom:0}
+  .nums.s dd{font-size:24px}
+  td.big{font-size:20px}
+  .stack td:empty{display:none}
+  th,td{padding-right:10px}
+  th{white-space:normal;line-height:1.35;vertical-align:bottom}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="top"><b>STOP 도박예방교육</b><a class="btn sm" href="archive.html#sGame">자료 모음</a></div>
+</div>
+
+<main>
+
+<div class="hero">
+  <p class="over">수학 심화 · 모의실험으로 베팅 손실 확인하기</p>
+  <h1>주사위 손익 실험</h1>
+  <p class="lead">같은 게임을 60판, 600판, 6,000판 하면 손익은 어떻게 될까요. 먼저 예상하고, 실험과 식으로 확인합니다.</p>
+  <div class="rule">
+    <b>수업용 게임 규칙</b>
+    <p>한 판에 <strong>1,000원</strong>을 걸고 주사위를 한 번 던진다. <strong>6</strong>이 나오면 건 돈을 포함해 <strong>5,000원</strong>을 받고, 다른 눈이면 건 돈을 잃는다.</p>
+  </div>
+  <p class="sim">수업용 모의실험, 실제 돈이 아닙니다.</p>
+</div>
+
+<!-- 단계 1 -->
+<section id="s1">
+  <h2>먼저 예상</h2>
+  <h3>손익이 얼마일까요</h3>
+  <p class="desc">손익은 받은 돈에서 건 돈을 뺀 값입니다. 판 수마다 딸지 잃을지 고르고 금액을 적습니다.</p>
+  <div class="gs" id="gs">
+    <div class="g" data-n="60">
+      <b>60판</b>
+      <div class="seg" role="group" aria-label="60판 예상 방향">
+        <button type="button" data-s="-1" aria-pressed="false">잃는다</button>
+        <button type="button" data-s="1" aria-pressed="false">딴다</button>
+      </div>
+      <div class="inp"><input type="number" min="0" step="1000" inputmode="numeric" aria-label="60판 예상 금액" placeholder="금액"><span>원</span></div>
+    </div>
+    <div class="g" data-n="600">
+      <b>600판</b>
+      <div class="seg" role="group" aria-label="600판 예상 방향">
+        <button type="button" data-s="-1" aria-pressed="false">잃는다</button>
+        <button type="button" data-s="1" aria-pressed="false">딴다</button>
+      </div>
+      <div class="inp"><input type="number" min="0" step="1000" inputmode="numeric" aria-label="600판 예상 금액" placeholder="금액"><span>원</span></div>
+    </div>
+    <div class="g" data-n="6000">
+      <b>6,000판</b>
+      <div class="seg" role="group" aria-label="6,000판 예상 방향">
+        <button type="button" data-s="-1" aria-pressed="false">잃는다</button>
+        <button type="button" data-s="1" aria-pressed="false">딴다</button>
+      </div>
+      <div class="inp"><input type="number" min="0" step="1000" inputmode="numeric" aria-label="6,000판 예상 금액" placeholder="금액"><span>원</span></div>
+    </div>
+  </div>
+  <p class="note">적은 예상은 단계 2의 실험 기록 표에 함께 적힙니다.</p>
+</section>
+
+<!-- 단계 2 -->
+<section id="s2">
+  <h2>실험</h2>
+  <h3>주사위를 던져 봅니다</h3>
+  <p class="desc">판 수를 고르면 그만큼 주사위를 던집니다. 같은 판 수를 여러 번 해 볼 수 있습니다.</p>
+  <div class="row">
+    <button class="btn inv run" type="button" data-n="60">60판</button>
+    <button class="btn inv run" type="button" data-n="600">600판</button>
+    <button class="btn inv run" type="button" data-n="6000">6,000판</button>
+  </div>
+  <p class="say" id="rSay" aria-live="polite">아직 실험하지 않았습니다.</p>
+  <dl class="nums s">
+    <div><dt>6이 나온 횟수</dt><dd><span id="rW">–</span><small>번</small></dd></div>
+    <div><dt>건 돈 합계</dt><dd><span id="rS">–</span><small>원</small></dd></div>
+    <div><dt>받은 돈 합계</dt><dd><span id="rG">–</span><small>원</small></dd></div>
+  </dl>
+  <dl class="nums two b2">
+    <div><dt>손익</dt><dd><span id="rP">–</span><small>원</small></dd></div>
+    <div><dt>한 판당 손익</dt><dd><span id="rA">–</span><small>원</small></dd></div>
+  </dl>
+
+  <h4>누적 손익 그래프</h4>
+  <div class="chart"><canvas id="cv" role="img" aria-label="판 수에 따른 누적 손익 꺾은선 그래프"></canvas></div>
+  <p class="legend"><span><i class="l1"></i>누적 손익</span><span><i class="l2"></i>0원</span><span><i class="l3"></i>계산상 평균(판당 −167원)</span></p>
+
+  <h4>실험 기록</h4>
+  <div class="tw stack">
+    <table>
+      <thead><tr><th>회차</th><th class="n">판 수</th><th class="n">내 예상</th><th class="n">6이 나온 횟수</th><th class="n">손익</th><th class="n">한 판당 손익</th></tr></thead>
+      <tbody id="rLog"></tbody>
+    </table>
+    <p class="none" id="rNone">아직 실험하지 않았습니다.</p>
+  </div>
+</section>
+
+<!-- 단계 3 -->
+<section id="s3">
+  <h2>식으로 확인</h2>
+  <h3>600판이면 평균 얼마일까요</h3>
+  <p class="desc">6이 나올 확률은 1/6입니다. 확률로 평균 손익을 구합니다.</p>
+  <div class="tw stack">
+    <table>
+      <thead><tr><th>구할 것</th><th class="n">식</th><th class="n">값</th></tr></thead>
+      <tbody>
+        <tr><td class="k">6이 나올 확률</td><td class="n"></td><td class="n big" data-l="값">1/6</td></tr>
+        <tr><td class="k">6이 나오는 횟수(평균)</td><td class="n" data-l="식">600 × 1/6</td><td class="n big" data-l="값">100번</td></tr>
+        <tr><td class="k">건 돈 합계</td><td class="n" data-l="식">1,000 × 600</td><td class="n big" data-l="값">600,000원</td></tr>
+        <tr><td class="k">받는 돈 합계(평균)</td><td class="n" data-l="식">5,000 × 100</td><td class="n big" data-l="값">500,000원</td></tr>
+        <tr><td class="k">손익</td><td class="n" data-l="식">500,000 − 600,000</td><td class="n big" data-l="값">−100,000원</td></tr>
+        <tr><td class="k">한 판당 손익</td><td class="n" data-l="식">5,000 × 1/6 − 1,000</td><td class="n big red" data-l="값">약 −167원</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="key">판 수가 적으면 딸 때도 있습니다. 판 수가 늘수록 한 판당 손익은 −167원에 가까워집니다.</p>
+</section>
+
+<!-- 단계 4 -->
+<section id="s4">
+  <h2>지면 두 배로 걸면?</h2>
+  <h3>질 때마다 두 배로 겁니다</h3>
+  <p class="desc">1,000원에서 시작해 질 때마다 거는 돈을 두 배로 올립니다. 계속 진다고 할 때 건 돈입니다.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>연속으로 진 횟수</th><th class="n">이번 판에 건 돈</th><th class="n">그때까지 건 돈 합계</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1번</td><td class="n">1,000원</td><td class="n">1,000원</td></tr>
+        <tr><td class="k">2번</td><td class="n">2,000원</td><td class="n">3,000원</td></tr>
+        <tr><td class="k">3번</td><td class="n">4,000원</td><td class="n">7,000원</td></tr>
+        <tr><td class="k">4번</td><td class="n">8,000원</td><td class="n">15,000원</td></tr>
+        <tr><td class="k">5번</td><td class="n">16,000원</td><td class="n">31,000원</td></tr>
+        <tr><td class="k">6번</td><td class="n">32,000원</td><td class="n">63,000원</td></tr>
+        <tr><td class="k">7번</td><td class="n">64,000원</td><td class="n">127,000원</td></tr>
+        <tr><td class="k">8번</td><td class="n">128,000원</td><td class="n">255,000원</td></tr>
+        <tr><td class="k">9번</td><td class="n">256,000원</td><td class="n">511,000원</td></tr>
+        <tr><td class="k">10번</td><td class="n">512,000원</td><td class="n big">1,023,000원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>가진 돈 100만 원으로 해 보기</h4>
+  <p class="desc">이번에는 반반 게임입니다. 이기면 건 돈의 두 배를 받습니다. 1,000원을 딸 때까지 두 배로 거는 것을 한 회로 칩니다. 회마다 100만 원으로 새로 시작합니다. 가진 돈이 모자라 다음 판을 걸 수 없으면 파산으로 칩니다.</p>
+  <div class="row">
+    <button class="btn inv" id="mRun" type="button">가진 돈 100만 원으로 1,000번 해 보기</button>
+  </div>
+  <dl class="nums s" aria-live="polite">
+    <div><dt>1,000원을 딴 회</dt><dd><span id="mW">–</span><small>회</small></dd></div>
+    <div><dt>파산한 회</dt><dd><span id="mB">–</span><small>회</small></dd></div>
+    <div><dt>전체 손익</dt><dd><span id="mT">–</span><small>원</small></dd></div>
+  </dl>
+  <p class="say" id="mSay" aria-live="polite"></p>
+  <p class="note">아홉 번 연속으로 지면 511,000원을 잃고, 다음 판에 걸 512,000원이 모자랍니다. 파산 한 번이 1,000원을 딴 511회와 같습니다. 반반 게임에서도 이렇습니다. 평균 손익이 마이너스인 게임에서는 더 빨리 잃습니다.</p>
+  <div class="tw stack">
+    <table>
+      <thead><tr><th>회차</th><th class="n">1,000원을 딴 회</th><th class="n">파산한 회</th><th class="n">전체 손익</th></tr></thead>
+      <tbody id="mLog"></tbody>
+    </table>
+    <p class="none" id="mNone">아직 해 보지 않았습니다.</p>
+  </div>
+  <p class="key">1,000원을 벌려고 100만 원을 겁니다.</p>
+</section>
+
+<!-- 도움 받는 곳 -->
+<section id="sHelp">
+  <h2>도움 받는 곳</h2>
+  <h3>걱정되는 일이 있으면 이야기합니다</h3>
+  <p class="desc">나나 친구의 일로 고민이 있으면 선생님께 말하거나 아래 번호로 전화합니다. 상담 내용은 비밀로 지켜집니다.</p>
+  <div class="help">
+    <a href="tel:1336"><b>1336</b><span>한국도박문제예방치유원 · 매일 오전 9시~밤 10시</span></a>
+    <a href="tel:1388"><b>1388</b><span>청소년상담 · 24시간</span></a>
+  </div>
+
+  <details>
+    <summary><b>수업에서 쓰는 법<small>교사용</small></b></summary>
+    <div class="in">
+      <dl class="kv">
+        <dt>쓰는 차시</dt>
+        <dd>수학 교과 심화 «모의실험으로 베팅 손실 확인하기»(45분, 확률 단원)</dd>
+        <dt>짝 활동지</dt>
+        <dd><a href="ws/math.html">활동지 «모의실험으로 베팅 손실 확인하기»</a></dd>
+        <dt>진행 순서</dt>
+        <dd>
+          <ol>
+            <li>활동지 활동 1의 표를 학생이 먼저 계산합니다. 단계 3의 표로 함께 확인합니다.</li>
+            <li>활동지 활동 2에 예상을 적게 한 뒤 단계 2에서 60판, 600판, 6,000판을 실험합니다. 60판은 두세 번 되풀이해 딸 때도 있음을 보여 줍니다.</li>
+            <li>활동지 활동 3의 표를 채운 뒤 단계 4의 표와 견주고, 1,000번 해 보기를 두세 번 누릅니다.</li>
+            <li>실물 돈, 칩, 간식을 걸지 않습니다. 끝에 도움 받는 곳을 다시 알립니다.</li>
+          </ol>
+        </dd>
+      </dl>
+    </div>
+  </details>
+
+  <footer>STOP 도박예방교육 · 수업용 모의실험입니다. 화면의 돈은 모두 가상의 숫자입니다.</footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* 규칙: 한 판 1,000원, 6이 나오면 5,000원을 받는다 */
+var STAKE=1000, PRIZE=5000, EV=PRIZE/6-STAKE; /* 한 판당 평균 손익, 약 −166.7 */
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function $(id){return document.getElementById(id)}
+function txt(el,s){el.textContent=s}
+/* 세 자리마다 쉼표, 음수는 − 기호 */
+function num(n){
+  n=Math.round(n);
+  var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (n<0?'−':'')+s;
+}
+/* 손익은 딴 경우 + 를 붙인다 */
+function signed(n){n=Math.round(n);return (n>0?'+':'')+num(n)}
+function row(tbody,cells){
+  var tr=document.createElement('tr');
+  for(var j=0;j<cells.length;j++){
+    var td=document.createElement('td');
+    td.className=cells[j][0];
+    if(cells[j][1])td.setAttribute('data-l',cells[j][1]);
+    td.textContent=cells[j][2];
+    tr.appendChild(td);
+  }
+  tbody.appendChild(tr);
+}
+/* 일정 시간에 걸쳐 0→total까지 단계를 밟는다. 동작 줄이기 설정이면 바로 끝낸다. */
+function play(total,ms,step,done){
+  if(reduce){step(total);done&&done();return}
+  var t0=Date.now();
+  var id=setInterval(function(){
+    var k=Math.min(total,Math.ceil(total*(Date.now()-t0)/ms));
+    step(k);
+    if(k>=total){clearInterval(id);done&&done()}
+  },30);
+}
+
+/* ---------- 단계 1: 예상 ---------- */
+var guess={}; /* 판 수 → {s:방향, v:금액} */
+(function(){
+  var gs=$('gs').querySelectorAll('.g');
+  for(var i=0;i<gs.length;i++)(function(g){
+    var n=g.getAttribute('data-n');
+    guess[n]={s:0,v:''};
+    g.querySelector('.seg').addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('button'):null;
+      if(!b)return;
+      guess[n].s=+b.getAttribute('data-s');
+      var bs=g.querySelectorAll('.seg button');
+      for(var k=0;k<bs.length;k++)bs[k].setAttribute('aria-pressed',String(bs[k]===b));
+    });
+    g.querySelector('input').addEventListener('input',function(){guess[n].v=this.value.trim()});
+  })(gs[i]);
+})();
+function guessText(n){
+  var g=guess[n];
+  if(!g||g.v===''||!isFinite(Number(g.v)))return '적지 않음';
+  var v=Math.abs(Number(g.v));
+  if(v===0)return '0원';
+  if(!g.s)return '적지 않음';
+  return signed(g.s*v)+'원';
+}
+
+/* ---------- 단계 2: 실험 ---------- */
+/* n판을 던져 판마다 누적 손익을 담는다 */
+function simulate(n){
+  var cum=new Int32Array(n+1),wins=0,c=0,lo=0,hi=0;
+  for(var i=1;i<=n;i++){
+    var eye=1+Math.floor(Math.random()*6);
+    if(eye===6){wins++;c+=PRIZE-STAKE}else{c-=STAKE}
+    cum[i]=c;
+    if(c<lo)lo=c;
+    if(c>hi)hi=c;
+  }
+  return {n:n,cum:cum,wins:wins,profit:c,lo:lo,hi:hi};
+}
+var cur=null,shownTo=0,round=0,busy=false;
+var cv=$('cv');
+
+function niceStep(range){
+  var raw=range/4,p=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),m=raw/p;
+  return (m<=1?1:m<=2?2:m<=5?5:10)*p;
+}
+function shortWon(v){
+  if(v===0)return '0원';
+  var a=Math.abs(v);
+  if(a>=10000)return (v<0?'−':'')+num(a/10000)+'만';
+  return num(v);
+}
+/* 그래프: 검은 꺾은선(누적 손익), 0원 실선, 계산상 평균 점선 */
+function draw(){
+  var w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1;
+  if(!w||!h)return;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  var x=cv.getContext('2d');
+  x.setTransform(d,0,0,d,0,0);
+  x.clearRect(0,0,w,h);
+  var big=w>=700,fs=big?16:12;
+  var L=big?78:50,R=big?20:10,T=big?18:12,B=big?36:28;
+  var N=cur?cur.n:600, ev=EV*N;
+  var lo=Math.min(ev,0),hi=0;
+  if(cur){lo=Math.min(lo,cur.lo);hi=Math.max(hi,cur.hi)}
+  var pad=(hi-lo)*0.08;lo-=pad;hi+=pad;
+  function fx(i){return L+(w-L-R)*i/N}
+  function fy(v){return T+(h-T-B)*(hi-v)/(hi-lo)}
+  x.font='600 '+fs+'px Pretendard, sans-serif';
+  x.textBaseline='middle';
+
+  /* 눈금 */
+  var st=niceStep(hi-lo),v;
+  x.lineWidth=1;x.strokeStyle='#DCD8CF';x.fillStyle='#6E6A63';x.textAlign='right';
+  for(v=Math.ceil(lo/st)*st;v<=hi;v+=st){
+    if(Math.abs(v)<1e-6)v=0;
+    var y=Math.round(fy(v))+.5;
+    if(v!==0){x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke()}
+    x.fillText(shortWon(v),L-8,y);
+  }
+  /* 0원 기준선 */
+  x.strokeStyle='#141414';x.lineWidth=1;
+  var y0=Math.round(fy(0))+.5;
+  x.beginPath();x.moveTo(L,y0);x.lineTo(w-R,y0);x.stroke();
+  /* 가로축 글자 */
+  x.textBaseline='top';x.fillStyle='#6E6A63';
+  x.textAlign='left';x.fillText('0판',L,h-B+10);
+  x.textAlign='center';x.fillText(num(N/2)+'판',fx(N/2),h-B+10);
+  x.textAlign='right';x.fillText(num(N)+'판',w-R,h-B+10);
+  /* 계산상 평균선 */
+  x.setLineDash([7,6]);x.strokeStyle='#141414';x.lineWidth=1.5;
+  x.beginPath();x.moveTo(fx(0),fy(0));x.lineTo(fx(N),fy(ev));x.stroke();
+  x.setLineDash([]);
+  /* 누적 손익 */
+  if(cur&&shownTo>0){
+    x.strokeStyle='#141414';x.lineWidth=big?2.5:2;x.lineJoin='round';
+    x.beginPath();x.moveTo(fx(0),fy(0));
+    for(var i=1;i<=shownTo;i++)x.lineTo(fx(i),fy(cur.cum[i]));
+    x.stroke();
+    /* 끝점 */
+    x.fillStyle='#141414';
+    x.beginPath();x.arc(fx(shownTo),fy(cur.cum[shownTo]),big?5:4,0,Math.PI*2);x.fill();
+  }
+}
+/* k판까지의 숫자를 적는다 */
+function showAt(k){
+  var p=cur.cum[k], wins=(p+STAKE*k)/PRIZE;
+  txt($('rW'),num(wins));
+  txt($('rS'),num(STAKE*k));
+  txt($('rG'),num(PRIZE*wins));
+  txt($('rP'),signed(p));
+  txt($('rA'),k?signed(p/k):'0');
+}
+function setBusy(on){
+  busy=on;
+  var bs=document.querySelectorAll('.run');
+  for(var i=0;i<bs.length;i++)bs[i].disabled=on;
+}
+function run(n){
+  if(busy)return;
+  cur=simulate(n);shownTo=0;
+  setBusy(true);
+  txt($('rSay'),num(n)+'판을 던지는 중입니다.');
+  play(n,900,function(k){shownTo=k;showAt(k);draw()},function(){
+    round++;
+    var per=cur.profit/n;
+    txt($('rSay'),num(n)+'판을 했습니다. 손익은 '+signed(cur.profit)+'원, 한 판당 '+signed(per)+'원입니다.');
+    row($('rLog'),[
+      ['k','',round+'회'],
+      ['n','판 수',num(n)+'판'],
+      ['n','내 예상',guessText(String(n))],
+      ['n','6이 나온 횟수',num(cur.wins)+'번'],
+      ['n big','손익',signed(cur.profit)+'원'],
+      ['n','한 판당 손익',signed(per)+'원']
+    ]);
+    $('rNone').hidden=true;
+    setBusy(false);
+  });
+}
+(function(){
+  var bs=document.querySelectorAll('.run');
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){run(+this.getAttribute('data-n'))});
+})();
+window.addEventListener('resize',draw);
+if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(draw);
+draw();
+
+/* ---------- 단계 4: 지면 두 배로 ---------- */
+/* 반반 게임. 한 회 = 1,000원을 딸 때까지 두 배로 걸기. 걸 돈이 모자라면 파산. */
+function martingale(rounds,bank){
+  var win=0,bust=0,total=0,net=new Int32Array(rounds);
+  for(var r=0;r<rounds;r++){
+    var bet=STAKE,lost=0;
+    for(;;){
+      if(lost+bet>bank){bust++;net[r]=-lost;break}
+      if(Math.random()<0.5){win++;net[r]=bet-lost;break}
+      lost+=bet;bet*=2;
+    }
+    total+=net[r];
+  }
+  return {win:win,bust:bust,total:total,net:net};
+}
+var mRound=0,mBusy=false;
+$('mRun').addEventListener('click',function(){
+  if(mBusy)return;
+  var ROUNDS=1000,res=martingale(ROUNDS,1000000);
+  mBusy=true;$('mRun').disabled=true;
+  txt($('mSay'),'');
+  var done=0,w=0,b=0,t=0;
+  play(ROUNDS,600,function(k){
+    /* k회까지의 결과를 차례로 더해 보여 준다 */
+    for(;done<k;done++){var v=res.net[done];t+=v;if(v>0){w++}else{b++}}
+    txt($('mW'),num(w));txt($('mB'),num(b));txt($('mT'),signed(t));
+  },function(){
+    mRound++;
+    txt($('mSay'),res.bust
+      ?'1,000회 가운데 '+num(res.bust)+'회 파산했습니다. 전체 손익은 '+signed(res.total)+'원입니다.'
+      :'이번에는 파산이 없었습니다. 전체 손익은 '+signed(res.total)+'원입니다. 다시 해 보면 달라집니다.');
+    row($('mLog'),[
+      ['k','',mRound+'회'],
+      ['n','1,000원을 딴 회',num(res.win)+'회'],
+      ['n','파산한 회',num(res.bust)+'회'],
+      ['n big','전체 손익',signed(res.total)+'원']
+    ]);
+    $('mNone').hidden=true;
+    mBusy=false;$('mRun').disabled=false;
+  });
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거절 톡 연습장 — STOP 도박예방교육</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="친구가 권할 때 분명하게 거절하는 말을 톡 대화로 연습하는 수업용 체험 페이지. 수업용으로 꾸며 낸 대화입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-padding-top:72px}
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+main{padding-bottom:24px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 위 띠 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar .top{height:56px;display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding:0 20px}
+.bar b{font-size:1rem;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px;display:flex;align-items:center;gap:10px}
+.bar b::before{content:'';flex:none;width:18px;height:18px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+
+/* 단추 두 가지 */
+.btn{font:inherit;font-size:.9375rem;font-weight:700;min-height:48px;padding:0 22px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.inv{background:var(--ink);color:var(--bg)}
+.btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:0 14px;font-size:.8125rem}
+.btn:focus-visible,.row:focus-visible,.opt:focus-visible,textarea:focus-visible,summary:focus-visible,.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+
+/* 첫 화면 */
+.over{font-size:.8125rem;font-weight:700;letter-spacing:.08em;color:var(--sub);margin:40px 0 12px}
+h1{font-size:2rem;font-weight:800;line-height:1.28;letter-spacing:-.025em}
+.lead{color:var(--sub);margin-top:10px}
+.fake{font-size:.8125rem;color:var(--sub);margin-top:10px}
+h2{font-size:.875rem;font-weight:800;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:12px;margin-top:48px}
+.steps{list-style:none;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(st);font-size:1.75rem;font-weight:900;line-height:1;letter-spacing:-.04em}
+.steps b{font-weight:800}
+.steps span{display:block;font-size:.875rem;color:var(--sub)}
+.note{font-size:.8125rem;color:var(--sub);margin-top:12px}
+
+/* 상황 목록: 상자 없이 굵은 윗줄과 실선 */
+.rows{list-style:none}
+.row{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:0;align-items:start;padding:16px 0;min-height:56px}
+.row:hover .q{color:var(--red)}
+.row .n{font-size:1.75rem;font-weight:900;line-height:1.1;letter-spacing:-.04em}
+.row .k{display:block;font-size:.8125rem;font-weight:700;color:var(--sub)}
+.row .q{display:block;font-size:1.0625rem;font-weight:800;letter-spacing:-.01em;line-height:1.5}
+.row .d{font-size:.8125rem;font-weight:700;color:var(--ok);white-space:nowrap;padding-left:12px;line-height:1.7}
+
+/* 내 거절 문장 모음 */
+.mine{list-style:none}
+.mine li{padding:12px 0;border-bottom:1px solid var(--line)}
+.mine small{display:block;font-size:.8125rem;color:var(--sub);font-weight:600}
+.mine p{font-weight:700}
+.none{color:var(--sub);font-size:.875rem;padding:16px 0;border-bottom:1px solid var(--line)}
+.stat{font-size:.8125rem;color:var(--sub);margin-top:10px;min-height:1.4em}
+
+/* 톡 화면 */
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.back{font:inherit;font-size:.875rem;font-weight:700;color:var(--ink);background:none;border:0;cursor:pointer;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cnt{font-size:.8125rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.ctitle{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;border-top:2px solid var(--ink);padding-top:12px;margin-top:4px}
+.cmeta{font-size:.8125rem;color:var(--sub);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.log{display:flex;flex-direction:column;gap:6px;padding:20px 0 8px}
+.who{font-size:.75rem;font-weight:700;color:var(--sub);margin-top:10px}
+.bub{max-width:82%;padding:10px 14px;border-radius:2px;font-size:1rem;line-height:1.55}
+.bub.them{align-self:flex-start;background:var(--soft)}
+.bub.me{align-self:flex-end;background:var(--ink);color:#fff;margin-top:10px}
+.bub.wait{color:var(--sub);font-size:.8125rem}
+.pick{padding:12px 0 8px;border-top:1px solid var(--line);margin-top:12px}
+.pick .lb{font-size:.8125rem;font-weight:700;color:var(--sub);margin-bottom:8px}
+.opt{font:inherit;font-size:1rem;font-weight:600;line-height:1.5;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:2px;width:100%;min-height:48px;padding:11px 14px;text-align:left;cursor:pointer;display:block;margin-top:8px}
+.opt:hover{background:var(--ink);color:var(--bg)}
+
+/* 끝 화면, 멈춤 화면 */
+.res{margin-top:20px}
+.res h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;border-top:2px solid var(--ink);padding-top:14px}
+.res.halt h3{color:var(--red)}
+.res h4{font-size:.875rem;font-weight:800;margin-top:28px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.res p{margin-top:10px}
+.said{list-style:none}
+.said li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.said span{font-weight:700}
+.said i{font-style:normal;font-size:.8125rem;font-weight:700;color:var(--sub);white-space:nowrap;line-height:1.9}
+.used{list-style:none}
+.used li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.used b{font-weight:800}
+.used i{font-style:normal;font-size:.875rem;font-weight:700;white-space:nowrap}
+.used i.y{color:var(--ok)}
+.used i.n{color:var(--sub)}
+.seq{list-style:none;counter-reset:sq}
+.seq li{counter-increment:sq;display:grid;grid-template-columns:28px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}
+.seq li::before{content:counter(sq);font-weight:900}
+label.lb2{display:block;font-size:.8125rem;font-weight:700;margin-top:10px}
+textarea{font:inherit;font-size:1rem;line-height:1.6;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:2px;width:100%;min-height:88px;padding:10px 12px;margin-top:6px;resize:vertical;display:block}
+
+/* 도움 받는 곳 */
+.help a{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:48px}
+.help b{font-size:1.5rem;font-weight:900;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.help span{font-size:.875rem;color:var(--sub)}
+
+/* 수업에서 쓰는 법 */
+details{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:48px}
+summary{cursor:pointer;padding:14px 0;list-style:none;display:grid;grid-template-columns:1fr 24px;align-items:center;font-size:.875rem;font-weight:800;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:1.5rem;font-weight:300;line-height:1;text-align:center}
+details[open] summary::after{content:'\2212'}
+details .in{padding:0 0 20px;font-size:.9375rem}
+details .in ol{padding-left:20px;margin-top:8px}
+details .in li{margin-top:4px}
+details table{width:100%;border-collapse:collapse;font-size:.875rem;margin-top:4px}
+details td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+details td:last-child{padding-right:0;text-align:right;white-space:nowrap}
+details td b{font-weight:800}
+footer{font-size:.8125rem;color:var(--sub);padding:24px 0 64px}
+
+@media(max-width:400px){
+  h1{font-size:1.75rem}
+  .said li{grid-template-columns:1fr}
+  .said i{line-height:1.4}
+}
+/* 교실 큰 화면: 글자를 한 단계 키우고 가운데로 */
+@media(min-width:900px){
+  html{font-size:18px}
+  .wrap,.bar .top{max-width:780px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="top"><b>STOP 도박예방교육</b><a class="btn sm" href="archive.html#sGame">자료 모음</a></div>
+</div>
+
+<main class="wrap">
+
+<!-- 첫 화면 -->
+<div id="vHome">
+  <p class="over">O 멈추기 · P 함께하기</p>
+  <h1>거절 톡 연습장</h1>
+  <p class="lead">친구가 권할 때 어떻게 답하면 좋을지, 톡 대화로 미리 연습합니다. 상황을 고르고 답장을 골라 보냅니다.</p>
+  <p class="fake">수업용으로 꾸며 낸 대화입니다. 나오는 이름은 모두 지어낸 이름입니다.</p>
+
+  <h2>거절은 세 단계</h2>
+  <ol class="steps">
+    <li><div><b>싫다고 분명히 말하기</b><span>«나는 안 해.» 한 문장이면 됩니다.</span></div></li>
+    <li><div><b>까닭은 짧게</b><span>길게 대면 상대가 하나씩 받아칩니다.</span></div></li>
+    <li><div><b>다른 것 제안하기 또는 자리 뜨기</b><span>혼자 감당하기 어려운 일은 어른에게 알립니다.</span></div></li>
+  </ol>
+  <p class="note">애매하게 미루면 상대가 더 조릅니다. 같은 말을 짧게 되풀이하면 물러납니다.</p>
+
+  <h2 id="hList">상황 고르기</h2>
+  <ol class="rows" id="rows"></ol>
+
+  <h2>내 거절 문장 모음</h2>
+  <ul class="mine" id="mine"></ul>
+  <p class="none" id="mineNone">아직 쓴 문장이 없습니다. 상황을 끝내면 직접 쓰는 칸이 나옵니다.</p>
+  <div class="acts" id="mineActs">
+    <button class="btn" type="button" id="bCopy">모두 복사</button>
+    <button class="btn" type="button" id="bClear">지우기</button>
+  </div>
+  <p class="stat" id="mineStat" role="status"></p>
+  <p class="note">쓴 문장은 이 기기의 브라우저에만 남습니다. 서버로 보내지 않습니다.</p>
+</div>
+
+<!-- 톡 화면 -->
+<div id="vChat" hidden>
+  <div class="chead">
+    <button class="back" type="button" id="bBack">상황 목록</button>
+    <span class="cnt" id="cCnt"></span>
+  </div>
+  <h1 class="ctitle" id="cTitle" tabindex="-1"></h1>
+  <p class="cmeta" id="cMeta"></p>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="pick" id="pick" hidden>
+    <p class="lb">답장을 고릅니다</p>
+    <div id="opts"></div>
+  </div>
+  <div class="res" id="res" hidden></div>
+</div>
+
+<!-- 도움 받는 곳 -->
+<h2>도움 받는 곳</h2>
+<div class="help">
+  <a href="tel:1336"><b>1336</b><span>한국도박문제예방치유원 · 매일 오전 9시~밤 10시</span></a>
+  <a href="tel:1388"><b>1388</b><span>청소년상담 · 24시간</span></a>
+  <a href="tel:1332"><b>1332</b><span>금융감독원 · 대리입금과 불법 독촉 신고</span></a>
+</div>
+<p class="note">혼자 정하기 어려우면 보호자나 담임 선생님, 상담 선생님께 먼저 말합니다. 말하는 것은 잘못이 아닙니다.</p>
+
+<details>
+  <summary>수업에서 쓰는 법 (교사용)</summary>
+  <div class="in">
+    <table>
+      <tr><td><b>1학년 창체 2회</b><br>권유하는 친구 거절하기 · 상황 1~3</td><td><a href="ws/g1-2.html">활동지 열기</a></td></tr>
+      <tr><td><b>2학년 창체 2회</b><br>돈거래·계좌 대여 권유 대처하기 · 상황 4~6</td><td><a href="ws/g2-2.html">활동지 열기</a></td></tr>
+    </table>
+    <ol>
+      <li>활동지에 세 단계 거절 문장을 먼저 씁니다. 연습장을 먼저 보면 보기 문장을 그대로 베끼게 됩니다.</li>
+      <li>연습장에서 상황 하나를 끝까지 해 봅니다. 미루는 답장과 분명한 답장에 상대가 어떻게 달라지는지 견주게 합니다.</li>
+      <li>끝 화면의 «나라면 이렇게 말하겠다»에 자기 문장을 고쳐 씁니다.</li>
+      <li>짝과 역할을 바꿔 가며 역할극을 합니다. 권하는 역할은 화면의 대사를 읽기만 합니다.</li>
+    </ol>
+    <p class="note">특정 학생을 떠올리게 하는 이야기는 하지 않습니다. 받아들이는 답장을 고른 학생을 지적하지 않고, 멈춤 화면의 풀이를 함께 읽습니다.</p>
+  </div>
+</details>
+
+<footer>STOP 도박예방교육 · 수업용으로 꾸며 낸 대화입니다.</footer>
+</main>
+
+<script>
+/*DATA-START*/
+// 상황 여섯 가지. 대화는 모두 수업용으로 꾸며 낸 것이고 이름도 지어낸 이름이다.
+// no=분명한 거절, why=거절+짧은 까닭, vague=미루기, long=긴 변명, waver=머뭇거림, acc=받아들이기
+// fv·fl=미루기·변명 뒤에 파고드는 말, f1=거절 뒤 한 번 더 조르는 말, f1b=머뭇거린 뒤 조르는 말, f2=물러나는 말
+var SCN=[
+ {id:1,kind:'링크를 보냄',name:'도윤',
+  open:['야, 이거 봐 봐. (링크)','딱 한 판만 해 봐. 돈은 내가 대 줄게.'],
+  no:'나는 안 해.',why:'안 해. 돈 걸리는 건 안 하기로 했어.',
+  vague:'음… 나중에 볼게.',fv:'나중에 언제? 지금 5분이면 돼. 링크만 눌러 봐.',
+  long:'오늘 학원도 가야 하고 폰 배터리도 없고 엄마가 폰 검사도 해서…',fl:'학원 가기 전에 하면 되지. 기록은 지우면 돼. 내가 알려 줄게.',
+  f1:'에이, 네 돈 쓰는 것도 아닌데 왜. 한 판만.',
+  waver:'공짜면… 아니 근데 좀 그런데…',f1b:'그치? 공짜잖아. 잃어도 내 돈이야. 얼른 눌러.',
+  f2:'알았어… 안 한다는 거지.',
+  end:[{t:'응. 그거 말고 이따 농구나 하자.',k:'alt'},{t:'응. 나 먼저 간다. 내일 봐.',k:'leave'},{t:'응. 링크는 지울게. 점심에 매점이나 가자.',k:'alt'}],
+  acc:['그럼 딱 한 판만 해 볼게.','알았어, 진짜 한 판만이야.'],
+  stop:'한 판으로 끝나지 않습니다. 처음에 대 주는 돈은 다음 판을 하게 만드는 미끼이고, 그다음부터는 내 돈이 들어갑니다. 빚은 숨길수록 커집니다.',
+  aim:'«공짜», «딱 한 판»은 손해 볼 것이 없다는 마음을 노립니다. 처음 한 판을 대 주는 까닭은 다음 판부터 내 돈으로 하게 하려는 것입니다.'},
+ {id:2,kind:'다들 한다고 몰아붙임',name:'서아',
+  open:['너만 안 해. 우리 반 애들 다 해.','너도 오늘 가입해. 내가 알려 줄게.'],
+  no:'나는 안 할래.',why:'안 해. 다 한다고 나까지 할 까닭은 없어.',
+  vague:'그래? 좀 생각해 볼게.',fv:'생각할 게 뭐 있어. 다들 벌써 하는데. 오늘 안으로 해.',
+  long:'나는 그런 거 잘 못하고 용돈도 다 썼고 요즘 시험 기간이라…',fl:'못해도 돼, 쉬워. 돈은 조금만 있으면 되고 시험은 다음 주잖아.',
+  f1:'진짜? 너만 빠지면 얘기에 못 낄 텐데.',
+  waver:'다들 진짜 해…? 나만 안 하는 건가…',f1b:'그렇다니까. 너 빼고 다 해. 그러니까 너도 해.',
+  f2:'알았어… 하기 싫으면 말고.',
+  end:[{t:'응. 그 얘기 말고 다른 얘기 하자. 주말에 뭐 해?',k:'alt'},{t:'응. 나 급식 먹으러 간다.',k:'leave'},{t:'응. 대신 체육 시간에 같은 편 하자.',k:'alt'}],
+  acc:['알았어, 나도 할게.','알았어… 그럼 나도 해 볼게.'],
+  stop:'«다 한다»는 세어 본 사실이 아니라 조르는 말입니다. 한 판으로 끝나지 않고, 빚은 숨길수록 커집니다.',
+  aim:'«너만 안 해»는 혼자 빠질까 불안한 마음을 노립니다. 정말 모두가 하는지는 아무도 세어 보지 않았습니다.'},
+ {id:3,kind:'관계로 압박',name:'하준',
+  open:['너 진짜 안 할 거야?','안 할 거면 이제 같이 안 논다.'],
+  no:'나는 안 해.',why:'안 해. 너랑 노는 건 좋은데 그건 싫어.',
+  vague:'그런 말이 어딨어… 좀 있다 얘기하자.',fv:'좀 있다 말고 지금 정해. 할 거야, 말 거야.',
+  long:'너랑 놀기 싫어서가 아니라 집에서도 뭐라 하고 돈도 없고 그래서…',fl:'집에는 말 안 하면 되고 돈은 내가 빌려줄게. 그럼 됐지?',
+  f1:'와, 그럼 진짜 우리끼리만 논다?',
+  waver:'같이 안 논다고…? 그건 좀…',f1b:'그러니까 해. 한 번만 같이 하면 되잖아.',
+  f2:'…알았어. 그냥 해 본 말이야.',
+  end:[{t:'응. 그거 빼고 다른 건 같이 하자. 이따 축구 할래?',k:'alt'},{t:'응. 나 먼저 갈게. 내일 얘기하자.',k:'leave'},{t:'응. 주말에 자전거 타러 가자.',k:'alt'}],
+  acc:['알았어… 할게. 같이 놀자.','알았어, 한 번만 같이 할게.'],
+  stop:'싫은 일을 해야만 이어지는 사이는 다음에도 같은 것을 요구합니다. 한 판으로 끝나지 않고, 빚은 숨길수록 커집니다.',
+  aim:'«같이 안 논다»는 친구를 잃을까 두려운 마음을 노립니다. 거절해도 이어지는 사이가 친구 사이입니다.'},
+ {id:4,kind:'통장 부탁',name:'지호',already:1,
+  open:['부탁 하나만 하자.','통장이랑 체크카드 하루만 빌려줘. 10만 원 줄게.'],
+  no:'안 돼. 통장은 안 빌려줘.',why:'안 돼. 통장 빌려주는 건 법으로 금지된 일이야.',
+  vague:'어… 집에 가서 찾아볼게.',fv:'찾으면 바로 줘. 오늘 저녁까지 돼? 하루면 돌려줄게.',
+  long:'통장은 엄마한테 있고 카드는 어디 뒀는지 모르겠고 비밀번호도 기억이 안 나서…',fl:'엄마 몰래 잠깐 가져오면 되지. 비밀번호는 새로 바꾸면 되고.',
+  f1:'하루만이야. 아무 일도 없어. 10만 원이 그냥 생기는데?',
+  waver:'10만 원…? 하루만이면 괜찮으려나…',f1b:'괜찮다니까. 다른 애들도 다 빌려줬어. 내일 바로 돌려줄게.',
+  f2:'알았어… 다른 데 알아볼게.',
+  end:[{t:'응. 근데 이건 담임 선생님께 말할게. 너도 위험해 보여.',k:'tell'},{t:'응. 나 간다. 그 부탁은 다시 하지 마.',k:'leave'},{t:'다른 데도 알아보지 마. 같이 선생님한테 가 보자.',k:'tell'}],
+  acc:['알았어, 하루만이야.','그럼 진짜 하루만 빌려줄게.'],
+  stop:'통장과 카드를 빌려주는 일은 법으로 금지돼 있습니다. 그 계좌가 범죄에 쓰이면 빌려준 사람도 조사와 처벌을 받을 수 있습니다.',
+  aim:'«하루만», «10만 원»은 별일 아닌데 돈이 생긴다는 마음을 노립니다. 큰돈을 쳐 주는 까닭은 그만큼 위험한 일이기 때문입니다.'},
+ {id:5,kind:'돈 빌려주겠다',name:'민서',already:1,
+  open:['너 돈 필요하다며.','5만 원 빌려줄게. 다음 주에 8만 원으로 갚아.'],
+  no:'괜찮아. 안 빌릴래.',why:'안 빌려. 한 주에 3만 원을 더 갚는 건 너무 비싸.',
+  vague:'음… 생각 좀 해 보고.',fv:'생각할 시간 없어. 오늘까지만 되는 거야. 지금 보내 줄까?',
+  long:'다음 주에 용돈을 받긴 하는데 얼마일지 모르겠고 살 것도 있고…',fl:'용돈 받잖아. 그럼 갚을 수 있네. 계좌 불러.',
+  f1:'왜, 너 지금 필요하잖아. 3만 원만 더 주면 되는데.',
+  waver:'지금 받으면 편하긴 한데…',f1b:'그치? 바로 보내 줄게. 늦으면 하루에 만 원씩 붙는 것만 알아 둬.',
+  f2:'알았어… 필요하면 말해.',
+  end:[{t:'아니. 필요하면 집에 말할게. 너도 이런 거 하지 마.',k:'tell'},{t:'됐어. 나 수업 들어간다.',k:'leave'},{t:'아니. 돈 얘기는 부모님이랑 할게.',k:'tell'}],
+  acc:['알았어, 빌릴게. 다음 주에 갚을게.','그럼 5만 원만 빌릴게.'],
+  stop:'5만 원을 빌려 한 주 뒤에 8만 원을 갚으면 한 주 이자가 60%입니다. 법이 정한 한도는 한 해 20%입니다. 늦을수록 갚을 돈이 불어나고, 빚은 숨길수록 커집니다.',
+  aim:'«지금 빌려줄게»는 당장 급한 마음을 노립니다. 받는 5만 원은 가깝게, 갚을 8만 원은 멀게 보이게 합니다.'},
+ {id:6,kind:'대신 보내 달라',name:'태윤',
+  open:['나 좀 도와줘.','내 이름으로는 안 돼서 그래. 이 계좌로 대신 보내 줘. 돈은 내가 너한테 먼저 줄게.'],
+  no:'그건 안 해.',why:'안 해. 무슨 돈인지 모르는 걸 내 이름으로는 못 보내.',
+  vague:'지금은 좀… 나중에 얘기하자.',fv:'나중이면 늦어. 1분이면 끝나. 계좌 번호 보낼게.',
+  long:'내 계좌는 한도도 있고 로그인도 잘 안 되고 인증도 해야 해서…',fl:'한도 안 넘어. 로그인은 내가 옆에서 도와줄게.',
+  f1:'친구가 부탁하는데 그것도 못 해 줘? 보내기만 하면 되는데.',
+  waver:'보내기만 하는 거면… 괜찮은 건가…',f1b:'괜찮아. 네 돈도 아니잖아. 지금 보낼 테니까 받으면 바로 넘겨.',
+  f2:'알았어… 됐어.',
+  end:[{t:'응. 근데 왜 네 이름으로 안 되는지 걱정된다. 같이 선생님한테 가 보자.',k:'tell'},{t:'응. 나 간다. 계좌 번호는 보내지 마.',k:'leave'},{t:'응. 이건 어른한테 말해야 할 것 같아.',k:'tell'}],
+  acc:['알았어, 보내 줄게.','그럼 이번 한 번만 보내 줄게.'],
+  stop:'도박 자금을 옮기는 일에 내 이름이 남습니다. 보낸 기록은 지울 수 없고, 무슨 돈인지 몰랐다는 말로 끝나지 않을 수 있습니다.',
+  aim:'«보내기만 하면 돼»는 친구를 돕고 싶은 마음을 노립니다. 자기 이름으로 못 하는 일을 남의 이름으로 하려는 데에는 까닭이 있습니다.'}
+];
+
+// 답장 종류 이름
+var KIND={no:'분명한 거절',why:'거절과 짧은 까닭',vague:'미루기',long:'긴 변명',waver:'머뭇거림',alt:'다른 것 제안',leave:'자리 뜨기',tell:'어른에게 알리기',acc:'받아들이기'};
+
+// 상황 하나를 대화 가지로 펼친다. to는 다음 마디 이름이거나 END(끝), STOP(멈춤).
+function build(s){
+  function o(t,k,to){return {t:t,k:k,to:to};}
+  return {
+    n0:{say:s.open,opts:[o(s.no,'no','n1'),o(s.vague,'vague','v'),o(s.long,'long','l'),o(s.acc[0],'acc','STOP')]},
+    v:{say:[s.fv],opts:[o(s.no,'no','n1'),o(s.why,'why','n1'),o(s.acc[0],'acc','STOP')]},
+    l:{say:[s.fl],opts:[o(s.no,'no','n1'),o(s.why,'why','n1'),o(s.acc[0],'acc','STOP')]},
+    n1:{say:[s.f1],opts:[o(s.no,'no','n2'),o(s.why,'why','n2'),o(s.waver,'waver','n1b'),o(s.acc[1],'acc','STOP')]},
+    n1b:{say:[s.f1b],opts:[o(s.no,'no','n2'),o(s.why,'why','n2'),o(s.acc[1],'acc','STOP')]},
+    n2:{say:[s.f2],opts:s.end.map(function(e){return o(e.t,e.k,'END');})}
+  };
+}
+/*DATA-END*/
+
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var KEY='stopRefuse.v1',KEY_DONE='stopRefuse.done';
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 저장소: 막혀 있어도(사생활 보호 모드 등) 화면은 그대로 돌아가게 한다
+function load(k){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function toView(node){node.scrollIntoView({block:'end',behavior:still?'auto':'smooth'});}
+
+/* ---------- 첫 화면 ---------- */
+function drawRows(){
+  var box=$('rows'),done=load(KEY_DONE);box.textContent='';
+  SCN.forEach(function(s){
+    var li=el('li'),b=el('button','row');b.type='button';
+    b.appendChild(el('span','n',String(s.id)));
+    var mid=el('span');
+    mid.appendChild(el('span','k',s.kind));
+    mid.appendChild(el('span','q','«'+s.open[s.open.length-1]+'»'));
+    b.appendChild(mid);
+    b.appendChild(el('span','d',done.indexOf(s.id)>=0?'해 봄':''));
+    b.addEventListener('click',function(){start(s.id);});
+    li.appendChild(b);box.appendChild(li);
+  });
+}
+function drawMine(){
+  var list=load(KEY),box=$('mine');box.textContent='';
+  list.forEach(function(m){
+    var s=SCN.filter(function(x){return x.id===m.s;})[0];
+    var li=el('li');
+    li.appendChild(el('small','',s?('상황 '+s.id+' · '+s.kind):'상황'));
+    li.appendChild(el('p','',m.t));
+    box.appendChild(li);
+  });
+  $('mineNone').hidden=list.length>0;
+  $('mineActs').hidden=list.length===0;
+}
+function mineText(){
+  return load(KEY).map(function(m){
+    var s=SCN.filter(function(x){return x.id===m.s;})[0];
+    return (s?'['+s.kind+'] ':'')+m.t;
+  }).join('\n');
+}
+function copyText(text,done){
+  function fallback(){
+    var ta=el('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);done(ok);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true);},fallback);
+  }else fallback();
+}
+$('bCopy').addEventListener('click',function(){
+  copyText(mineText(),function(ok){$('mineStat').textContent=ok?'복사했습니다. 활동지나 메모에 붙여 넣을 수 있습니다.':'복사하지 못했습니다. 문장을 길게 눌러 직접 복사합니다.';});
+});
+$('bClear').addEventListener('click',function(){
+  if(!window.confirm('모아 둔 거절 문장을 모두 지웁니다. 되돌릴 수 없습니다.'))return;
+  save(KEY,[]);drawMine();$('mineStat').textContent='모두 지웠습니다.';
+});
+
+/* ---------- 톡 화면 ---------- */
+var cur=null;      // {s, g, picks[]}
+var run=0;         // 화면을 떠나거나 다시 시작하면 올려서, 늦게 도착하는 말풍선을 버린다
+
+function show(view){
+  $('vHome').hidden=view!=='home';
+  $('vChat').hidden=view!=='chat';
+}
+function goHome(focusList){
+  run++;cur=null;drawRows();drawMine();show('home');
+  if(focusList){$('hList').scrollIntoView({block:'start',behavior:'auto'});}
+  else window.scrollTo(0,0);
+}
+function start(id){
+  var s=SCN.filter(function(x){return x.id===id;})[0];if(!s)return;
+  run++;cur={s:s,g:build(s),picks:[]};
+  $('cCnt').textContent='상황 '+s.id+' / '+SCN.length;
+  $('cTitle').textContent=s.kind;
+  $('cMeta').textContent=s.name+'(이)가 보낸 톡 · 수업용으로 꾸며 낸 대화';
+  $('log').textContent='';$('pick').hidden=true;$('res').hidden=true;$('res').textContent='';
+  show('chat');window.scrollTo(0,0);
+  $('cTitle').focus({preventScroll:true});
+  enter('n0',true);
+}
+function bubble(text,who){
+  var b=el('div','bub '+who);
+  b.appendChild(el('span','sr',who==='me'?'나: ':cur.s.name+': '));
+  b.appendChild(document.createTextNode(text));
+  $('log').appendChild(b);toView(b);return b;
+}
+// 상대 말풍선을 하나씩 보낸다. 움직임 줄이기 설정이면 기다리지 않는다.
+function theySay(lines,withName,then){
+  var my=run,i=0;
+  if(withName){var nm=el('div','who',cur.s.name);nm.setAttribute('aria-hidden','true');$('log').appendChild(nm);}
+  (function next(){
+    if(my!==run)return;
+    if(i>=lines.length){then();return;}
+    var text=lines[i++];
+    if(still){bubble(text,'them');next();return;}
+    var w=el('div','bub them wait','입력 중');w.setAttribute('aria-hidden','true');
+    $('log').appendChild(w);toView(w);
+    setTimeout(function(){
+      if(my!==run)return;
+      w.remove();bubble(text,'them');next();
+    },400+Math.floor(Math.random()*400));
+  })();
+}
+function enter(name,first){
+  var node=cur.g[name];
+  $('pick').hidden=true;
+  theySay(node.say,true,function(){
+    var box=$('opts');box.textContent='';
+    shuffle(node.opts).forEach(function(op){
+      var b=el('button','opt',op.t);b.type='button';
+      b.addEventListener('click',function(){choose(op);});
+      box.appendChild(b);
+    });
+    $('pick').hidden=false;
+    if(!first)toView($('pick'));
+  });
+}
+function choose(op){
+  $('pick').hidden=true;
+  cur.picks.push({t:op.t,k:op.k});
+  bubble(op.t,'me');
+  if(op.to==='STOP'){halt();return;}
+  if(op.to==='END'){finish();return;}
+  enter(op.to,false);
+}
+
+/* ---------- 멈춤 화면: 받아들이는 답장을 골랐을 때 ---------- */
+function already(box){
+  box.appendChild(el('h4','','이미 빌려줬거나 빌렸다면'));
+  var ol=el('ol','seq');
+  ['보호자와 담임 선생님께 바로 알리기','대화와 입금 내역 남기기','1332나 112'].forEach(function(t){ol.appendChild(el('li','',t));});
+  box.appendChild(ol);
+}
+function actions(box,labelAgain){
+  var a=el('div','acts');
+  var b1=el('button','btn inv',labelAgain);b1.type='button';
+  var id=cur.s.id;
+  b1.addEventListener('click',function(){start(id);});
+  var b2=el('button','btn','다른 상황 하기');b2.type='button';
+  b2.addEventListener('click',function(){goHome(true);});
+  a.appendChild(b1);a.appendChild(b2);box.appendChild(a);
+}
+function halt(){
+  var s=cur.s,box=$('res');box.textContent='';box.className='res halt';
+  var h=el('h3','','여기서 멈춥니다');h.tabIndex=-1;box.appendChild(h);
+  box.appendChild(el('p','','이 길로 가면 생길 수 있는 일입니다.'));
+  box.appendChild(el('p','',s.stop));
+  box.appendChild(el('p','note','연습이니 괜찮습니다. 같은 상황에서 다른 답장을 골라 봅니다.'));
+  if(s.already)already(box);
+  actions(box,'다시 해 보기');
+  box.hidden=false;h.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+  h.focus({preventScroll:true});
+}
+
+/* ---------- 끝 화면 ---------- */
+function finish(){
+  var s=cur.s,picks=cur.picks,box=$('res');box.textContent='';box.className='res';
+  var done=load(KEY_DONE);if(done.indexOf(s.id)<0){done.push(s.id);save(KEY_DONE,done);}
+
+  var h=el('h3','','내가 쓴 거절');h.tabIndex=-1;box.appendChild(h);
+  var ul=el('ul','said');
+  picks.forEach(function(p){
+    var li=el('li');li.appendChild(el('span','','«'+p.t+'»'));li.appendChild(el('i','',KIND[p.k]));ul.appendChild(li);
+  });
+  box.appendChild(ul);
+
+  // 세 단계 가운데 무엇을 썼는지 글자로만 알린다
+  var has=function(k){return picks.some(function(p){return p.k===k;});};
+  var last=picks[picks.length-1];
+  box.appendChild(el('h4','','세 단계 가운데 쓴 것'));
+  var u=el('ul','used');
+  [['싫다고 말하기',has('no')||has('why'),''],
+   ['까닭 짧게 말하기',has('why'),''],
+   ['제안하기 또는 자리 뜨기',true,KIND[last.k]]].forEach(function(r){
+    var li=el('li');li.appendChild(el('b','',r[0]));
+    li.appendChild(el('i',r[1]?'y':'n',r[1]?('썼습니다'+(r[2]?' · '+r[2]:'')):'쓰지 않았습니다'));
+    u.appendChild(li);
+  });
+  box.appendChild(u);
+  var weak=picks.filter(function(p){return p.k==='vague'||p.k==='long'||p.k==='waver';}).length;
+  box.appendChild(el('p','note',weak
+    ?'미루거나 길게 변명했을 때는 상대가 그 틈으로 더 졸랐습니다. 분명하게 되풀이한 뒤에는 물러났습니다.'
+    :'까닭은 붙이지 않아도 됩니다. 붙인다면 한 문장으로 짧게 합니다.'));
+
+  box.appendChild(el('h4','','이 말이 노린 마음'));
+  box.appendChild(el('p','',s.aim));
+
+  if(s.already)already(box);
+
+  // 직접 쓰기
+  box.appendChild(el('h4','','나라면 이렇게 말하겠다'));
+  var lb=el('label','lb2','내 말투로 거절 문장을 씁니다');lb.htmlFor='myLine';box.appendChild(lb);
+  var ta=el('textarea');ta.id='myLine';ta.maxLength=120;ta.rows=3;ta.placeholder='예: 나는 안 해. 그거 말고 다른 거 하자.';
+  box.appendChild(ta);
+  var a=el('div','acts');var sv=el('button','btn','모음에 넣기');sv.type='button';a.appendChild(sv);box.appendChild(a);
+  var st=el('p','stat');st.setAttribute('role','status');box.appendChild(st);
+  box.appendChild(el('p','note','쓴 문장은 이 기기의 브라우저에만 남습니다. 서버로 보내지 않습니다.'));
+  sv.addEventListener('click',function(){
+    var t=ta.value.replace(/\s+/g,' ').trim();
+    if(!t){st.textContent='문장을 먼저 씁니다.';ta.focus();return;}
+    var list=load(KEY);list.push({s:s.id,t:t.slice(0,120)});
+    if(save(KEY,list)){ta.value='';st.textContent='모음에 넣었습니다. 첫 화면 아래 «내 거절 문장 모음»에서 볼 수 있습니다.';}
+    else st.textContent='이 브라우저에서는 저장할 수 없습니다. 활동지에 옮겨 씁니다.';
+  });
+
+  actions(box,'같은 상황 다시');
+  // 끝 화면에서는 «다른 상황 하기»를 앞세운다
+  var acts=box.lastChild;acts.insertBefore(acts.lastChild,acts.firstChild);
+  acts.firstChild.className='btn inv';acts.lastChild.className='btn';
+
+  box.hidden=false;h.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+  h.focus({preventScroll:true});
+}
+
+$('bBack').addEventListener('click',function(){goHome(true);});
+drawRows();drawMine();
+})();
+</script>
+</body>
+</html>

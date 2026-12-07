@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모의실험으로 베팅 손실 확인하기 — STOP 도박예방교육 수업 슬라이드</title>
+<meta property="og:title" content="모의실험으로 베팅 손실 확인하기 — STOP 도박예방교육 수업 슬라이드">
+<meta property="og:description" content="수학 심화 · 방향키나 화면을 눌러 넘깁니다">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
+html,body{height:100%;background:#E9E5DC;font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+#fit{position:fixed;left:0;top:0;right:0;bottom:52px;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;flex:none;position:relative;background:var(--bg);transform-origin:center center;overflow:hidden}
+.s{position:absolute;inset:0;padding:96px 88px 72px;display:none;flex-direction:column;letter-spacing:-.02em;word-break:keep-all}
+.s.on{display:flex}
+.s::before{content:'';position:absolute;left:88px;right:88px;top:64px;border-top:2px solid var(--ink)}
+.hd{position:absolute;left:88px;top:30px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px}
+.hd i{width:16px;height:16px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.pg{position:absolute;right:88px;top:30px;font-size:17px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.k{font-size:22px;font-weight:800;color:var(--red);margin-bottom:14px}
+h1{font-size:84px;line-height:1.14;font-weight:800;letter-spacing:-.04em}
+h2{font-size:52px;line-height:1.2;font-weight:800;letter-spacing:-.035em;margin-bottom:34px}
+.sub{font-size:28px;color:var(--sub);margin-top:22px;line-height:1.45}
+ul{list-style:none}
+.pt li{font-size:33px;line-height:1.42;padding:16px 0;border-top:1px solid var(--line)}
+.pt li:first-child{border-top:0;padding-top:0}
+.pt li b{font-weight:800}
+.pt li small{display:block;font-size:24px;color:var(--sub);margin-top:4px}
+.cover{justify-content:flex-end}
+.cover .stop{display:flex;gap:26px;margin-top:44px}
+.cover .stop div{font-size:22px;font-weight:700;color:var(--line)}
+.cover .stop div b{display:block;font-size:92px;line-height:1;font-weight:900;letter-spacing:-.05em;margin-bottom:6px}
+.cover .stop div.a{color:var(--ink)}
+.q{justify-content:center}
+.q p.big{font-size:66px;line-height:1.24;font-weight:800;letter-spacing:-.04em}
+.num{justify-content:center}
+.num .n{font-size:230px;line-height:.95;font-weight:900;letter-spacing:-.06em}
+.num .n small{font-size:76px;letter-spacing:-.03em;margin-left:8px}
+.num .c{font-size:36px;line-height:1.4;font-weight:600;margin-top:26px;max-width:940px}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:28px}
+th{text-align:left;font-size:20px;color:var(--sub);font-weight:700;padding:12px 16px 12px 0;border-bottom:1px solid var(--ink)}
+td{padding:17px 16px 17px 0;border-bottom:1px solid var(--line);line-height:1.35;vertical-align:top}
+td:first-child{font-weight:800}
+td em{font-style:normal;color:var(--red);font-weight:800}
+.act .tm{position:absolute;right:88px;bottom:66px;font-size:120px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.act .tm small{font-size:40px;margin-left:4px}
+.act ol{counter-reset:n;list-style:none;max-width:860px}
+.act ol li{counter-increment:n;font-size:32px;line-height:1.4;padding:14px 0 14px 56px;position:relative;border-top:1px solid var(--line)}
+.act ol li:first-child{border-top:0}
+.act ol li::before{content:counter(n);position:absolute;left:0;top:12px;font-size:36px;font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two>div{border-top:2px solid var(--ink);padding-top:18px}
+.two h3{font-size:26px;font-weight:800;margin-bottom:12px}
+.two p{font-size:29px;line-height:1.45}
+.say{font-size:46px;line-height:1.35;font-weight:800;letter-spacing:-.03em;padding:22px 0;border-top:1px solid var(--line)}
+.say:first-of-type{border-top:0}
+.say small{display:block;font-size:24px;font-weight:600;color:var(--sub);margin-top:4px}
+.box{background:var(--soft);padding:26px 30px;font-size:30px;line-height:1.5;margin-bottom:26px}
+.box b{display:block;font-size:19px;color:var(--sub);margin-bottom:8px}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
+.help div{border-top:2px solid var(--ink);padding-top:16px}
+.help b{display:block;font-size:92px;font-weight:900;letter-spacing:-.05em;line-height:1.05}
+.help span{font-size:23px;color:var(--sub);line-height:1.4;display:block;margin-top:8px}
+.go{display:inline-flex;align-items:center;height:60px;padding:0 28px;background:var(--ink);color:var(--bg);font-size:26px;font-weight:700;text-decoration:none;border-radius:2px;margin-top:30px;align-self:flex-start}
+.go:hover{background:var(--red)}
+.foot{margin-top:auto;font-size:22px;color:var(--sub)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:52px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:14px}
+#bar .t{font-weight:700;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar button,#bar a{font:inherit;font-weight:600;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:2px;height:34px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+#bar button:hover,#bar a:hover{background:#fff;color:var(--ink)}
+#bar #cnt{font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+@media(max-width:640px){#bar .t,#bar .x{display:none}#bar{justify-content:center}}
+:fullscreen #bar{display:none}:fullscreen #fit{bottom:0}
+@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+<section class="s cover"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">교과 심화 · 수학 1차시</p><h1>모의실험으로<br>베팅 손실 확인하기</h1><p class="sub">오래 할수록 잃는다를 수로 말하기</p><div class="stop"><div class=""><b>S</b>살펴보기</div><div class="a"><b>T</b>따져 보기</div><div class=""><b>O</b>멈추기</div><div class=""><b>P</b>함께하기</div></div></section>
+<section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">생각 열기</p><h2>오늘의 게임</h2><div class="box"><b>수업용 게임 규칙</b>한 판에 1,000원을 걸고 주사위를 한 번 던진다. 6이 나오면 건 돈을 포함해 5,000원을 받고, 다른 눈이 나오면 건 돈을 잃는다.</div><p class="sub">1,000원이 5,000원이 됩니다. 할 만한 게임일까요?</p></section>
+<section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><h2>오늘 할 일</h2><ul><li><b>식으로</b> 600판의 평균 손익 구하기</li><li><b>실험으로</b> 60판, 600판, 6,000판 견주기</li><li><b>따져 보기</b> «지면 두 배로 걸기»가 통하는지</li></ul></section>
+<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">활동 1 · T</p><h2>손익 구하기</h2><ol><li>6이 나올 확률 쓰기</li><li>600판 가운데 6이 나오는 횟수(평균) 구하기</li><li>건 돈 합계, 받는 돈 합계, 손익 구하기</li></ol><div class="tm">15<small>분</small></div></section>
+<section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><h2>600판을 하면</h2><table><thead><tr><th>구할 것</th><th>식</th><th>값</th></tr></thead><tbody><tr><td>6이 나올 확률</td><td></td><td>1/6</td></tr><tr><td>6이 나오는 횟수</td><td>600 × 1/6</td><td>100번</td></tr><tr><td>건 돈 합계</td><td>1,000 × 600</td><td>600,000원</td></tr><tr><td>받는 돈 합계</td><td>5,000 × 100</td><td>500,000원</td></tr><tr><td>손익</td><td>500,000 − 600,000</td><td><em>−100,000원</em></td></tr></tbody></table></section>
+<section class="s q"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">T 따져 보기</p><p class="big">60판만 하면<br>딸 수도 있을까요?</p><p class="sub">예상을 활동지에 쓰고 실험합니다.</p></section>
+<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">활동 2 · T</p><h2>모의실험과 견주기</h2><ol><li>판 수마다 손익 예상 쓰기</li><li>주사위 손익 실험으로 확인하고 옮겨 적기</li><li>한 판당 손익 계산하기</li></ol><a class="go" href="../dice.html" target="_blank" rel="noopener">주사위 손익 실험 열기 →</a><div class="tm">15<small>분</small></div></section>
+<section class="s num"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">한 판당</p><div class="n">−167<small>원</small></div><p class="c">한 판당 평균 손익입니다. 5,000 × 1/6 − 1,000. 판 수가 적으면 딸 때도 있지만, 늘수록 이 값에 가까워집니다.</p></section>
+<section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><h2>적게 하면, 많이 하면</h2><div class="two"><div><h3>60판</h3><p>운에 따라 따기도 하고 잃기도 합니다. 그래서 «할 만하다»고 느낍니다.</p></div><div><h3>6,000판</h3><p>상대도수가 확률에 가까워집니다. 손익은 약 −1,000,000원 둘레에 모입니다.</p></div></div></section>
+<section class="s q"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">활동 3</p><p class="big">지면 두 배로 걸면<br>언젠가는 따지 않을까요?</p></section>
+<section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><h2>질 때마다 두 배</h2><table><thead><tr><th>연속으로 진 횟수</th><th>1번</th><th>2번</th><th>3번</th><th>5번</th><th>10번</th></tr></thead><tbody><tr><td>이번 판에 건 돈</td><td>1,000</td><td>2,000</td><td>4,000</td><td>16,000</td><td><em>512,000</em></td></tr><tr><td>그때까지 건 돈</td><td>1,000</td><td>3,000</td><td>7,000</td><td>31,000</td><td><em>1,023,000</em></td></tr></tbody></table><p class="foot">열한 번째에 이기면 남는 돈은 1,000원입니다.</p></section>
+<section class="s num"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><div class="n">1,000<small>원</small></div><p class="c">을 벌려고 200만 원이 넘는 돈을 겁니다. 돈이 떨어지거나 한도에 걸리면 그때까지 건 돈을 모두 잃습니다.</p></section>
+<section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">활동 4</p><h2>한 달이면</h2><table><thead><tr><th>하루</th><th>한 달</th><th>평균 손실</th></tr></thead><tbody><tr><td>30판</td><td>900판</td><td><em>약 150,000원</em></td></tr></tbody></table><p class="foot">900 × 167원. 받는 돈 750,000원 − 건 돈 900,000원.</p></section>
+<section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">돌아보기</p><h2>오늘 수업 돌아보기</h2><ul><li>확률로 평균 손익을 구할 수 있다. (T)</li><li>모의실험 결과가 계산값에 가까워짐을 설명할 수 있다. (T)</li><li>«두 배로 걸기»가 통하지 않는 까닭을 수로 말할 수 있다. (T)</li><li><small>활동지 끝의 STOP 체크리스트에 표시합니다.</small></li></ul></section>
+<section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 수학 심화</div><p class="k">P 함께하기</p><h2>혼자 해결하지 않아도 됩니다</h2><div class="help"><div><b>1336</b><span>한국도박문제예방치유원<br>매일 오전 9시~밤 10시</span></div><div><b>1388</b><span>청소년상담<br>24시간</span></div><div><b style="font-size:60px;line-height:1.55">선생님</b><span>담임, 상담 선생님<br>말하면 함께 길을 찾습니다</span></div></div><p class="foot">빨리 말할수록 쉽게 끝납니다.</p></section>
+</div></div>
+<div id="bar"><span class="t">수학 심화 · 모의실험으로 베팅 손실 확인하기</span><button id="bp">이전</button><span id="cnt"></span><button id="bn">다음</button><button id="bf">전체 화면</button><button id="bpr" class="x">PDF 저장</button><a href="../ws/math.html" target="_blank" rel="noopener">활동지</a><a class="x" href="../archive.html#sWs">자료 모음</a></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.s')),i=0,st=document.getElementById('stage'),fit=document.getElementById('fit'),cnt=document.getElementById('cnt');
+S.forEach(function(s,k){var p=document.createElement('div');p.className='pg';p.textContent=(k+1)+' / '+S.length;s.appendChild(p)});
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});cnt.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function scale(){var k=Math.min(fit.clientWidth/1280,fit.clientHeight/720);st.style.transform='scale('+k+')'}
+addEventListener('resize',scale);document.addEventListener('fullscreenchange',function(){setTimeout(scale,60)});scale();
+addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1)}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='f'||k==='F')full()});
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+st.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=st.getBoundingClientRect();show(i+((e.clientX-r.left)<r.width*.3?-1:1))});
+var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){show(i+(d<0?1:-1));e.preventDefault()}});
+document.getElementById('bp').onclick=function(){show(i-1)};document.getElementById('bn').onclick=function(){show(i+1)};
+document.getElementById('bf').onclick=full;document.getElementById('bpr').onclick=function(){print()};
+show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
