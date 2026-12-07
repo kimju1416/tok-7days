@@ -254,7 +254,7 @@ details li{margin-top:6px}
           <small>나올 수 있는 것은 홀, 짝 두 가지. 내가 고른 쪽은 한 가지. 그래서 맞힐 확률은 1/2</small></div>
         <p>맞힐 확률은 정말 반반이에요. 달라지는 곳은 <b>받는 돈</b>이에요. 결과마다 (받는 돈 × 확률)을 구해서 모두 더한 값을 <b>기댓값</b>이라고 해요. 여러 번 했을 때 한 판에 평균으로 돌려받는 돈이에요.</p>
         <div class="eq" id="a1eq"></div>
-        <p>1,000원을 냈는데 평균으로는 그보다 적게 돌아오니, 판마다 조금씩 줄어드는 셈이에요. x판을 한 뒤 평균으로 남는 돈 y는 일차함수가 돼요.</p>
+        <p>배당이 2.00배보다 낮으면 1,000원을 내고 평균으로는 그보다 적게 돌려받아요. 판마다 조금씩 줄어드는 셈이에요. x판을 한 뒤 평균으로 남는 돈 y는 일차함수가 돼요.</p>
         <div class="eq" id="a1fn"></div>
         <p>그래프의 회색 점선이 이 직선이에요. 기울기가 음수라서 오른쪽으로 갈수록 내려가요. 배당이 2.00배라야 기울기가 0이 되는데, 그런 사이트는 없어요. 그 차이가 운영하는 쪽이 가져가는 몫이에요.</p>
         <div class="calc" data-c="1" data-ans="950" data-tol="0">
@@ -278,9 +278,9 @@ details li{margin-top:6px}
       <div class="q">100명이 각자 200판을 했어요. 처음보다 돈이 늘어난 사람은 몇 명쯤일까요?</div>
       <div class="ops" data-q="2" data-a="2">
         <button>한 명도 없다</button>
-        <button>열 명쯤</button>
-        <button>서른 명에서 마흔 명쯤</button>
-        <button>예순 명이 넘는다</button>
+        <button>열 명도 안 된다</button>
+        <button>스무 명에서 쉰 명 사이</button>
+        <button>쉰 명이 넘는다</button>
       </div>
     </div>
     <div class="gate" id="g2">예상을 고르면 실험이 열려요.</div>
@@ -303,10 +303,10 @@ details li{margin-top:6px}
         <div class="nh"><h3>수학 노트 · 상대도수와 큰 수의 법칙</h3><span class="tag">중1 상대도수</span><span class="tag">중2 확률</span></div>
         <div class="def">상대도수 = <span class="fr"><span>그 일이 일어난 횟수</span><span>전체 횟수</span></span>
           <small>200판 가운데 108판을 맞혔다면 맞힌 상대도수는 108/200 = 0.54</small></div>
-        <p>판 수가 적을 때는 상대도수가 사람마다 크게 달라요. 200판에서는 44%인 사람도, 56%인 사람도 나와요. 운 좋게 많이 맞힌 서른~마흔 명이 돈을 따고, 수익 인증은 이 가운데서 올라와요. 잃은 예순 명 남짓은 올리지 않아요.</p>
+        <p>판 수가 적을 때는 상대도수가 사람마다 크게 달라요. 200판에서는 44%인 사람도, 56%인 사람도 나와요. 운 좋게 많이 맞힌 사람이 돈을 따는데, 100명 가운데 보통 서른 명에서 마흔 명쯤 돼요. 수익 인증은 이 가운데서 올라와요. 잃은 나머지 예순 명쯤은 올리지 않아요.</p>
         <p>판 수가 늘어날수록 상대도수는 확률 1/2에 가까워져요. 이것을 <b>큰 수의 법칙</b>이라고 해요. 위 실험에서 맞힌 비율의 범위가 좁아지는 것이 바로 그 모습이에요.</p>
-        <p>그런데 배당이 1.95배라서 딱 절반을 맞히면 손해예요. 본전이 되려면 절반보다 더 맞혀야 하는데, 오래 할수록 누구나 절반에 붙어 버려요. 그래서 2,000판에서는 딴 사람이 열 명 남짓으로 줄고, 20,000판에서는 거의 남지 않아요.</p>
-        <div class="calc" data-c="2" data-ans="51.3" data-tol="0.25">
+        <p>그런데 배당이 1.95배라서 딱 절반을 맞히면 손해예요. 본전이 되려면 절반보다 더 맞혀야 하는데, 오래 할수록 누구나 절반에 붙어 버려요. 그래서 2,000판에서는 딴 사람이 열 명 안팎으로 줄고, 20,000판에서는 거의 남지 않아요.</p>
+        <div class="calc" data-c="2" data-ans="51.3" data-tol="0.25" data-alt="0.513:0.0025" data-near="1">
           <div class="lb">직접 계산</div>
           <div class="cq">맞힌 비율이 몇 %를 넘어야 본전일까요? 맞힌 비율을 w라 하면 950 × w = 1,000 × (1 − w)를 풀면 돼요. 소수 첫째 자리까지 써 보세요.</div>
           <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">%</span><button>확인</button></div>
@@ -482,12 +482,13 @@ details li{margin-top:6px}
         <div class="ctl" data-k="n"><button data-v="50">50판</button><button data-v="200" class="on">200판</button><button data-v="500">500판</button></div>
         <div class="lb" style="margin-top:12px">환급률</div>
         <div class="ctl" data-k="r"><button data-v="0.975">97.5%</button><button data-v="0.95" class="on">95%</button><button data-v="0.9">90%</button></div>
+        <div class="ctl"><button class="pri" id="a6go">이 조건으로 계산하기</button></div>
         <div class="nums">
           <div><small>하루에 건 돈 합계</small><b id="a6t">-</b></div>
           <div><small>하루 평균 손실</small><b id="a6d" class="bad">-</b></div>
           <div><small>30일 평균 손실</small><b id="a6m" class="bad">-</b></div>
         </div>
-        <p class="res" id="a6res"></p>
+        <p class="res" id="a6res">지금 켜진 조건이 위 문제의 조건이에요. «이 조건으로 계산하기»를 누르면 답이 나와요. 그다음 조건을 바꿔 가며 비교해 보세요.</p>
       </div>
       <div class="note">
         <div class="nh"><h3>수학 노트 · 백분율과 정비례</h3><span class="tag">초등 비율</span><span class="tag">중1 정비례</span></div>
@@ -496,7 +497,7 @@ details li{margin-top:6px}
         <p>환급률이 정해져 있으면 손실은 건 돈의 합계에 <b>정비례</b>해요. 합계가 2배가 되면 손실도 2배예요.</p>
         <p>주머니에서 나간 돈은 몇만 원이어도, 딴 돈을 다시 걸기 때문에 건 돈의 합계는 훨씬 커져요. 화면이 빠르고 한 판이 짧을수록 합계는 빨리 커지고요.</p>
         <p>여기까지는 조작이 전혀 없는 경우예요. 불법 사이트에서는 여기에 승률 조작과 환전 거부가 더해져요.</p>
-        <div class="calc" data-c="6" data-ans="20" data-tol="0">
+        <div class="calc" data-c="6" data-ans="20" data-tol="0" data-alt="200000:0">
           <div class="lb">직접 계산</div>
           <div class="cq">환급률 90%인 게임에 건 돈의 합계가 200만 원이에요. 평균 손실은 몇 만 원일까요?</div>
           <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">만 원</span><button>확인</button></div>
@@ -588,14 +589,25 @@ function reveal(q){   // 실험을 한 번 돌린 뒤 정답 표시
 }
 
 /* ---------- 직접 계산 ---------- */
+function readNum(t){   // «127,000원», «12만 7천», «51.3%» 같은 입력을 수로 읽는다
+  const s = t.replace(/[,\s]/g, '').replace(/(원|%|가지|퍼센트)$/, '');
+  if (s === '') return null;
+  if (!isNaN(+s)) return +s;
+  const m = s.match(/^(?:(\d+(?:\.\d+)?)만)?(?:(\d+(?:\.\d+)?)천)?(\d+(?:\.\d+)?)?$/);
+  if (!m || (m[1] === undefined && m[2] === undefined)) return null;
+  return (+m[1] || 0) * 10000 + (+m[2] || 0) * 1000 + (+m[3] || 0);
+}
 $$('.calc').forEach(c => {
   const inp = c.querySelector('input'), btn = c.querySelector('button'), f = c.querySelector('.cf'), ex = c.querySelector('template').innerHTML.trim();
   let tries = 0;
   const check = () => {
-    const raw = inp.value.replace(/[,\s원%]/g, '');
+    const v = readNum(inp.value);
     f.hidden = false;
-    if (raw === '' || isNaN(+raw)) { f.className = 'cf'; f.textContent = '숫자로 적어 주세요.'; return; }
-    const ok = Math.abs(+raw - +c.dataset.ans) <= +c.dataset.tol; tries++;
+    if (v === null) { f.className = 'cf'; f.textContent = '숫자로 적어 주세요.'; return; }
+    const ans = +c.dataset.ans, alt = (c.dataset.alt || '').split(' ').filter(Boolean).map(a => a.split(':').map(Number));
+    const ok = Math.abs(v - ans) <= +c.dataset.tol || alt.some(([a, t]) => Math.abs(v - a) <= t);
+    if (!ok && c.dataset.near && Math.abs(v - ans) <= +c.dataset.near) { f.className = 'cf'; f.textContent = '거의 맞았어요. 소수 첫째 자리까지 구해 보세요.'; return; }
+    tries++;
     if (ok) { f.className = 'cf ok'; f.innerHTML = `맞았어요.<small>${ex}</small>`; c.dataset.ok = 1; }
     else if (tries < 2) { f.className = 'cf no'; f.textContent = '다시 한 번 계산해 보세요. 위 노트의 식을 그대로 쓰면 돼요.'; return; }
     else { f.className = 'cf no'; f.innerHTML = `아쉬워요. 풀이를 확인해 보세요.<small>${ex}</small>`; }
@@ -635,7 +647,7 @@ function lineChart(cv, lines, base, xmax){
   lines.forEach(l => {
     if (l.d.length < 2) return;
     c.strokeStyle = l.col; c.lineWidth = l.lw || 2; c.setLineDash(l.dash || []);
-    c.beginPath(); l.d.forEach((v, i) => { const x = X(i * (l.step || 1)), y = Y(v); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+    c.beginPath(); l.d.forEach((v, i) => { const x = X(l.x ? l.x[i] : i), y = Y(v); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
   });
   c.setLineDash([]);
   c.fillStyle = '#8c96a3'; c.font = '11px Pretendard, sans-serif';
@@ -652,14 +664,16 @@ function barChart(cv, vals){   // 많이 딴 순서로 정렬한 손익 막대
   c.fillStyle = '#8c96a3'; c.font = '11px Pretendard, sans-serif'; c.textAlign = 'left'; c.fillText('가장 큰 손익 ' + won(m), L, 13);
 }
 
-const init = {};
+const init = {}, LAST = {};
 
 /* ---------- 실험 1 ---------- */
 const A1 = { start:100000, stake:1000, pay:1.95, bal:100000, n:0, w:0, hist:[100000], last:[] };
 function a1eq(){
   const p = A1.pay, ev = 500 * p, per = 1000 - ev;
-  $('#a1eq').innerHTML = `1/2 × ${nf(1000 * p)}원 + 1/2 × 0원 = ${nf(ev)}원<small>배당 ${p.toFixed(2)}배일 때 1,000원의 기댓값. 한 판마다 평균 ${nf(per)}원이 사라져요</small>`;
-  $('#a1fn').innerHTML = `y = 100,000 − ${nf(per)}x<small>x = 1,000을 넣으면 y = ${nf(100000 - per * 1000)}원. 기울기는 ${per ? '−' : ''}${nf(per)}</small>`;
+  const fair = Math.round(per) === 0;
+  $('#a1eq').innerHTML = `1/2 × ${nf(1000 * p)}원 + 1/2 × 0원 = ${nf(ev)}원<small>배당 ${p.toFixed(2)}배일 때 1,000원의 기댓값. ${fair ? '낸 돈과 같아서 평균으로는 줄지 않아요' : `한 판마다 평균 ${nf(per)}원이 사라져요`}</small>`;
+  $('#a1fn').innerHTML = fair ? 'y = 100,000<small>x가 커져도 y는 그대로. 기울기는 0</small>'
+    : `y = 100,000 − ${nf(per)}x<small>x = 1,000을 넣으면 y = ${nf(100000 - per * 1000)}원. 기울기는 −${nf(per)}</small>`;
 }
 function a1draw(){
   const b = $('#a1bal'); b.textContent = won(A1.bal);
@@ -669,15 +683,17 @@ function a1draw(){
   $('#a1coin').innerHTML = A1.last.slice(-12).map(o => `<i class="${o ? '' : 'e'}">${o ? '홀' : '짝'}</i>`).join('');
   const xm = Math.max(100, A1.n), per = A1.stake * (1 - A1.pay / 2);
   lineChart($('#a1cv'), [
-    { d:[A1.start, A1.start - per * xm], col:'#8c96a3', dash:[5, 4], lw:1.5, step:xm },
+    per * xm > A1.start
+      ? { d:[A1.start, 0, 0], x:[0, A1.start / per, xm], col:'#8c96a3', dash:[5, 4], lw:1.5 }
+      : { d:[A1.start, A1.start - per * xm], x:[0, xm], col:'#8c96a3', dash:[5, 4], lw:1.5 },
     { d:A1.hist, col:'#f3c64b' },
   ], A1.start, xm);
   const dead = A1.bal < A1.stake;
   ['#a1o', '#a1e', '#a1x100', '#a1x1000'].forEach(s => $(s).disabled = dead);
 }
 function a1play(k, pick){
-  let lastOdd = null, lastWin = null;
-  for (let i = 0; i < k && A1.bal >= A1.stake; i++) {
+  let lastOdd = null, lastWin = null, played = 0;
+  for (let i = 0; i < k && A1.bal >= A1.stake; i++) { played++;
     const odd = coin(), mine = pick === undefined ? coin() : pick, win = odd === mine;
     A1.bal += win ? A1.stake * (A1.pay - 1) : -A1.stake; A1.bal = Math.round(A1.bal);
     A1.n++; if (win) A1.w++; A1.hist.push(A1.bal); A1.last.push(odd); lastOdd = odd; lastWin = win;
@@ -686,10 +702,10 @@ function a1play(k, pick){
   const big = $('#a1big'), dl = $('#a1d');
   if (lastOdd !== null) { big.textContent = lastOdd ? '홀' : '짝'; big.className = 'coinbig' + (lastOdd ? '' : ' e'); void big.offsetWidth; big.classList.add('spin'); }
   if (k === 1 && lastWin !== null) { dl.textContent = lastWin ? `맞혔어요 +${nf(A1.stake * (A1.pay - 1))}원` : `틀렸어요 −${nf(A1.stake)}원`; dl.className = lastWin ? 'up' : 'dn'; }
-  else { dl.textContent = `${nf(k)}판을 한꺼번에 돌렸어요`; dl.className = ''; }
+  else { dl.textContent = played < k ? `${nf(played)}판 만에 돈이 떨어졌어요` : `${nf(k)}판을 한꺼번에 돌렸어요`; dl.className = played < k ? 'dn' : ''; }
   a1draw();
   const exp = A1.start - A1.stake * (1 - A1.pay / 2) * A1.n, d = A1.bal - A1.start;
-  let t = `${nf(A1.n)}판 뒤 <b>${won(A1.bal)}</b>. 처음보다 ${sgn(d)}이고, 계산한 평균은 ${won(exp)}이에요.`;
+  let t = `${nf(A1.n)}판 뒤 <b>${won(A1.bal)}</b>. 처음보다 ${sgn(d)}이고, ` + (exp > 0 ? `계산한 평균은 ${won(exp)}이에요.` : '계산으로는 이미 10만 원이 다 사라졌을 판 수예요.');
   if (A1.bal < A1.stake) t += ' 돈이 떨어져 더 걸 수 없어요.';
   else if (A1.n < 100) t += ' 100판을 넘기면 예상의 답이 나와요.';
   else if (A1.n < 300 && d > 0) t += ' 판 수가 적을 때는 이렇게 딴 상태일 수 있어요. 더 돌려 보세요.';
@@ -716,7 +732,7 @@ function a2run(n){
   }
   const win = res.filter(v => v > 0).length, mean = res.reduce((a, v) => a + v, 0) / 100, bust = res.filter(v => v <= -99050).length;
   const lo = Math.min(...rate), hi = Math.max(...rate);
-  barChart($('#a2cv'), res);
+  LAST[2] = () => barChart($('#a2cv'), res); LAST[2]();
   $('#a2w').textContent = win + '명';
   $('#a2m').textContent = sgn(mean); $('#a2m').className = mean < 0 ? 'bad' : 'good';
   $('#a2e').textContent = `${lo.toFixed(1)}~${hi.toFixed(1)}%`;
@@ -727,7 +743,7 @@ function a2run(n){
   reveal(2);
 }
 $$('#x2 .ctl button').forEach(b => b.onclick = () => a2run(+b.dataset.n));
-init[2] = () => barChart($('#a2cv'), [0]);
+init[2] = () => { LAST[2] = () => barChart($('#a2cv'), [0]); LAST[2](); };
 
 /* ---------- 실험 3 ---------- */
 function mart(rounds){   // 두 배씩 걸기 한 사람. 다음 판을 걸 수 없으면 처음 금액으로 돌아간다
@@ -742,7 +758,7 @@ function mart(rounds){   // 두 배씩 걸기 한 사람. 다음 판을 걸 수 
 }
 function a3one(){
   const r = mart(60);
-  lineChart($('#a3cv'), [{ d:r.h, col:'#f3c64b' }], 100000, 60);
+  LAST[3] = () => lineChart($('#a3cv'), [{ d:r.h, col:'#f3c64b' }], 100000, 60); LAST[3]();
   $('#a3bal').textContent = won(r.b); $('#a3bal').className = r.b < 100000 ? 'bad' : 'good';
   $('#a3st').textContent = r.mxSt + '번'; $('#a3mx').textContent = won(r.mxBet);
   const d = r.b - 100000;
@@ -752,7 +768,7 @@ function a3one(){
 }
 function a3all(){
   const res = []; for (let p = 0; p < 100; p++) res.push(mart(60).b - 100000);
-  barChart($('#a3cv'), res);
+  LAST[3] = () => barChart($('#a3cv'), res); LAST[3]();
   const win = res.filter(v => v > 0), lose = res.filter(v => v < 0), avg = a => a.length ? a.reduce((x, v) => x + v, 0) / a.length : 0, mean = avg(res);
   $('#a3bal').textContent = '-'; $('#a3bal').className = ''; $('#a3st').textContent = '-'; $('#a3mx').textContent = '-';
   $('#a3res').innerHTML = `100명 가운데 <b>${win.length}명</b>이 평균 ${sgn(avg(win))}을 땄고, <b>${lose.length}명</b>이 평균 ${sgn(avg(lose))}을 잃었어요. 100명 평균은 ${sgn(mean)}이에요. 돌릴 때마다 플러스와 마이너스를 오가고, 계산한 기댓값은 0원이에요. 딴 사람이 더 많지만 잃은 사람 한 명의 금액이 더 커요.`;
@@ -796,7 +812,7 @@ $('#a5run').onclick = () => {
 };
 
 /* ---------- 실험 6 ---------- */
-const A6 = { stake:5000, n:200, r:.95 };
+const A6 = { stake:5000, n:200, r:.95, on:false };
 function a6draw(){
   const tot = A6.stake * A6.n, day = tot * (1 - A6.r);
   $('#a6t').textContent = won(tot); $('#a6d').textContent = won(day); $('#a6m').textContent = won(day * 30);
@@ -805,9 +821,10 @@ function a6draw(){
 $$('#x6 .ctl[data-k]').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   [...g.children].forEach(x => x.classList.toggle('on', x === b));
-  A6[g.dataset.k] = +b.dataset.v; a6draw(); reveal(6);
+  A6[g.dataset.k] = +b.dataset.v; if (A6.on) a6draw();
 }));
-init[6] = () => { a6draw(); };
+$('#a6go').onclick = () => { A6.on = true; a6draw(); reveal(6); };
+init[6] = () => {};
 
 /* ---------- 차례 표시·화면 크기 ---------- */
 score();
@@ -816,7 +833,7 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 }), { rootMargin:'-40% 0px -50% 0px' }) : null;
 if (io) $$('.st').forEach(s => io.observe(s));
 let rt = 0;
-window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('#x1').hidden) a1draw(); }, 150); });
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('#x1').hidden) a1draw(); Object.values(LAST).forEach(f => f()); }, 150); });
 </script>
 </body>
 </html>
