@@ -5,171 +5,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STOP 도박예방교육 자료 모음 — 연구학교 안내</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="도박 예방 체험 자료, 교과별 수업안, 운영 방법, 근거 자료를 한곳에 모은 연구학교용 안내 페이지.">
+<meta name="description" content="STOP 도박예방교육 연구학교의 게임, 운영 과제, 교과별 수업안, 근거 자료를 한곳에 모은 안내 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--pt:#2456A6;--pt-d:#1C4487;--bg:#F6F8FB;--bd:#E3E9F2;--tx:#1B2A41;--sub:#64748B;--ok:#1D7A4D;--ok-bg:#E7F3EC;--err:#C0392B;--err-bg:#F9E8E6;--warn:#B26B0F;--warn-bg:#FBF0DE;--pt-bg:#E8EEF8}
+:root{--bg:#0D1829;--pn:#14213A;--pn2:#1B2B47;--bd:#26374F;--tx:#EDF2FA;--sub:#9FB0C8;--ac:#8FB4F2;--inv:#fff;--invtx:#0D1829;--ok:#7FD9A8;--ok-bg:#163A2B;--warn:#F0C36B;--warn-bg:#3B2D12}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:112px}
-body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
-a{color:var(--pt)}
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;counter-reset:sec}
+a{color:var(--ac)}
+.wrap,main{max-width:1040px;margin:0 auto;padding:0 20px}
+main{padding-bottom:80px}
+
+/* 위 띠 */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd)}
 .bar .top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;max-width:1040px;margin:0 auto}
 .bar b{font-size:17px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px}
-.bar .top a{font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;background:var(--pt);color:#fff;height:36px;padding:0 14px;border-radius:10px;display:flex;align-items:center}
 .toc{position:relative;display:flex;gap:4px;overflow-x:auto;padding:0 16px 8px;max-width:1040px;margin:0 auto;scrollbar-width:none}
 .toc::-webkit-scrollbar{display:none}
 .toc a{flex:none;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;padding:6px 10px;border-radius:10px;white-space:nowrap}
-.toc a.on{color:var(--pt);background:var(--pt-bg)}
-main{max-width:1040px;margin:0 auto;padding:8px 20px 80px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-h1{font-size:34px;font-weight:700;line-height:1.35;max-width:820px;letter-spacing:-.01em}
-.over{font-size:13px;font-weight:600;color:var(--pt);letter-spacing:.02em;margin-bottom:4px}
-.lead{color:var(--sub);margin-top:6px;max-width:640px}
-section{margin-top:64px}
-h2{font-size:13px;font-weight:700;color:var(--pt);letter-spacing:.06em;margin-bottom:8px}
-h3{font-size:28px;font-weight:700;margin-bottom:8px;line-height:1.35;letter-spacing:-.01em}
-h4{font-size:15px;font-weight:700;margin:16px 0 4px}
-.desc{color:var(--sub);font-size:14px;margin-bottom:14px;max-width:640px}
-.box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
-.nums div{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
-.nums b{display:block;font-size:30px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
-.nums b small{font-size:13px;color:var(--sub);font-weight:600;margin-left:3px}
-.nums span{font-size:13px;color:var(--sub)}
+.toc a.on{color:var(--tx);background:var(--pn2)}
 
-.hero{background:#0D1829;color:#fff;padding:56px 0 40px}
-.hero .over{color:#8FB4F2}
-.stop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:36px}
-.stop div{border:1px solid #2A3B57;border-radius:14px;padding:18px 18px 16px}
+/* 글자 위계 */
+h1{font-size:34px;font-weight:700;line-height:1.35;max-width:820px;letter-spacing:-.01em}
+h2{font-size:13px;font-weight:700;color:var(--ac);letter-spacing:.06em;margin-bottom:8px}
+h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);margin-right:8px;color:var(--sub)}
+h3{font-size:28px;font-weight:700;margin-bottom:8px;line-height:1.35;letter-spacing:-.01em}
+h4{font-size:16px;font-weight:700;margin:32px 0 10px}
+.over{font-size:13px;font-weight:700;color:var(--ac);letter-spacing:.06em;margin-bottom:8px}
+.desc{color:var(--sub);font-size:15px;margin-bottom:20px;max-width:680px}
+.note{font-size:13px;color:var(--sub);margin-top:12px}
+
+/* 구역 */
+.hero{padding:56px 0 48px}
+section,.stage{padding:56px 0 0;margin-top:56px;border-top:1px solid var(--bd)}
+.stage{margin-top:0}
+
+/* 단추 두 가지 */
+.btn{font:inherit;font-size:15px;font-weight:600;height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn.inv{background:var(--inv);border-color:var(--inv);color:var(--invtx)}
+.btn.sm{height:36px;padding:0 14px;font-size:14px}
+
+/* STOP 글자 */
+.el{font-style:normal;display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:10px;background:var(--inv);color:var(--invtx);font-size:13px;font-weight:700;margin-right:4px}
+.stop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.stop div{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:20px}
 .stop b{display:block;font-size:72px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .stop strong{display:inline-block;font-size:18px;font-weight:700;margin-top:14px}
-.stop span{font-size:13px;color:#8FB4F2;font-weight:600;margin-left:6px}
-.stop p{font-size:14px;color:#A9B8CF;margin-top:4px}
+.stop span{font-size:13px;color:var(--ac);font-weight:600;margin-left:6px}
+.stop p{font-size:14px;color:var(--sub);margin-top:4px}
 .hbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-.hbtn .btn{height:48px;padding:0 20px;font-size:15px}
-.btn.inv{background:#fff;border-color:#fff;color:#0D1829}
-.btn.line{background:transparent;border-color:#3A4C6A;color:#fff}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:36px;border-top:1px solid #2A3B57;padding-top:20px}
-.facts dt{font-size:13px;color:#A9B8CF}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.facts dt{font-size:13px;color:var(--sub)}
 .facts dd{font-size:32px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
-.facts small{font-size:13px;color:#A9B8CF;font-weight:600;margin-left:4px}
-.stage{background:#0D1829;color:#fff;padding:24px 0 56px;border-top:1px solid #2A3B57}
-.stage h2{color:#8FB4F2}
-.stage .desc,.stage .note{color:#A9B8CF}
-.stage h4{margin-top:36px;font-size:16px}
-.stage .fl i{color:#A9B8CF}
-.stage .fl button{background:transparent;border-color:#3A4C6A;color:#fff}
-.stage .fl button.on{background:#fff;border-color:#fff;color:#0D1829}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.gm{background:#15233A;border:1px solid #2A3B57;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.gm .pic{display:block;aspect-ratio:16/9;background:#0A1220 center/cover no-repeat;position:relative}
-.gm .pic span{position:absolute;left:14px;bottom:12px;display:flex;gap:4px}
-.gm .pic .el{margin:0;width:28px;height:28px;line-height:28px;font-size:14px;background:#fff;color:#0D1829}
-.gm .bd{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.gm .who{font-size:13px;font-weight:600;color:#8FB4F2}
-.gm .nm{font-size:22px;font-weight:700;line-height:1.3}
-.gm p{font-size:14px;color:#C9D4E5}
-.gm .meta{font-size:13px;color:#A9B8CF}
-.gm .act{display:flex;gap:8px;margin-top:auto;padding-top:12px}
-.gm .act .btn{height:48px;font-size:15px}
-.gm .act .btn.inv{flex:1}
-.gm.off{display:none}
-.tools{border:1px solid #2A3B57;border-radius:14px;margin-top:10px}
-.tl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid #2A3B57}
-.tl:last-child{border-bottom:0}
-.tl b{font-size:16px}
-.tl p{font-size:14px;color:#A9B8CF}
-.tl .act{display:flex;gap:6px}
-.none{color:#A9B8CF;font-size:14px;padding:20px 0}
-.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center}
-.fl i{font-style:normal;font-size:13px;font-weight:600;color:var(--sub);width:36px;flex:none}
-.fl button{font:inherit;font-size:13px;font-weight:600;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--tx);cursor:pointer}
-.fl button.on{background:var(--pt);border-color:var(--pt);color:#fff}
-.cnt{font-size:13px;color:var(--sub);margin:10px 0 8px}
-.list{background:#fff;border:1px solid var(--bd);border-radius:14px}
-.it{padding:16px;border-bottom:1px solid var(--bd);display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
-.it:last-child{border-bottom:0}
-.it .nm{font-size:16px;font-weight:700}
-.it p{font-size:14px;color:var(--tx);margin-top:2px}
-.it .meta{font-size:13px;color:var(--sub);margin-top:6px}
-.it .tags{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}
-.it .act{display:flex;gap:6px;flex-direction:column;min-width:96px}
-.btn{font:inherit;font-size:14px;font-weight:600;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--tx);cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.btn.pri{background:var(--pt);border-color:var(--pt);color:#fff}
-.btn.pri:hover{background:var(--pt-d)}
-.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap;background:var(--bg);color:var(--sub);border:1px solid var(--bd)}
-.el{font-style:normal;display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:10px;background:var(--pt);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
-.tag.who{background:var(--pt-bg);color:var(--pt);border-color:transparent}
-.tag.g{background:var(--ok-bg);color:var(--ok);border-color:transparent}
-.tag.n{background:var(--warn-bg);color:var(--warn);border-color:transparent}
-.empty{padding:24px 16px;color:var(--sub);font-size:14px}
-.tw{overflow-x:auto;background:#fff;border:1px solid var(--bd);border-radius:14px}
+.facts small{font-size:13px;color:var(--sub);font-weight:600;margin-left:4px}
+
+/* 판 한 가지: 표·상자·접는 칸·카드가 모두 같은 틀 */
+.tw,.box,details,.gm,.tools,.help a{background:var(--pn);border:1px solid var(--bd);border-radius:14px}
+.tw{overflow-x:auto;margin-top:12px}
+.box{padding:20px}
+.box h4{margin-top:0}
+.box h4+*{margin-top:0}
+.box ul+h4{margin-top:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.help a{padding:20px;text-decoration:none;color:var(--tx)}
+.help b{display:block;font-size:32px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.help span{font-size:13px;color:var(--sub)}
+
+/* 표 */
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--bd);vertical-align:top}
 th{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td.k{font-weight:600;white-space:nowrap}
-td.c{text-align:center;font-weight:700;color:var(--pt)}
-th.c{text-align:center}
-ol,ul{padding-left:20px}
-li{margin:5px 0}
-details{background:#fff;border:1px solid var(--bd);border-radius:14px;margin-top:8px}
-summary{cursor:pointer;padding:14px 16px;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+td.k{font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.c{font-weight:600;color:var(--ac)}
+td.e{white-space:nowrap}
+.box table td{padding:10px 8px}
+.box table td:first-child{padding-left:0}
+
+/* 꼬리표 */
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 10px;white-space:nowrap;background:var(--pn2);color:var(--sub)}
+.tag.g{background:var(--ok-bg);color:var(--ok)}
+.tag.n{background:var(--warn-bg);color:var(--warn)}
+
+/* 거르기 */
+.fl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fl i{font-style:normal;font-size:13px;font-weight:600;color:var(--sub);margin-right:6px}
+.fl button{font:inherit;font-size:14px;font-weight:600;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer}
+.fl button.on{background:var(--inv);border-color:var(--inv);color:var(--invtx)}
+
+/* 게임 카드 */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.gm{overflow:hidden;display:flex;flex-direction:column}
+.gm .pic{display:block;aspect-ratio:16/9;background:#0A1220 center/cover no-repeat;position:relative}
+.gm .pic span{position:absolute;left:16px;bottom:14px;display:flex}
+.gm .bd{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gm .who{font-size:13px;font-weight:600;color:var(--ac)}
+.gm .nm{font-size:22px;font-weight:700;line-height:1.3}
+.gm p{font-size:14px}
+.gm .meta{font-size:13px;color:var(--sub)}
+.gm .act{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.gm .act .btn.inv{flex:1}
+.tl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--bd)}
+.tl:last-child{border-bottom:0}
+.tl b{font-size:16px}
+.tl p{font-size:14px;color:var(--sub)}
+.tl .act{display:flex;gap:8px}
+.none{color:var(--sub);font-size:14px;padding:20px 0}
+
+/* 접는 칸 */
+details{margin-top:12px}
+details:first-of-type{margin-top:0}
+summary{cursor:pointer;padding:16px 20px;list-style:none;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary b{font-weight:700;font-size:16px}
-summary b small{display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:1px}
-summary span{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+summary b{font-weight:700;font-size:18px}
+summary b small{display:block;font-size:14px;color:var(--sub);font-weight:400;margin-top:1px}
+summary span{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap;text-align:right}
 details[open] summary{border-bottom:1px solid var(--bd)}
-details .in{padding:6px 16px 16px;font-size:14px}
-.kv{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin-top:10px}
+details .in{padding:8px 20px 20px;font-size:14px}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:8px 12px;margin-top:12px}
 .kv dt{font-weight:600;color:var(--sub);font-size:13px;padding-top:1px}
+ol,ul{padding-left:20px}
+li{margin:6px 0}
 .kv dd ul{padding-left:18px}
-.kv dd li:first-child{margin-top:0}
-.note{font-size:13px;color:var(--sub);margin-top:10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.help{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.help a{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--tx)}
-.help b{display:block;font-size:22px;font-weight:700;color:var(--pt);font-variant-numeric:tabular-nums}
-.help span{font-size:13px;color:var(--sub)}
-pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;font:inherit;font-size:14px;margin-top:8px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,20,20,.9);color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.kv dd li:first-child{margin-top:4px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;font:inherit;font-size:14px;margin-bottom:12px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--inv);color:var(--invtx);font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
-footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(--bd);padding-top:16px}
+footer{margin-top:56px;font-size:13px;color:var(--sub);border-top:1px solid var(--bd);padding-top:20px}
+
 @media(max-width:760px){
   h1{font-size:24px}
   h3{font-size:22px}
-  .hero{padding:36px 0 28px}
-  .stop{grid-template-columns:1fr 1fr;margin-top:24px}
+  .hero{padding:36px 0 32px}
+  section,.stage{padding-top:40px;margin-top:40px}
+  .stage{margin-top:0}
+  .stop{grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+  .stop div{padding:16px}
   .stop b{font-size:52px}
   .stop strong{font-size:16px;margin-top:10px}
   .stop span{display:block;margin-left:0}
   .facts{grid-template-columns:1fr 1fr;gap:16px 8px}
-  .games{grid-template-columns:1fr}
+  .games,.two,.help{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr}
+  .tl .act .btn{flex:1}
   .hbtn .btn{flex:1 1 100%}
-  section{margin-top:48px}
-}
-@media(max-width:640px){
-  .nums{grid-template-columns:1fr 1fr}
-  .it{grid-template-columns:1fr}
-  .it .act{flex-direction:row}
-  .it .act .btn{flex:1}
-  .two,.help{grid-template-columns:1fr}
   .kv{grid-template-columns:1fr;gap:2px}
-  .kv dt{margin-top:8px}
+  .kv dt{margin-top:10px}
+  summary{padding:14px 16px}
+  details .in{padding:6px 16px 16px}
+  /* 표는 옆으로 밀지 않고 줄마다 쌓는다 */
+  .tw{overflow:visible}
+  .tw thead{display:none}
+  .tw tr{display:block;padding:14px 16px;border-bottom:1px solid var(--bd)}
+  .tw tr:last-child{border-bottom:0}
+  .tw td{display:block;padding:0;border:0;text-align:left}
+  .tw td+td{margin-top:6px}
+  .tw td:empty{display:none}
+  .tw td.k{font-size:16px;white-space:normal}
+  .tw td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--sub)}
+  .tw td.c[data-l]::before{display:inline;margin-right:8px}
 }
 @media print{
-  .bar,.fl,.act,.hbtn,#toast{display:none!important}
-  .hero,.stage{background:#fff;color:#000}
-  body{background:#fff}
+  :root{--bg:#fff;--pn:#fff;--pn2:#eee;--bd:#bbb;--tx:#000;--sub:#444;--ac:#000;--inv:#000;--invtx:#fff;--ok:#000;--ok-bg:#eee;--warn:#000;--warn-bg:#eee}
+  .bar,.fl,.act,.hbtn,#toast,.gm .pic{display:none!important}
   details{break-inside:avoid}
 }
 </style>
 </head>
 <body>
 <div class="bar">
-  <div class="top"><b>STOP 도박예방교육</b><a href="#sGame">게임 바로 가기</a></div>
+  <div class="top"><b>STOP 도박예방교육</b><a class="btn inv sm" href="#sGame">게임 바로 가기</a></div>
   <nav class="toc" id="toc">
     <a href="#sGame">게임</a>
     <a href="#sTopic">STOP 요소</a>
@@ -196,7 +204,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <div><b>O</b><strong>멈추기</strong><span>Opt out</span><p>권유를 거절하고 충동을 누른다</p></div>
       <div><b>P</b><strong>함께하기</strong><span>Partner</span><p>숨기지 않고 함께 해결한다</p></div>
     </div>
-    <div class="hbtn"><a class="btn inv" href="#sGame">게임 해 보기</a><a class="btn line" href="#sTask">운영 과제 보기</a><a class="btn line" href="#sLesson">교과별 수업안</a></div>
+    <div class="hbtn"><a class="btn inv" href="#sGame">게임 해 보기</a><a class="btn" href="#sTask">운영 과제 보기</a><a class="btn" href="#sLesson">교과별 수업안</a></div>
     <dl class="facts">
       <div><dt>게임</dt><dd>4<small>종</small></dd></div>
       <div><dt>교과별 수업안</dt><dd>10<small>개 교과</small></dd></div>
@@ -227,10 +235,10 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <div class="tw"><table>
     <thead><tr><th>요소</th><th>의미</th><th>지금 있는 자료</th><th>이어지는 교과 수업안</th></tr></thead>
     <tbody>
-      <tr><td class="k"><span class="el">S</span>살펴보기</td><td>광고와 유인 장치 알아보기</td><td>딱 한 판만, 7일의 톡의 사이트 장면</td><td>정보, 국어, 미술</td></tr>
-      <tr><td class="k"><span class="el">T</span>따져 보기</td><td>확률로 손실 확인하기</td><td>확률 실험실, 딱 한 판만 운영자 화면</td><td>수학, 체육, 사회</td></tr>
-      <tr><td class="k"><span class="el">O</span>멈추기</td><td>권유 거절, 충동 조절</td><td>7일의 톡의 거절 갈림길과 «만 원에서 멈춘 사람» 결말</td><td>국어, 음악, 도덕</td></tr>
-      <tr><td class="k"><span class="el">P</span>함께하기</td><td>숨기지 않고 함께 해결</td><td>7일의 톡의 «털어놓은 사람», «같이 가 준 친구» 결말, 학부모 편</td><td>음악, 도덕, 보건·창체, 기술·가정</td></tr>
+      <tr><td class="k"><i class="el">S</i>살펴보기</td><td>광고와 유인 장치 알아보기</td><td>딱 한 판만, 7일의 톡의 사이트 장면</td><td>정보, 국어, 미술</td></tr>
+      <tr><td class="k"><i class="el">T</i>따져 보기</td><td>확률로 손실 확인하기</td><td>확률 실험실, 딱 한 판만 운영자 화면</td><td>수학, 체육, 사회</td></tr>
+      <tr><td class="k"><i class="el">O</i>멈추기</td><td>권유 거절, 충동 조절</td><td>7일의 톡의 거절 갈림길과 «만 원에서 멈춘 사람» 결말</td><td>국어, 음악, 도덕</td></tr>
+      <tr><td class="k"><i class="el">P</i>함께하기</td><td>숨기지 않고 함께 해결</td><td>7일의 톡의 «털어놓은 사람», «같이 가 준 친구» 결말, 학부모 편</td><td>음악, 도덕, 보건·창체, 기술·가정</td></tr>
     </tbody>
   </table></div>
   <h4>이 연구를 하는 까닭 (계획서 요약)</h4>
@@ -259,7 +267,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">3학년 2회</td><td>도박 문제로 힘든 친구 돕기</td><td>O·P</td><td>7일의 톡에서 링크를 거절한 뒤 이어지는 친구 길(결말 5~7), 도덕 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
     </tbody>
   </table></div>
-  <div class="tw" style="margin-top:8px"><table>
+  <div class="tw"><table>
     <thead><tr><th>심화 교과</th><th>차시</th><th>계획서의 활동</th><th>요소</th><th>쓸 자료</th><th>상태</th></tr></thead>
     <tbody>
       <tr><td class="k">정보</td><td>1</td><td>가짜 도박 광고를 먼저 판별한 뒤 AI 결과와 비교</td><td>S</td><td>딱 한 판만의 광고·가입 화면을 판별 대상으로 쓸 수 있습니다. 판별용 자료는 따로 없습니다.</td><td><span class="tag n">일부</span></td></tr>
@@ -333,7 +341,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">가정에서 알아차리기</td><td></td><td class="c">일부</td><td></td><td class="c">중심</td></tr>
     </tbody>
   </table></div>
-  <div class="tw" style="margin-top:8px"><table>
+  <div class="tw"><table>
     <thead><tr><th>쓰는 자리</th><th>먼저 쓸 자료</th><th>이어 쓸 자료</th></tr></thead>
     <tbody>
       <tr><td class="k">예방교육 한 차시</td><td>7일의 톡</td><td>선생님용 안내의 반 결과 보기</td></tr>
@@ -517,7 +525,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <p class="desc">계획서의 수업 주간은 6월과 11월이고, STOP 수업 1차시에 광고 해부전, 캠페인송 방송, 지킴이 캠페인을 묶습니다. 아래는 그 주에 교과 수업을 얹는 안입니다.</p>
   <div class="two">
     <div class="box">
-      <h4 style="margin-top:0">수업 주간에 교과 얹기 (5일)</h4>
+      <h4>수업 주간에 교과 얹기 (5일)</h4>
       <table>
         <tr><td class="k">월</td><td>창체</td><td>학년별 STOP 수업 1차시</td></tr>
         <tr><td class="k">화</td><td>수학</td><td>확률 실험실</td></tr>
@@ -528,7 +536,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <p class="note">같은 주에 가정통신문으로 학부모 편 주소를 보냅니다.</p>
     </div>
     <div class="box">
-      <h4 style="margin-top:0">자유학기 주제선택 (8차시)</h4>
+      <h4>주제선택으로 넓히는 안 (8차시)</h4>
       <ol>
         <li>7일의 톡 플레이와 결말 나누기</li>
         <li>수법 뜯어보기 (국어, 미술)</li>
@@ -558,14 +566,14 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">후배용 자료 만들기</td><td>카드뉴스, 짧은 영상 대본, 포스터 시안을 AI와 만들고 사람 손으로 고칩니다.</td><td>미술, 주제선택</td></tr>
     </tbody>
   </table></div>
-  <div class="two" style="margin-top:8px">
+  <div class="two">
     <div class="box">
-      <h4 style="margin-top:0">거절 연습 요청 예시</h4>
+      <h4>거절 연습 요청 예시</h4>
       <pre id="pr">나는 중학교 교사야. 학생들이 도박 권유 톡을 거절하는 연습을 하려고 해. 친구가 돈 되는 링크를 보내며 조르는 톡을 한 번에 한 줄씩만 보내 줘. 우리가 답하면 그 답에 맞춰 다음 줄을 보내 줘. 욕설과 실제 사이트 이름은 쓰지 마.</pre>
-      <button class="btn" style="margin-top:8px" data-copy="#pr">요청문 복사</button>
+      <button class="btn sm" data-copy="#pr">요청문 복사</button>
     </div>
     <div class="box">
-      <h4 style="margin-top:0">지킬 것</h4>
+      <h4>지킬 것</h4>
       <ul>
         <li>학생 이름, 실제 경험, 상담 내용은 AI에 넣지 않습니다.</li>
         <li>AI 서비스는 대부분 나이 제한이 있습니다. 학생 개인 계정이 아니라 교사 시연이나 학교가 허용한 도구로 합니다.</li>
@@ -593,7 +601,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">가짜 도박 광고 판별</td><td>학생이 먼저 판별하고 AI 결과와 견주는 판별 자료 묶음.</td><td>정보 심화</td><td>S</td></tr>
       <tr><td class="k">거절 톡 연습장</td><td>권유 톡이 유형별로 오고 답장을 고르거나 직접 씁니다. 답장에 따라 상대가 더 조르거나 물러납니다.</td><td>1학년 2회, AI 거절 연습</td><td>O</td></tr>
       <tr><td class="k">캠페인송 만들기 안내</td><td>거절 문장을 가사로 다듬어 AI로 곡을 만드는 순서와 유의점.</td><td>음악 심화</td><td>O·P</td></tr>
-      <tr><td class="k">STOP 체크리스트, 역량 검사</td><td>차시별 자기 평가지와 요소별 5문항씩 20문항 검사지.</td><td>수업 평가, 검증</td><td>전체</td></tr>
+      <tr><td class="k">STOP 체크리스트, 역량 검사</td><td>차시별 자기 평가지와 요소별 5문항씩 20문항 검사지.</td><td>수업 평가, 검증</td><td>S·T·O·P</td></tr>
       <tr><td class="k">가족 STOP 대화 카드</td><td>집에서 꺼낼 질문을 담은 인쇄용 카드.</td><td>학부모 협력</td><td>P</td></tr>
       <tr><td class="k">운영자의 하루</td><td>학생이 운영자 자리에서 승률과 미끼를 정하고 가상 이용자 100명이 얼마를 잃는지 봅니다.</td><td>덧붙임</td><td>S·T</td></tr>
       <tr><td class="k">용돈 한 달</td><td>돈이 비는 일을 만났을 때 고른 길에 따라 한 달 뒤 장부가 달라집니다.</td><td>덧붙임</td><td>O·P</td></tr>
@@ -630,7 +638,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <li>낙인 표현을 쓰지 않습니다. 전하려는 것은 «빨리 말할수록 싸게 끝난다»입니다.</li>
     <li>차시 끝에는 도움 받을 곳을 다시 알립니다.</li>
   </ul></div>
-  <div class="help" style="margin-top:8px">
+  <div class="help">
     <a href="tel:1336"><b>1336</b><span>한국도박문제예방치유원 · 매일 오전 9시~밤 10시</span></a>
     <a href="tel:1388"><b>1388</b><span>청소년상담 · 24시간</span></a>
     <a href="tel:1332"><b>1332</b><span>금융감독원 · 대리입금과 불법 독촉 신고</span></a>
@@ -648,7 +656,7 @@ footer{margin-top:48px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">처벌 조항</td><td>형법 제246조, 국민체육진흥법, 전자금융거래법, 대부업법(2025년 7월 22일 개정 시행)</td><td><span class="tag g">확인</span></td></tr>
       <tr><td class="k">보호자 대응</td><td>한국도박문제예방치유원 보호자 매뉴얼</td><td><span class="tag g">확인</span></td></tr>
       <tr><td class="k">수학 성취기준</td><td>2022 개정 교육과정 [9수04-05], [9수04-06]</td><td><span class="tag g">확인</span></td></tr>
-      <tr><td class="k">그 밖의 교과 성취기준</td><td>음악을 뺀 나머지 교과는 번호와 문구 원문을 확인하지 못해 영역만 적었습니다. 평가 계획서에 넣을 때 학교에서 쓰는 교육과정 문서로 채워야 합니다.</td><td><span class="tag n">미확인</span></td></tr>
+      <tr><td class="k">그 밖의 교과 성취기준</td><td>수학을 뺀 모든 교과는 번호와 문구 원문을 확인하지 못해 영역이나 요소만 적었습니다. 평가 계획서에 넣을 때 학교에서 쓰는 교육과정 문서로 채워야 합니다.</td><td><span class="tag n">미확인</span></td></tr>
       <tr><td class="k">학교보건법 제9조</td><td>보건교육 항목에 도박 중독 예방이 들어 있다는 점은 검색으로만 보았습니다. 계획서에 근거로 적기 전에 법령 원문을 확인해야 합니다.</td><td><span class="tag n">원문 미확인</span></td></tr>
     </tbody>
   </table></div>
@@ -688,11 +696,11 @@ function render(){
       +x.el.split('').map(function(c){return'<i class="el">'+c+'</i>'}).join('')+'</span></a>'
       +'<div class="bd"><div class="who">'+esc(x.who)+'</div><div class="nm">'+esc(x.nm)+'</div><p>'+esc(x.d)+'</p>'
       +'<div class="meta">이어지는 교과: '+esc(x.m)+'</div>'
-      +'<div class="act"><a class="btn inv" href="'+x.url+'">열기</a><button class="btn line" data-url="'+(x.full||x.url)+'">주소 복사</button></div></div></div>';
+      +'<div class="act"><a class="btn inv" href="'+x.url+'">열기</a><button class="btn" data-url="'+(x.full||x.url)+'">주소 복사</button></div></div></div>';
   }).join(''):'<div class="none">이 요소를 다루는 게임이 없습니다.</div>';
 }
 document.getElementById('tools').innerHTML=TOOLS.map(function(x){
-  return '<div class="tl"><div><b>'+esc(x.nm)+'</b><p>'+esc(x.d)+'</p></div><div class="act"><a class="btn inv" href="'+x.url+'">열기</a><button class="btn line" data-url="'+(x.full||x.url)+'">주소 복사</button></div></div>';
+  return '<div class="tl"><div><b>'+esc(x.nm)+'</b><p>'+esc(x.d)+'</p></div><div class="act"><a class="btn inv" href="'+x.url+'">열기</a><button class="btn" data-url="'+(x.full||x.url)+'">주소 복사</button></div></div>';
 }).join('');
 var tt;
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2500)}
@@ -706,6 +714,7 @@ function topOf(el){return el.getBoundingClientRect().top+window.scrollY}
 function go(el){
   if(el.tagName==='DETAILS')el.open=true;
   window.scrollTo(0,Math.max(0,topOf(el)-barH()-12));
+  spy();
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest('.fl button');
@@ -716,13 +725,24 @@ document.addEventListener('click',function(e){
   if(a){var d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();go(d);history.replaceState(null,'',a.getAttribute('href'))}}
 });
 render();
+[].forEach.call(document.querySelectorAll('.tw table'),function(t){
+  var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent});
+  [].forEach.call(t.querySelectorAll('tbody tr'),function(r){
+    [].forEach.call(r.children,function(d,i){
+      var x=d.textContent.trim();
+      if(i>0&&hs[i])d.setAttribute('data-l',hs[i]);
+      if(/^[STOP](·[STOP])*$/.test(x)){d.className='e';d.innerHTML=x.split('·').map(function(c){return'<i class="el">'+c+'</i>'}).join('')}
+    });
+  });
+});
 function spy(){
   var y=window.scrollY+barH()+40,i=-1;secs.forEach(function(s,k){if(topOf(s)<=y)i=k});
   if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
   links.forEach(function(a,k){a.classList.toggle('on',k===i)});
-  if(i>-1){var a=links[i];toc.scrollLeft=a.offsetLeft-toc.clientWidth/2+a.offsetWidth/2}
+  if(i>-1){var a=links[i];toc.scrollLeft=a.offsetLeft-toc.clientWidth/2+a.offsetWidth/2}else toc.scrollLeft=0;
 }
 addEventListener('scroll',spy,{passive:true});spy();
+addEventListener('resize',spy);
 if(location.hash){var d0=document.querySelector(location.hash);if(d0)setTimeout(function(){go(d0)},60)}
 </script>
 </body>
