@@ -4,91 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>왜 결국 잃을까 — 확률 실험실 · 7일의 톡</title>
-<meta name="description" content="반반 게임인데 왜 잃을까. 예상하고, 직접 돌려 보고, 기댓값으로 확인하는 여섯 가지 실험.">
+<meta name="description" content="반반 게임인데 왜 잃을까. 예상하고, 직접 돌려 보고, 수학으로 확인하는 여섯 가지 실험.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="왜 결국 잃을까 — 확률 실험실">
-<meta property="og:description" content="반반 게임인데 왜 잃을까. 예상하고, 직접 돌려 보고, 기댓값으로 확인하는 여섯 가지 실험.">
+<meta property="og:description" content="반반 게임인데 왜 잃을까. 예상하고, 직접 돌려 보고, 수학으로 확인하는 여섯 가지 실험.">
 <meta property="og:image" content="https://kimju1416.github.io/tok-7days/img/og.jpg">
 <meta property="og:url" content="https://kimju1416.github.io/tok-7days/math.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E05A1E'/%3E%3Ctext x='32' y='47' font-size='42' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E7%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--pt:#E05A1E;--pt-d:#C24A15;--bg:#FBF6F1;--bd:#EFE2D6;--tx:#2E2418;--sub:#75665A;--ok:#1D7A4D;--ok-bg:#E7F3EC;--err:#C0392B;--err-bg:#F9E8E6;--ink:#16130f}
+:root{--pt:#E05A1E;--pt-d:#C24A15;--bg:#FBF6F1;--bd:#EFE2D6;--tx:#2E2418;--sub:#75665A;--ok:#1D7A4D;--ok-bg:#E7F3EC;--err:#C0392B;--err-bg:#F9E8E6;--ink:#16130f;--soft:#F4ECE4}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
+
+/* 위 띠: 실험 도장 여섯 개 */
 .bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--bd)}
-.bar .in{max-width:680px;margin:0 auto;height:52px;padding:0 12px 0 20px;display:flex;align-items:center;gap:8px}
-.bar b{font-size:15px;font-weight:700;white-space:nowrap}
+.bar .in{max-width:680px;margin:0 auto;height:56px;padding:0 12px 0 20px;display:flex;align-items:center;gap:8px}
+.bar b{font-size:16px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
 .bar nav{margin-left:auto;display:flex}
-.bar nav a{width:36px;height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--sub);text-decoration:none;font-variant-numeric:tabular-nums}
-.bar nav a.done{color:var(--ok)}
-.bar nav a.cur{color:var(--pt-d)}
+.bar nav a{width:38px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.bar nav a i{width:28px;height:28px;border-radius:50%;border:2px solid #D9C8B8;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.bar nav a.cur i{border-color:var(--tx);color:var(--tx)}
+.bar nav a.done i{background:var(--tx);border-color:var(--tx);color:#fff}
+.bar nav a.hit i{background:var(--pt);border-color:var(--pt);color:#fff}
+@media(max-width:340px){.bar nav a{width:33px}}
+@media(max-width:340px){table{font-size:12.5px!important}th,td{padding:8px 2px!important}th:first-child,td:first-child{padding-left:6px!important}th:last-child,td:last-child{padding-right:6px!important}}
+
+/* 첫 화면 */
+.hero{background:var(--ink);color:#fff}
+.hero .in{max-width:680px;margin:0 auto;padding:36px 20px 28px}
+.hero .k{font-size:13px;font-weight:700;letter-spacing:.1em;color:#F0A27C}
+.hero h1{font-size:40px;line-height:1.16;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--pt)}
+.hero p{font-size:16px;color:rgba(255,255,255,.78);margin-top:14px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border:1px solid rgba(255,255,255,.18);border-radius:14px}
+.board div{padding:14px 12px;border-right:1px solid rgba(255,255,255,.18);min-width:0}
+.board div:last-child{border:0}
+.board small{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6);white-space:nowrap}
+.board b{display:inline-block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.board b span{font-size:14px;font-weight:600;color:rgba(255,255,255,.5);margin-left:2px}
+.hero .go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;background:var(--pt);color:#fff;font-weight:700;font-size:16px;text-decoration:none;margin-top:16px}
+.hero .go:active{background:var(--pt-d)}
+
 .pg{max-width:680px;margin:0 auto;padding:0 20px 64px}
-.hero{padding:36px 0 8px}
-.hero .k{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--pt-d)}
-.hero h1{font-size:34px;line-height:1.22;font-weight:800;letter-spacing:-.02em;margin-top:4px}
-.hero p{font-size:16px;color:#4d4035;margin-top:12px}
-.hero .how{margin-top:16px;font-size:14.5px;color:var(--sub)}
-.st{margin-top:48px;scroll-margin-top:64px}
-.st .no{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--pt-d)}
-.st h2{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:2px}
-.st>p{margin-top:10px;color:#4d4035}
+
+/* 실험 머리 */
+.st{margin-top:56px;scroll-margin-top:68px}
+.st .hd{display:flex;align-items:flex-end;gap:12px}
+.st .big{font-size:60px;font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--pt);font-variant-numeric:tabular-nums}
+.st h2{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.25;padding-bottom:2px}
+.talk{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.talk small{font-size:12.5px;font-weight:700;color:var(--sub)}
+.talk p{background:#fff;border:1px solid var(--bd);border-radius:4px 14px 14px 14px;padding:10px 14px;font-size:16px;font-weight:600;max-width:92%}
+.st>p{margin-top:14px;color:#4d4035}
+
 .box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
 .lb{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.02em}
-.q{font-size:17px;font-weight:700;line-height:1.45;margin-top:4px}
+.q{font-size:18px;font-weight:700;line-height:1.45;margin-top:4px}
 .ops{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.ops button{min-height:48px;border-radius:10px;border:1px solid var(--bd);background:#fff;font-weight:600;font-size:15.5px;padding:10px 14px;text-align:left;line-height:1.4}
-.ops button:active{background:#F4ECE4}
-.ops button.pk{border-color:var(--tx);background:#F4ECE4}
+.ops button{min-height:50px;border-radius:10px;border:1px solid var(--bd);background:#fff;font-weight:600;font-size:15.5px;padding:10px 14px;text-align:left;line-height:1.4;display:flex;gap:10px;align-items:center}
+.ops button::before{content:attr(data-n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.ops button:active{background:var(--soft)}
+.ops button.pk{border-color:var(--tx);border-width:2px;padding:9px 13px}
+.ops button.pk::before{background:var(--tx);color:#fff}
 .ops button.ans{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.ops button.ans::before{background:var(--ok);color:#fff}
 .ops button.wr{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.ops button.wr::before{background:var(--err);color:#fff}
 .ops.lock button{pointer-events:none}
-.gate{margin-top:10px;font-size:14.5px;color:var(--sub)}
+.gate{margin-top:10px;font-size:14.5px;color:var(--sub);font-weight:600}
+.gate.ok{color:var(--ok)}.gate.no{color:var(--err)}
+
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ctl button{flex:1 1 auto;min-height:48px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px;background:#fff;border:1px solid var(--bd);white-space:nowrap}
+.ctl button:active{background:var(--soft)}
 .ctl button.pri{background:var(--pt);color:#fff;border-color:var(--pt)}
 .ctl button.pri:active{background:var(--pt-d)}
+.ctl button.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctl button.dk.lite{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .ctl button:disabled{opacity:.4}
-.ctl button.on{border-color:var(--tx);background:#F4ECE4}
+.ctl button.on{border-color:var(--tx);background:var(--soft)}
+
+/* 동전과 큰 숫자 */
+.play{display:flex;align-items:center;gap:16px;margin-top:12px}
+.coinbig{flex:none;width:80px;height:80px;border-radius:50%;background:var(--ink);color:#fff;border:3px solid var(--ink);font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+.coinbig.e{background:#fff;color:var(--ink)}
+.coinbig.spin{animation:spin .42s ease-out}
+@keyframes spin{from{transform:rotateX(0) scale(.9)}to{transform:rotateX(720deg) scale(1)}}
+.play .mn{min-width:0}
+.play .mn small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.play .mn b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.play .mn b.bad{color:var(--err)}.play .mn b.good{color:var(--ok)}
+.play .mn span{display:block;font-size:14.5px;font-weight:700;min-height:22px;font-variant-numeric:tabular-nums}
+.play .mn span.up{color:var(--ok)}.play .mn span.dn{color:var(--err)}
+.pop{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(1.12)}to{transform:scale(1)}}
+@media(max-width:340px){.coinbig{width:64px;height:64px;font-size:22px}.play{gap:12px}.play .mn b{font-size:28px}}
+
 .nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:10px;margin-top:12px;background:#fff}
 .nums.c2{grid-template-columns:repeat(2,1fr)}
-.nums div{padding:10px 10px;border-right:1px solid var(--bd);min-width:0}
+.nums div{padding:10px;border-right:1px solid var(--bd);min-width:0}
 .nums div:last-child{border:0}
 .nums small{display:block;font-size:12px;color:var(--sub);font-weight:600;line-height:1.3}
-.nums b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.nums b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
 .nums b.bad{color:var(--err)}.nums b.good{color:var(--ok)}
-@media(max-width:480px){.nums,.nums.c2{grid-template-columns:1fr}.nums div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-right:0;border-bottom:1px solid var(--bd);padding:9px 12px}.nums div:last-child{border-bottom:0}.nums small{font-size:13px}.nums b{font-size:16.5px}}
+@media(max-width:480px){.nums,.nums.c2{grid-template-columns:1fr}.nums div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-right:0;border-bottom:1px solid var(--bd);padding:9px 12px}.nums div:last-child{border-bottom:0}.nums small{font-size:13px}.nums b{font-size:17px}}
+
 canvas{display:block;width:100%;height:190px;margin-top:12px;border-radius:10px;background:var(--ink)}
 .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--sub);margin-top:8px}
 .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-.sl{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14.5px}
+.coin{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px;min-height:24px}
+.coin i{width:22px;height:22px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+.coin i.e{background:#fff;color:var(--ink)}
+.sl{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14.5px;font-weight:600}
 .sl input{flex:1;min-width:0;height:44px;accent-color:var(--pt)}
-.sl b{min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
-.why{margin-top:14px;background:#F4ECE4;border-radius:14px;padding:16px}
-.why h3{font-size:16px;font-weight:700}
-.why p{font-size:15.5px;color:#4d4035;margin-top:8px}
-.why .eq{font-variant-numeric:tabular-nums;background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px;font-weight:600;line-height:1.7}
-.why .eq small{display:block;font-weight:500;color:var(--sub);font-size:13.5px}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--bd);white-space:nowrap}
-th{font-size:12.5px;color:var(--sub);font-weight:700;border-top:0;white-space:normal;line-height:1.3;vertical-align:bottom}
-@media(max-width:420px){table{font-size:13.5px}th,td{padding:8px 3px}th{font-size:12px}}
-th:first-child,td:first-child{text-align:left}
-tr.hl td{background:#FFF3C4;font-weight:700}
+.sl b{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
 .res{margin-top:12px;font-size:15.5px;color:#4d4035;min-height:24px}
 .res b{color:var(--tx)}
-.coin{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px;min-height:26px}
-.coin i{width:22px;height:22px;border-radius:50%;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#DCE8F6;color:#27507F}
-.coin i.e{background:#F6DCE2;color:#8A2F45}
-.sum{margin-top:48px;border-top:1px solid var(--bd);padding-top:32px}
-.sum h2{font-size:25px;font-weight:800;letter-spacing:-.02em}
-.sum ol{margin:12px 0 0 20px}
+
+/* 수학 노트: 모눈 공책 */
+.note{margin-top:14px;border:1px solid var(--bd);border-radius:14px;padding:18px 16px 16px;background-color:#fff;background-image:linear-gradient(#F3E9DF 1px,transparent 1px),linear-gradient(90deg,#F3E9DF 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px}
+.note .nh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.note h3{font-size:19px;font-weight:800;letter-spacing:-.02em;width:100%}
+.tag{font-size:12px;font-weight:700;color:var(--pt-d);border:1.5px solid var(--pt);border-radius:999px;padding:1px 9px;background:#fff;white-space:nowrap}
+.note p{font-size:15.5px;color:#4d4035;margin-top:10px}
+.note p b{color:var(--tx)}
+.note .def{background:#fff;border:2px solid var(--tx);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:16px;font-weight:700;line-height:1.6}
+.note .def small{display:block;font-size:13.5px;font-weight:500;color:var(--sub);margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.25;margin:0 3px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}
+.fr>span:last-child{padding:1px 4px 0}
+.eq{font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15.5px;font-weight:700;line-height:1.7}
+.eq small{display:block;font-weight:500;color:var(--sub);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px;font-variant-numeric:tabular-nums;background:#fff}
+th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--bd);white-space:nowrap}
+th{font-size:12.5px;color:var(--sub);font-weight:700;border-top:0;white-space:normal;line-height:1.3;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:10px}
+th:last-child,td:last-child{padding-right:10px}
+tr.hl td{background:#FFF3C4;font-weight:800}
+table.mt{border:1px solid var(--bd)}
+table.mt td,table.mt th{text-align:left;white-space:normal}
+table.mt td:first-child{font-weight:800;white-space:nowrap}
+table.mt td:last-child,table.mt th:last-child{text-align:right;white-space:nowrap;color:var(--pt-d);font-weight:800}
+@media(max-width:420px){table{font-size:13.5px}th,td{padding:8px 3px}th{font-size:12px}th:first-child,td:first-child{padding-left:8px}th:last-child,td:last-child{padding-right:8px}}
+
+/* 직접 계산 */
+.calc{margin-top:14px;background:#fff;border:2px solid var(--tx);border-radius:10px;padding:14px}
+.calc .cq{font-size:16px;font-weight:700;margin-top:4px;line-height:1.5}
+.calc .cin{display:flex;align-items:center;gap:8px;margin-top:10px}
+.calc input{flex:1;min-width:0;height:48px;border:1px solid #D9C8B8;border-radius:10px;padding:0 12px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;background:#fff;outline:0}
+.calc input:focus{border-color:var(--pt);box-shadow:0 0 0 3px rgba(224,90,30,.12)}
+.calc .unit{font-weight:700;white-space:nowrap}
+.calc .unit:empty{display:none}
+.calc .cin button{flex:none;height:48px;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700}
+.calc .cin button:disabled{opacity:.4}
+.calc .cf{font-size:15px;margin-top:10px;font-weight:700;color:#4d4035}
+.calc .cf.ok{color:var(--ok)}.calc .cf.no{color:var(--err)}
+.calc .cf small{display:block;font-size:14.5px;font-weight:500;color:#4d4035;margin-top:2px}
+
+/* 정리 */
+.sum{margin-top:56px;border-top:1px solid var(--bd);padding-top:32px}
+.sum h2{font-size:27px;font-weight:800;letter-spacing:-.02em}
+.fin{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tx);border-radius:14px;margin-top:14px;background:#fff}
+.fin div{padding:14px 16px;border-right:1px solid var(--bd)}
+.fin div:last-child{border:0}
+.fin small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.fin b{display:inline-block;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.fin b span{font-size:16px;color:var(--sub);font-weight:700;margin-left:2px}
+.sum h3{font-size:18px;font-weight:800;margin-top:28px}
+.sum ol{margin:10px 0 0 20px}
 .sum li{margin-top:8px;color:#4d4035}
 .acts{display:flex;flex-direction:column;gap:8px;margin-top:28px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;padding:0 14px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;padding:6px 14px;text-align:center;line-height:1.35}
 .btn.pri{background:var(--pt);color:#fff}
 .btn.sec{background:#fff;border:1px solid var(--bd)}
 .foot{font-size:13px;color:var(--sub);margin-top:24px;line-height:1.7}
@@ -96,25 +188,32 @@ details{margin-top:28px;background:#fff;border:1px solid var(--bd);border-radius
 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 details ul{margin:0 0 14px 18px;font-size:15px;color:#4d4035}
 details li{margin-top:6px}
-@media print{.bar,.ctl,.acts{display:none}canvas{background:#fff;border:1px solid #999}}
+@media(prefers-reduced-motion:reduce){.coinbig.spin,.pop{animation:none}html{scroll-behavior:auto}}
+@media print{.bar,.ctl,.acts,.hero .go{display:none}.hero{background:#fff;color:#000}.hero p,.board small{color:#333}canvas{background:#fff;border:1px solid #999}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="in"><b>확률 실험실</b><nav id="nav" aria-label="실험 차례"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a></nav></div></div>
+<div class="bar"><div class="in"><b>확률 실험실</b><nav id="nav" aria-label="실험 차례"><a href="#s1" aria-label="실험 1"><i>1</i></a><a href="#s2" aria-label="실험 2"><i>2</i></a><a href="#s3" aria-label="실험 3"><i>3</i></a><a href="#s4" aria-label="실험 4"><i>4</i></a><a href="#s5" aria-label="실험 5"><i>5</i></a><a href="#s6" aria-label="실험 6"><i>6</i></a></nav></div></div>
+
+<header class="hero"><div class="in">
+  <div class="k">7일의 톡 · 수학 편</div>
+  <h1>반반 게임인데<br>왜 <em>결국</em> 잃을까</h1>
+  <p>«7일의 톡» 속 사이트는 승률을 조작했어요. 그런데 조작이 하나도 없어도 결과는 같아요. 이유는 수학 시간에 배우는 확률에 있어요.</p>
+  <div class="board" aria-live="polite">
+    <div><small>마친 실험</small><b id="bDone">0<span>/6</span></b></div>
+    <div><small>예상 적중</small><b id="bHit">0<span>/6</span></b></div>
+    <div><small>계산 정답</small><b id="bCalc">0<span>/6</span></b></div>
+  </div>
+  <a class="go" href="#s1">실험 1부터 시작</a>
+</div></header>
 
 <div class="pg">
-  <header class="hero">
-    <div class="k">7일의 톡 · 수학 편</div>
-    <h1>반반 게임인데<br>왜 결국 잃을까</h1>
-    <p>«7일의 톡» 속 사이트는 승률을 조작했습니다. 그런데 조작이 전혀 없어도 결과는 같습니다. 이유는 수학에 있습니다. 여섯 가지 실험으로 직접 확인해 봅니다.</p>
-    <p class="how">실험마다 먼저 예상을 고르고, 단추를 눌러 돌려 본 다음, 계산으로 확인합니다. 여기서 쓰는 돈은 모두 화면 속 숫자입니다.</p>
-  </header>
 
   <!-- 1 -->
   <section class="st" id="s1">
-    <div class="no">실험 1</div>
-    <h2>반반인데 왜 줄어들까</h2>
-    <p>홀 아니면 짝. 맞히면 건 돈의 1.95배를 돌려받고, 틀리면 건 돈을 잃습니다. 10만 원을 가지고 한 판에 1,000원씩 겁니다.</p>
+    <div class="hd"><div class="big">01</div><h2>반반인데<br>왜 줄어들까</h2></div>
+    <div class="talk"><small>서준</small><p>홀짝은 반반이잖아. 오래 하면 본전임</p></div>
+    <p>홀 아니면 짝. 맞히면 건 돈의 1.95배를 돌려받고, 틀리면 건 돈을 잃어요. 10만 원으로 한 판에 1,000원씩 걸어요. 여기서 쓰는 돈은 모두 화면 속 숫자예요.</p>
     <div class="box">
       <div class="lb">먼저 예상</div>
       <div class="q">1,000판을 하고 나면 10만 원은 평균 얼마가 되어 있을까요?</div>
@@ -125,45 +224,58 @@ details li{margin-top:6px}
         <button>운에 달려서 알 수 없다</button>
       </div>
     </div>
-    <div class="gate" id="g1">예상을 고르면 실험이 열립니다.</div>
+    <div class="gate" id="g1">예상을 고르면 실험이 열려요.</div>
     <div id="x1" hidden>
       <div class="box">
         <div class="lb">직접 해 보기</div>
-        <div class="nums">
-          <div><small>가진 돈</small><b id="a1bal">100,000원</b></div>
+        <div class="play">
+          <div class="coinbig" id="a1big" aria-live="polite">?</div>
+          <div class="mn"><small>가진 돈</small><b id="a1bal">100,000원</b><span id="a1d"></span></div>
+        </div>
+        <div class="ctl">
+          <button class="dk" id="a1o">홀에 1,000원</button><button class="dk lite" id="a1e">짝에 1,000원</button>
+        </div>
+        <div class="nums c2">
           <div><small>지금까지 한 판</small><b id="a1n">0판</b></div>
-          <div><small>맞힌 비율</small><b id="a1w">-</b></div>
+          <div><small>맞힌 비율(상대도수)</small><b id="a1w">-</b></div>
         </div>
         <div class="coin" id="a1coin" aria-hidden="true"></div>
         <canvas id="a1cv"></canvas>
         <div class="lg"><span><i style="background:#f3c64b"></i>내 돈</span><span><i style="background:#8c96a3"></i>계산으로 구한 평균</span><span><i style="background:#4a5563"></i>처음 가진 돈</span></div>
-        <div class="ctl">
-          <button id="a1o">홀에 1,000원</button><button id="a1e">짝에 1,000원</button>
-        </div>
         <div class="ctl">
           <button class="pri" id="a1x100">100판 돌리기</button><button class="pri" id="a1x1000">1,000판 돌리기</button><button id="a1r">처음부터</button>
         </div>
         <div class="sl"><span>맞혔을 때 배당</span><input type="range" id="a1p" min="1.8" max="2" step="0.01" value="1.95" aria-label="배당"><b id="a1pv">1.95배</b></div>
         <p class="res" id="a1res">한 판씩 눌러 보거나 한꺼번에 돌려 보세요. 배당을 2.00배로 바꾸면 무엇이 달라지는지도 확인해 보세요.</p>
       </div>
-      <div class="why">
-        <h3>계산으로 확인</h3>
-        <p>한 판에 1,000원을 걸면 절반은 1,950원을 받고 절반은 0원을 받습니다. 평균으로 돌려받는 돈, 곧 기댓값은 이렇습니다.</p>
+      <div class="note">
+        <div class="nh"><h3>수학 노트 · 확률과 기댓값</h3><span class="tag">중2 확률</span><span class="tag">중2 일차함수</span></div>
+        <div class="def">확률 = <span class="fr"><span>그 일이 일어나는 경우의 수</span><span>일어날 수 있는 모든 경우의 수</span></span>
+          <small>나올 수 있는 것은 홀, 짝 두 가지. 내가 고른 쪽은 한 가지. 그래서 맞힐 확률은 1/2</small></div>
+        <p>맞힐 확률은 정말 반반이에요. 달라지는 곳은 <b>받는 돈</b>이에요. 결과마다 (받는 돈 × 확률)을 구해서 모두 더한 값을 <b>기댓값</b>이라고 해요. 여러 번 했을 때 한 판에 평균으로 돌려받는 돈이에요.</p>
         <div class="eq" id="a1eq"></div>
-        <p>한 판만 보면 이 25원은 보이지 않습니다. 따거나 잃거나 둘 중 하나이기 때문입니다. 하지만 판이 쌓이면 운은 서로 지워지고 이 25원만 남습니다. 그래프의 노란 선이 회색 선을 따라 내려가는 이유입니다.</p>
-        <p>배당 2.00배라야 기댓값이 1,000원이 됩니다. 운영하는 쪽은 그 차이만큼을 판마다 가져갑니다. 이 몫이 없는 도박은 없습니다.</p>
+        <p>1,000원을 냈는데 평균으로는 그보다 적게 돌아오니, 판마다 조금씩 줄어드는 셈이에요. x판을 한 뒤 평균으로 남는 돈 y는 일차함수가 돼요.</p>
+        <div class="eq" id="a1fn"></div>
+        <p>그래프의 회색 점선이 이 직선이에요. 기울기가 음수라서 오른쪽으로 갈수록 내려가요. 배당이 2.00배라야 기울기가 0이 되는데, 그런 사이트는 없어요. 그 차이가 운영하는 쪽이 가져가는 몫이에요.</p>
+        <div class="calc" data-c="1" data-ans="950" data-tol="0">
+          <div class="lb">직접 계산</div>
+          <div class="cq">배당이 1.90배라면, 1,000원을 걸었을 때 기댓값은 얼마일까요?</div>
+          <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">원</span><button>확인</button></div>
+          <p class="cf" hidden></p>
+          <template>1/2 × 1,900원 + 1/2 × 0원 = 950원. 한 판마다 평균 50원씩 줄어들어요.</template>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 2 -->
   <section class="st" id="s2">
-    <div class="no">실험 2</div>
-    <h2>그래도 딴 사람이 있던데</h2>
-    <p>단톡방에 올라온 수익 인증은 진짜일 수 있습니다. 같은 게임을 100명이 똑같이 했을 때 어떤 일이 생기는지 봅니다. 모두 10만 원으로 시작해 한 판에 1,000원씩, 배당은 1.95배입니다.</p>
+    <div class="hd"><div class="big">02</div><h2>그래도 딴 사람이<br>있던데</h2></div>
+    <div class="talk"><small>단톡방</small><p>방금 +32만 인증. 딴 사람 이렇게 많은데?</p></div>
+    <p>수익 인증은 진짜일 수 있어요. 같은 게임을 100명이 똑같이 하면 어떤 일이 생기는지 볼게요. 모두 10만 원으로 시작해 한 판에 1,000원씩, 배당은 1.95배예요.</p>
     <div class="box">
       <div class="lb">먼저 예상</div>
-      <div class="q">100명이 각자 200판을 했습니다. 처음보다 돈이 늘어난 사람은 몇 명쯤일까요?</div>
+      <div class="q">100명이 각자 200판을 했어요. 처음보다 돈이 늘어난 사람은 몇 명쯤일까요?</div>
       <div class="ops" data-q="2" data-a="2">
         <button>한 명도 없다</button>
         <button>열 명쯤</button>
@@ -171,7 +283,7 @@ details li{margin-top:6px}
         <button>예순 명이 넘는다</button>
       </div>
     </div>
-    <div class="gate" id="g2">예상을 고르면 실험이 열립니다.</div>
+    <div class="gate" id="g2">예상을 고르면 실험이 열려요.</div>
     <div id="x2" hidden>
       <div class="box">
         <div class="lb">100명 한꺼번에 돌리기</div>
@@ -183,27 +295,36 @@ details li{margin-top:6px}
         <div class="nums">
           <div><small>딴 사람</small><b id="a2w">-</b></div>
           <div><small>100명 평균 손익</small><b id="a2m">-</b></div>
-          <div><small>계산한 평균</small><b id="a2e">-</b></div>
+          <div><small>맞힌 비율의 범위</small><b id="a2e">-</b></div>
         </div>
-        <p class="res" id="a2res">판 수를 골라 돌려 보세요. 세 가지를 차례로 눌러 딴 사람 수가 어떻게 바뀌는지 봅니다.</p>
+        <p class="res" id="a2res">판 수를 골라 돌려 보세요. 세 가지를 차례로 눌러 딴 사람 수와 맞힌 비율의 범위가 어떻게 바뀌는지 보세요.</p>
       </div>
-      <div class="why">
-        <h3>계산으로 확인</h3>
-        <p>200판 정도에서는 운이 좋아 딴 사람이 서른 명에서 마흔 명쯤 나옵니다. 수익 인증을 올리는 사람은 이 가운데 있습니다. 잃은 예순 명 남짓은 올리지 않습니다. 그래서 단톡방에는 딴 이야기만 보입니다.</p>
-        <p>판 수가 늘면 한 사람 한 사람의 결과가 평균으로 모여듭니다. 평균은 판마다 25원씩 내려가므로, 2,000판에서는 딴 사람이 열 명 남짓으로 줄고 20,000판에서는 거의 남지 않습니다. 이것을 큰 수의 법칙이라고 합니다.</p>
-        <p>오래 하는 사람일수록 평균에 가까워지고, 평균은 마이너스입니다.</p>
+      <div class="note">
+        <div class="nh"><h3>수학 노트 · 상대도수와 큰 수의 법칙</h3><span class="tag">중1 상대도수</span><span class="tag">중2 확률</span></div>
+        <div class="def">상대도수 = <span class="fr"><span>그 일이 일어난 횟수</span><span>전체 횟수</span></span>
+          <small>200판 가운데 108판을 맞혔다면 맞힌 상대도수는 108/200 = 0.54</small></div>
+        <p>판 수가 적을 때는 상대도수가 사람마다 크게 달라요. 200판에서는 44%인 사람도, 56%인 사람도 나와요. 운 좋게 많이 맞힌 서른~마흔 명이 돈을 따고, 수익 인증은 이 가운데서 올라와요. 잃은 예순 명 남짓은 올리지 않아요.</p>
+        <p>판 수가 늘어날수록 상대도수는 확률 1/2에 가까워져요. 이것을 <b>큰 수의 법칙</b>이라고 해요. 위 실험에서 맞힌 비율의 범위가 좁아지는 것이 바로 그 모습이에요.</p>
+        <p>그런데 배당이 1.95배라서 딱 절반을 맞히면 손해예요. 본전이 되려면 절반보다 더 맞혀야 하는데, 오래 할수록 누구나 절반에 붙어 버려요. 그래서 2,000판에서는 딴 사람이 열 명 남짓으로 줄고, 20,000판에서는 거의 남지 않아요.</p>
+        <div class="calc" data-c="2" data-ans="51.3" data-tol="0.25">
+          <div class="lb">직접 계산</div>
+          <div class="cq">맞힌 비율이 몇 %를 넘어야 본전일까요? 맞힌 비율을 w라 하면 950 × w = 1,000 × (1 − w)를 풀면 돼요. 소수 첫째 자리까지 써 보세요.</div>
+          <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">%</span><button>확인</button></div>
+          <p class="cf" hidden></p>
+          <template>1,950 × w = 1,000이므로 w = 1,000 ÷ 1,950 ≈ 0.513, 약 51.3%. 반반 게임에서 오래도록 51.3%를 넘게 맞히는 사람은 없어요.</template>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 3 -->
   <section class="st" id="s3">
-    <div class="no">실험 3</div>
-    <h2>지면 두 배로 걸면 되잖아</h2>
-    <p>서준이가 말한 방법입니다. 1,000원을 걸고, 지면 2,000원, 또 지면 4,000원. 한 번만 이기면 그동안 잃은 것을 다 찾고 1,000원이 남습니다. 이번에는 배당을 공정한 2.00배로 놓고 해 봅니다. 가진 돈은 10만 원입니다.</p>
+    <div class="hd"><div class="big">03</div><h2>지면 두 배로<br>걸면 되잖아</h2></div>
+    <div class="talk"><small>서준</small><p>지면 두 배로 걸어. 한 번만 이기면 다 찾음</p></div>
+    <p>1,000원을 걸고, 지면 2,000원, 또 지면 4,000원. 한 번만 이기면 잃은 것을 다 찾고 1,000원이 남아요. 이번에는 배당을 공정한 2.00배로 놓고 해 볼게요. 가진 돈은 10만 원이에요.</p>
     <div class="box">
       <div class="lb">먼저 예상</div>
-      <div class="q">100명이 이 방법으로 각자 60판을 했습니다. 어떻게 됐을까요?</div>
+      <div class="q">100명이 이 방법으로 각자 60판을 했어요. 어떻게 됐을까요?</div>
       <div class="ops" data-q="3" data-a="2">
         <button>모두 조금씩 땄다</button>
         <button>딴 사람과 잃은 사람이 반반, 금액도 비슷하다</button>
@@ -211,7 +332,7 @@ details li{margin-top:6px}
         <button>모두 잃었다</button>
       </div>
     </div>
-    <div class="gate" id="g3">예상을 고르면 실험이 열립니다.</div>
+    <div class="gate" id="g3">예상을 고르면 실험이 열려요.</div>
     <div id="x3" hidden>
       <div class="box">
         <div class="lb">한 사람의 60판</div>
@@ -222,11 +343,12 @@ details li{margin-top:6px}
           <div><small>한 판에 건 최대 금액</small><b id="a3mx">-</b></div>
         </div>
         <div class="ctl"><button class="pri" id="a3one">한 사람 돌려 보기</button><button class="pri" id="a3all">100명 돌려 보기</button></div>
-        <p class="res" id="a3res">«한 사람 돌려 보기»를 여러 번 눌러 보세요. 계단처럼 오르다가 한 번에 떨어지는 날이 나옵니다.</p>
+        <p class="res" id="a3res">«한 사람 돌려 보기»를 여러 번 눌러 보세요. 계단처럼 오르다가 한 번에 떨어지는 날이 나와요.</p>
       </div>
-      <div class="why">
-        <h3>계산으로 확인</h3>
-        <p>연속으로 지면 걸어야 하는 돈이 이렇게 늘어납니다.</p>
+      <div class="note">
+        <div class="nh"><h3>수학 노트 · 거듭제곱</h3><span class="tag">중1 거듭제곱</span><span class="tag">중2 확률</span></div>
+        <div class="def">n번 연속으로 지면<br>다음에 걸 돈 = 1,000 × 2ⁿ원<br>그때까지 잃은 돈 = 1,000 × (2ⁿ − 1)원<br>그럴 확률 = (1/2)ⁿ
+          <small>두 배씩 커지는 수는 생각보다 훨씬 빨리 커져요</small></div>
         <table>
           <tr><th>연속으로 진 횟수</th><th>다음에 걸 돈</th><th>그때까지 잃은 돈</th><th>확률</th></tr>
           <tr><td>3번</td><td>8,000원</td><td>7,000원</td><td>1/8</td></tr>
@@ -234,18 +356,25 @@ details li{margin-top:6px}
           <tr class="hl"><td>6번</td><td>64,000원</td><td>63,000원</td><td>1/64</td></tr>
           <tr><td>10번</td><td>1,024,000원</td><td>1,023,000원</td><td>1/1,024</td></tr>
         </table>
-        <p>10만 원으로는 여섯 번 연속으로 지는 순간 다음 판을 걸 수 없습니다. 63,000원을 잃은 채 끝납니다. 그 일이 일어날 확률은 한 번 시도에 1/64입니다. 따는 것은 번번이 1,000원이고, 잃을 때는 한 번에 63,000원입니다.</p>
+        <p>10만 원으로는 여섯 번 연속으로 지는 순간 다음 판을 걸 수 없어요. 63,000원을 잃은 채 끝나요. 따는 것은 번번이 1,000원이고, 잃을 때는 한 번에 63,000원이에요.</p>
         <div class="eq">63/64 × (+1,000원) + 1/64 × (−63,000원) = 0원<small>공정한 배당에서도 기댓값은 0원 그대로. 배당이 1.95배면 마이너스</small></div>
-        <p>두 배씩 걸기는 기댓값을 바꾸지 못합니다. 바꾸는 것은 모양뿐입니다. 자주 조금 따고, 드물게 한꺼번에 잃습니다. 자주 따기 때문에 통하는 방법처럼 느껴집니다.</p>
+        <p>두 배씩 걸기는 기댓값을 바꾸지 못해요. 바꾸는 것은 모양뿐이에요. 자주 조금 따고, 드물게 한꺼번에 잃어요. 자주 따니까 통하는 방법처럼 느껴질 뿐이에요.</p>
+        <div class="calc" data-c="3" data-ans="127000" data-tol="0">
+          <div class="lb">직접 계산</div>
+          <div class="cq">돈이 넉넉해서 7번 연속으로 질 때까지 걸었다면, 그때까지 잃은 돈은 모두 얼마일까요?</div>
+          <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">원</span><button>확인</button></div>
+          <p class="cf" hidden></p>
+          <template>1,000 × (2⁷ − 1) = 1,000 × 127 = 127,000원. 그리고 여덟 번째 판에는 128,000원을 걸어야 해요. 1,000원을 따려고요.</template>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 4 -->
   <section class="st" id="s4">
-    <div class="no">실험 4</div>
-    <h2>묶으면 배당이 커지잖아</h2>
-    <p>경기 하나를 맞힐 확률이 절반이고 배당이 1.90배라고 합시다. 여러 경기를 묶으면 배당이 곱해져서 커집니다. 1,000원으로 큰돈을 딸 수 있어 보입니다.</p>
+    <div class="hd"><div class="big">04</div><h2>묶으면 배당이<br>커지잖아</h2></div>
+    <div class="talk"><small>서준</small><p>다섯 경기 묶으면 24배야. 천 원이 2만 4천 원 됨</p></div>
+    <p>경기 하나를 맞힐 확률이 절반이고 배당이 1.90배라고 할게요. 여러 경기를 묶으면 배당이 곱해져서 커져요. 1,000원으로 큰돈을 딸 수 있어 보여요.</p>
     <div class="box">
       <div class="lb">먼저 예상</div>
       <div class="q">한 경기만 거는 것과 다섯 경기를 묶는 것 가운데, 1,000원을 걸 때 평균으로 돌려받는 돈이 더 많은 쪽은?</div>
@@ -255,7 +384,7 @@ details li{margin-top:6px}
         <button>둘이 같다</button>
       </div>
     </div>
-    <div class="gate" id="g4">예상을 고르면 실험이 열립니다.</div>
+    <div class="gate" id="g4">예상을 고르면 실험이 열려요.</div>
     <div id="x4" hidden>
       <div class="box">
         <div class="lb">묶는 경기 수 바꿔 보기</div>
@@ -268,20 +397,29 @@ details li{margin-top:6px}
         <div class="ctl"><button class="pri" id="a4run">이 조건으로 1,000장 사 보기</button></div>
         <p class="res" id="a4res">경기 수를 바꿔 가며 1,000장씩 사 보세요.</p>
       </div>
-      <div class="why">
-        <h3>계산으로 확인</h3>
-        <p>배당 1.90배에는 운영하는 쪽의 몫 5%가 이미 빠져 있습니다(0.5 × 1.90 = 0.95). 경기를 묶으면 배당만 곱해지는 것이 아니라 이 0.95도 같이 곱해집니다.</p>
+      <div class="note">
+        <div class="nh"><h3>수학 노트 · 동시에 일어날 확률</h3><span class="tag">중2 확률</span></div>
+        <div class="def">두 일이 서로 영향을 주지 않을 때<br>둘 다 일어날 확률 = (앞의 확률) × (뒤의 확률)
+          <small>두 경기를 모두 맞힐 확률은 1/2 × 1/2 = 1/4, 세 경기는 1/8</small></div>
+        <p>배당 1.90배에는 운영하는 쪽의 몫 5%가 이미 빠져 있어요(1/2 × 1.90 = 0.95). 경기를 묶으면 배당만 곱해지는 것이 아니라 이 0.95도 같이 곱해져요.</p>
         <table id="a4tb"></table>
-        <p>묶을수록 배당이라는 숫자는 커지지만, 1,000원이 평균으로 돌려받는 돈은 950원에서 735원으로 줄어듭니다. 큰 배당은 맞히기 어려운 만큼 주는 것보다 덜 줍니다.</p>
+        <p>묶을수록 배당이라는 숫자는 커지지만, 1,000원이 평균으로 돌려받는 돈은 950원에서 735원으로 줄어요. 다섯 경기를 보면 확률은 1/32로 줄었는데 배당은 32배가 아니라 24.76배만 주기 때문이에요.</p>
+        <div class="calc" data-c="4" data-ans="16" data-tol="0">
+          <div class="lb">직접 계산</div>
+          <div class="cq">네 경기를 모두 맞힐 확률은 1/□ 이에요. □에 들어갈 수는?</div>
+          <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit"></span><button>확인</button></div>
+          <p class="cf" hidden></p>
+          <template>1/2 × 1/2 × 1/2 × 1/2 = 1/16. 공정하려면 배당이 16배여야 하는데 실제로는 1.9⁴ ≈ 13.03배예요.</template>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 5 -->
   <section class="st" id="s5">
-    <div class="no">실험 5</div>
-    <h2>홀이 다섯 번 나왔으니 이번엔 짝</h2>
-    <p>기록 칸에 홀, 홀, 홀, 홀, 홀이 찍혀 있습니다. 이쯤 되면 짝이 나올 차례라는 생각이 듭니다.</p>
+    <div class="hd"><div class="big">05</div><h2>홀이 다섯 번 나왔으니<br>이번엔 짝</h2></div>
+    <div class="talk"><small>서준</small><p>홀만 다섯 번 나옴. 이번엔 무조건 짝이다</p></div>
+    <p>기록 칸에 홀, 홀, 홀, 홀, 홀이 찍혀 있어요. 이쯤 되면 짝이 나올 차례라는 생각이 들어요.</p>
     <div class="box">
       <div class="lb">먼저 예상</div>
       <div class="q">홀이 다섯 번 연속으로 나온 바로 다음 판에서 짝이 나올 확률은?</div>
@@ -291,7 +429,7 @@ details li{margin-top:6px}
         <button>절반보다 낮다. 홀이 계속 나오는 흐름이다</button>
       </div>
     </div>
-    <div class="gate" id="g5">예상을 고르면 실험이 열립니다.</div>
+    <div class="gate" id="g5">예상을 고르면 실험이 열려요.</div>
     <div id="x5" hidden>
       <div class="box">
         <div class="lb">10만 판에서 찾아보기</div>
@@ -300,24 +438,33 @@ details li{margin-top:6px}
           <div><small>홀이 5번 연속 나온 횟수</small><b id="a5c">-</b></div>
           <div><small>그 다음 판이 짝이었던 비율</small><b id="a5p">-</b></div>
         </div>
-        <p class="res" id="a5res">홀이 다섯 번 이어진 자리를 모두 찾아, 그 바로 다음 판을 셉니다.</p>
+        <p class="res" id="a5res">홀이 다섯 번 이어진 자리를 모두 찾아, 그 바로 다음 판을 세어요.</p>
       </div>
-      <div class="why">
-        <h3>계산으로 확인</h3>
-        <p>공은 앞에서 무엇이 나왔는지 기억하지 못합니다. 판마다 따로 굴러가는 독립 시행이기 때문에 여섯 번째 판의 확률도 그대로 절반입니다.</p>
-        <p>"이제 나올 때가 됐다"는 느낌에는 이름이 있습니다. 도박사의 오류입니다. 기록 칸을 화면에 크게 보여 주는 것은 이 느낌이 들게 하려는 것입니다. 흐름이 보이면 더 크게 걸기 때문입니다.</p>
+      <div class="note">
+        <div class="nh"><h3>수학 노트 · 경우의 수와 독립</h3><span class="tag">중2 경우의 수</span><span class="tag">고등 확률과 통계</span></div>
+        <div class="def">여섯 판의 결과는 2 × 2 × 2 × 2 × 2 × 2 = 64가지<br>어느 한 줄이든 확률은 똑같이 1/64
+          <small>«홀홀홀홀홀홀»도 1/64, «홀홀홀홀홀짝»도 1/64</small></div>
+        <p>홀이 다섯 번 나온 뒤 남은 경우는 «…홀»과 «…짝» 두 가지뿐이고, 둘의 확률은 같아요. 그래서 여섯 번째 판에서 짝이 나올 확률은 그대로 1/2이에요. 공은 앞에서 무엇이 나왔는지 기억하지 못해요. 이렇게 앞 결과가 뒤 확률을 바꾸지 못하는 것을 <b>독립</b>이라고 해요.</p>
+        <p>"이제 나올 때가 됐다"는 느낌에는 이름이 있어요. <b>도박사의 오류</b>예요. 기록 칸을 화면에 크게 보여 주는 것은 이 느낌이 들게 하려는 거예요. 흐름이 보이면 더 크게 걸거든요.</p>
+        <div class="calc" data-c="5" data-ans="1024" data-tol="0">
+          <div class="lb">직접 계산</div>
+          <div class="cq">동전을 10번 던질 때 나올 수 있는 결과는 모두 몇 가지일까요?</div>
+          <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">가지</span><button>확인</button></div>
+          <p class="cf" hidden></p>
+          <template>2를 10번 곱한 2¹⁰ = 1,024가지. «앞면만 열 번»도, 아무렇게나 섞인 한 줄도 똑같이 1/1,024예요.</template>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 6 -->
   <section class="st" id="s6">
-    <div class="no">실험 6</div>
-    <h2>한 달이면 얼마일까</h2>
-    <p>건 돈 가운데 평균으로 돌려받는 비율을 환급률이라고 합니다. 실험 1의 홀짝은 97.5%였습니다. 환급률이 100%보다 낮으면 잃는 돈은 "얼마나 많이 거느냐"로 정해집니다.</p>
+    <div class="hd"><div class="big">06</div><h2>한 달이면<br>얼마일까</h2></div>
+    <div class="talk"><small>서준</small><p>한 판에 5천 원인데 뭐. 얼마 안 해</p></div>
+    <p>건 돈 가운데 평균으로 돌려받는 비율을 환급률이라고 해요. 실험 1의 홀짝은 97.5%였어요. 환급률이 100%보다 낮으면, 잃는 돈은 얼마나 많이 거느냐로 정해져요.</p>
     <div class="box">
       <div class="lb">먼저 예상</div>
-      <div class="q">환급률 95%인 게임을 한 판에 5,000원씩 하루 200판 했습니다. 30일 동안 평균으로 잃는 돈은?</div>
+      <div class="q">환급률 95%인 게임을 한 판에 5,000원씩 하루 200판 했어요. 30일 동안 평균으로 잃는 돈은?</div>
       <div class="ops" data-q="6" data-a="3">
         <button>5만 원쯤</button>
         <button>15만 원쯤</button>
@@ -325,7 +472,7 @@ details li{margin-top:6px}
         <button>150만 원쯤</button>
       </div>
     </div>
-    <div class="gate" id="g6">예상을 고르면 실험이 열립니다.</div>
+    <div class="gate" id="g6">예상을 고르면 실험이 열려요.</div>
     <div id="x6" hidden>
       <div class="box">
         <div class="lb">조건 바꿔 보기</div>
@@ -342,26 +489,53 @@ details li{margin-top:6px}
         </div>
         <p class="res" id="a6res"></p>
       </div>
-      <div class="why">
-        <h3>계산으로 확인</h3>
-        <div class="eq">평균 손실 = 건 돈의 합계 × (1 − 환급률)<small>5,000원 × 200판 × 30일 = 3,000만 원을 걸었고, 그 5%는 150만 원</small></div>
-        <p>주머니에서 나간 돈은 몇만 원이어도, 딴 돈을 다시 걸기 때문에 건 돈의 합계는 훨씬 커집니다. 수수료는 그 합계에 붙습니다. 화면이 빠르고 한 판이 짧을수록 합계는 빨리 커집니다.</p>
-        <p>여기까지는 조작이 전혀 없는 경우입니다. 불법 사이트에서는 여기에 승률 조작과 환전 거부가 더해집니다.</p>
+      <div class="note">
+        <div class="nh"><h3>수학 노트 · 백분율과 정비례</h3><span class="tag">초등 비율</span><span class="tag">중1 정비례</span></div>
+        <div class="def">평균 손실 = 건 돈의 합계 × (1 − 환급률)
+          <small>5,000원 × 200판 × 30일 = 3,000만 원을 걸었고, 그 5%는 150만 원</small></div>
+        <p>환급률이 정해져 있으면 손실은 건 돈의 합계에 <b>정비례</b>해요. 합계가 2배가 되면 손실도 2배예요.</p>
+        <p>주머니에서 나간 돈은 몇만 원이어도, 딴 돈을 다시 걸기 때문에 건 돈의 합계는 훨씬 커져요. 화면이 빠르고 한 판이 짧을수록 합계는 빨리 커지고요.</p>
+        <p>여기까지는 조작이 전혀 없는 경우예요. 불법 사이트에서는 여기에 승률 조작과 환전 거부가 더해져요.</p>
+        <div class="calc" data-c="6" data-ans="20" data-tol="0">
+          <div class="lb">직접 계산</div>
+          <div class="cq">환급률 90%인 게임에 건 돈의 합계가 200만 원이에요. 평균 손실은 몇 만 원일까요?</div>
+          <div class="cin"><input inputmode="decimal" aria-label="답"><span class="unit">만 원</span><button>확인</button></div>
+          <p class="cf" hidden></p>
+          <template>200만 원 × (1 − 0.9) = 200만 원 × 0.1 = 20만 원.</template>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sum" id="sum">
     <h2>정리</h2>
+    <div class="fin">
+      <div><small>예상 적중</small><b id="fHit">0<span>/6</span></b></div>
+      <div><small>계산 정답</small><b id="fCalc">0<span>/6</span></b></div>
+    </div>
     <p class="res" id="score"></p>
+    <h3>여섯 줄 요약</h3>
     <ol>
-      <li>배당은 언제나 확률보다 조금 덜 줍니다. 그 차이가 운영하는 쪽의 몫이고, 기댓값은 그만큼 마이너스입니다.</li>
-      <li>적게 하면 운이 좋아 딴 사람이 나옵니다. 많이 하면 누구나 평균에 가까워지고, 평균은 마이너스입니다.</li>
-      <li>거는 방법을 바꿔도 기댓값은 바뀌지 않습니다. 두 배씩 걸기는 자주 조금 따고 드물게 한꺼번에 잃게 만들 뿐입니다.</li>
-      <li>묶을수록 배당은 커지지만 돌려받는 평균은 더 줄어듭니다.</li>
-      <li>앞 판의 결과는 다음 판의 확률을 바꾸지 못합니다.</li>
-      <li>잃는 돈은 건 돈의 합계에 비례합니다. 오래, 빨리, 크게 할수록 커집니다.</li>
+      <li>배당은 언제나 확률보다 조금 덜 줘요. 그 차이가 운영하는 쪽의 몫이고, 기댓값은 그만큼 마이너스예요.</li>
+      <li>적게 하면 운이 좋아 딴 사람이 나와요. 많이 하면 누구나 평균에 가까워지고, 평균은 마이너스예요.</li>
+      <li>거는 방법을 바꿔도 기댓값은 바뀌지 않아요. 두 배씩 걸기는 자주 조금 따고 드물게 한꺼번에 잃게 만들 뿐이에요.</li>
+      <li>묶을수록 배당은 커지지만 돌려받는 평균은 더 줄어요.</li>
+      <li>앞 판의 결과는 다음 판의 확률을 바꾸지 못해요.</li>
+      <li>잃는 돈은 건 돈의 합계에 정비례해요. 오래, 빨리, 크게 할수록 커져요.</li>
     </ol>
+    <h3>오늘 쓴 수학</h3>
+    <table class="mt">
+      <tr><th>개념</th><th>한 줄 뜻</th><th>실험</th></tr>
+      <tr><td>확률</td><td>그 일의 경우의 수 ÷ 모든 경우의 수</td><td>1</td></tr>
+      <tr><td>기댓값</td><td>(받는 돈 × 확률)을 모두 더한 값</td><td>1·3·4</td></tr>
+      <tr><td>일차함수</td><td>y = 100,000 − 25x, 기울기가 음수</td><td>1</td></tr>
+      <tr><td>상대도수</td><td>일어난 횟수 ÷ 전체 횟수</td><td>2</td></tr>
+      <tr><td>큰 수의 법칙</td><td>많이 할수록 상대도수가 확률에 가까워짐</td><td>2</td></tr>
+      <tr><td>거듭제곱</td><td>두 배씩 n번이면 2ⁿ배</td><td>3·5</td></tr>
+      <tr><td>확률의 곱셈</td><td>둘 다 일어날 확률은 두 확률의 곱</td><td>4</td></tr>
+      <tr><td>독립</td><td>앞 결과가 뒤 확률을 바꾸지 못함</td><td>5</td></tr>
+      <tr><td>정비례</td><td>손실 = 합계 × (1 − 환급률)</td><td>6</td></tr>
+    </table>
     <div class="acts">
       <a class="btn pri" href="index.html">«7일의 톡» 해 보기 · 조작까지 더해지면 어떻게 되는지</a>
       <a class="btn sec" href="teacher.html">선생님용 안내</a>
@@ -369,7 +543,7 @@ details li{margin-top:6px}
     <details>
       <summary>수업에서 쓸 때</summary>
       <ul>
-        <li>중학교 2학년 «확률», 고등학교 «확률과 통계»의 기댓값·독립 시행·큰 수의 법칙과 이어집니다.</li>
+        <li>중학교 1학년 상대도수·정비례, 2학년 일차함수·경우의 수·확률과 이어집니다. 기댓값·독립·큰 수의 법칙은 고등학교 «확률과 통계»에서 정식으로 배우는 내용을 중학생 눈높이로 풀어 쓴 것입니다.</li>
         <li>실험마다 예상을 먼저 손들어 받은 뒤 돌립니다. 반 전체가 각자 폰으로 실험 1을 100판씩 돌리고 남은 돈을 모아 평균을 내면 실험 2를 교실에서 그대로 볼 수 있습니다.</li>
         <li>물어볼 것: 실험 1에서 배당을 2.00배로 놓으면 그래프가 어떻게 달라지는가. 실험 3에서 가진 돈이 100만 원이면 결과가 달라지는가(연속으로 질 수 있는 횟수만 늘고 기댓값은 그대로).</li>
         <li>여기 나오는 배당과 환급률은 계산을 보여 주려고 정한 예시 값입니다. 실제 사이트의 값이 아닙니다.</li>
@@ -381,43 +555,66 @@ details li{margin-top:6px}
 
 <script>
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const nf = n => Math.round(n).toLocaleString('ko-KR');
 const won = n => nf(n) + '원';
 const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + nf(Math.abs(n)) + '원';
 const coin = () => Math.random() < .5;
 
 /* ---------- 예상 고르기 ---------- */
-const guess = {};
-document.querySelectorAll('.ops').forEach(o => {
+$$('.ops').forEach(o => {
+  [...o.children].forEach((b, i) => b.dataset.n = i + 1);
   o.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || o.classList.contains('lock')) return;
-    const i = [...o.children].indexOf(b), q = o.dataset.q, a = +o.dataset.a;
-    guess[q] = i === a;
+    const i = [...o.children].indexOf(b), q = o.dataset.q;
     o.classList.add('lock');
     b.classList.add('pk');
-    $('#g' + q).textContent = '예상을 골랐습니다. 아래에서 직접 돌려 확인해 보세요. 답은 실험 뒤에 표시됩니다.';
+    $('#g' + q).textContent = '예상을 골랐어요. 아래에서 직접 돌려 확인해 보세요. 답은 실험 뒤에 나와요.';
     $('#x' + q).hidden = false;
     o.dataset.pick = i;
     init[q] && init[q]();
-    score();
   });
 });
 function reveal(q){   // 실험을 한 번 돌린 뒤 정답 표시
-  const o = document.querySelector(`.ops[data-q="${q}"]`); if (!o || o.dataset.shown) return;
+  const o = $(`.ops[data-q="${q}"]`); if (!o || o.dataset.shown) return;
   o.dataset.shown = 1;
-  const a = +o.dataset.a, p = +o.dataset.pick;
+  const a = +o.dataset.a, p = +o.dataset.pick, g = $('#g' + q);
   o.children[a].classList.add('ans');
   if (p !== a) o.children[p].classList.add('wr');
-  $('#g' + q).textContent = p === a ? '예상이 맞았습니다.' : '예상과 달랐습니다. 초록색이 계산과 맞는 답입니다.';
-  const n = document.querySelector(`#nav a[href="#s${q}"]`); if (n) n.classList.add('done');
+  g.textContent = p === a ? '예상 적중.' : '예상이 빗나갔어요. 초록색이 계산과 맞는 답이에요.';
+  g.className = 'gate ' + (p === a ? 'ok' : 'no');
+  const n = $(`#nav a[href="#s${q}"]`); if (n) { n.classList.add('done'); if (p === a) n.classList.add('hit'); }
   score();
 }
+
+/* ---------- 직접 계산 ---------- */
+$$('.calc').forEach(c => {
+  const inp = c.querySelector('input'), btn = c.querySelector('button'), f = c.querySelector('.cf'), ex = c.querySelector('template').innerHTML.trim();
+  let tries = 0;
+  const check = () => {
+    const raw = inp.value.replace(/[,\s원%]/g, '');
+    f.hidden = false;
+    if (raw === '' || isNaN(+raw)) { f.className = 'cf'; f.textContent = '숫자로 적어 주세요.'; return; }
+    const ok = Math.abs(+raw - +c.dataset.ans) <= +c.dataset.tol; tries++;
+    if (ok) { f.className = 'cf ok'; f.innerHTML = `맞았어요.<small>${ex}</small>`; c.dataset.ok = 1; }
+    else if (tries < 2) { f.className = 'cf no'; f.textContent = '다시 한 번 계산해 보세요. 위 노트의 식을 그대로 쓰면 돼요.'; return; }
+    else { f.className = 'cf no'; f.innerHTML = `아쉬워요. 풀이를 확인해 보세요.<small>${ex}</small>`; }
+    inp.disabled = btn.disabled = true; c.dataset.end = 1; score();
+  };
+  btn.onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+});
+
 function score(){
-  const shown = [...document.querySelectorAll('.ops[data-shown]')].length;
-  const ok = [...document.querySelectorAll('.ops[data-shown]')].filter(o => o.dataset.pick === o.dataset.a).length;
-  $('#score').innerHTML = shown ? `실험 ${shown}개를 마쳤고, 예상이 맞은 것은 <b>${ok}개</b>입니다. 예상이 빗나간 실험이 바로 도박이 파고드는 자리입니다.` : '실험을 마치면 예상이 얼마나 맞았는지 여기에 나옵니다.';
+  const shown = $$('.ops[data-shown]'), hit = shown.filter(o => o.dataset.pick === o.dataset.a).length, cal = $$('.calc[data-ok]').length, calEnd = $$('.calc[data-end]').length;
+  const set = (id, v) => { const e = $(id); if (e.firstChild.nodeValue !== String(v)) { e.firstChild.nodeValue = v; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } };
+  set('#bDone', shown.length); set('#bHit', hit); set('#bCalc', cal); set('#fHit', hit); set('#fCalc', cal);
+  const miss = shown.length - hit, more = calEnd === 6 ? '' : ' 직접 계산도 마저 풀어 보세요.';
+  $('#score').innerHTML = !shown.length ? '실험을 마치면 결과가 여기에 나와요.'
+    : shown.length < 6 ? `실험 ${shown.length}개를 마쳤어요. 남은 실험도 해 보세요.`
+    : miss ? `여섯 실험 가운데 <b>${miss}개</b>는 예상과 달랐어요. 느낌과 계산이 어긋나는 바로 그 자리를 도박이 파고들어요.${more}`
+    : `여섯 실험의 예상이 모두 맞았어요. 느낌이 아니라 계산으로 본 거예요.${more}`;
 }
-score();
 
 /* ---------- 그래프 ---------- */
 function fit(cv){
@@ -426,8 +623,7 @@ function fit(cv){
   const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
   return { c, w: r.width, h: r.height };
 }
-// lines: [{d:[y...], col, dash, lw}], base: 가로 기준선 값
-function lineChart(cv, lines, base, xmax, unit){
+function lineChart(cv, lines, base, xmax){
   const { c, w, h } = fit(cv), L = 8, R = 8, T = 22, B = 10;
   let lo = base, hi = base;
   lines.forEach(l => l.d.forEach(v => { if (v < lo) lo = v; if (v > hi) hi = v; }));
@@ -443,7 +639,7 @@ function lineChart(cv, lines, base, xmax, unit){
   });
   c.setLineDash([]);
   c.fillStyle = '#8c96a3'; c.font = '11px Pretendard, sans-serif';
-  c.textAlign = 'left'; c.fillText(nf(hi) + (unit || '원'), L, 13);
+  c.textAlign = 'left'; c.fillText(nf(hi) + '원', L, 13);
   c.textAlign = 'right'; c.fillText((xmax ? nf(xmax) : 0) + '판', w - R, 13);
 }
 function barChart(cv, vals){   // 많이 딴 순서로 정렬한 손익 막대
@@ -461,15 +657,16 @@ const init = {};
 /* ---------- 실험 1 ---------- */
 const A1 = { start:100000, stake:1000, pay:1.95, bal:100000, n:0, w:0, hist:[100000], last:[] };
 function a1eq(){
-  const p = A1.pay, ev = 500 * p;
-  $('#a1eq').innerHTML = `1/2 × ${nf(1000 * p)}원 + 1/2 × 0원 = ${nf(ev)}원<small>1,000원을 걸 때마다 평균 ${nf(1000 - ev)}원이 사라집니다. 1,000판이면 ${nf((1000 - ev) * 1000)}원</small>`;
+  const p = A1.pay, ev = 500 * p, per = 1000 - ev;
+  $('#a1eq').innerHTML = `1/2 × ${nf(1000 * p)}원 + 1/2 × 0원 = ${nf(ev)}원<small>배당 ${p.toFixed(2)}배일 때 1,000원의 기댓값. 한 판마다 평균 ${nf(per)}원이 사라져요</small>`;
+  $('#a1fn').innerHTML = `y = 100,000 − ${nf(per)}x<small>x = 1,000을 넣으면 y = ${nf(100000 - per * 1000)}원. 기울기는 ${per ? '−' : ''}${nf(per)}</small>`;
 }
 function a1draw(){
-  $('#a1bal').textContent = won(A1.bal);
-  $('#a1bal').className = A1.bal < A1.start ? 'bad' : A1.bal > A1.start ? 'good' : '';
+  const b = $('#a1bal'); b.textContent = won(A1.bal);
+  b.className = A1.bal < A1.start ? 'bad' : A1.bal > A1.start ? 'good' : '';
   $('#a1n').textContent = nf(A1.n) + '판';
   $('#a1w').textContent = A1.n ? (A1.w / A1.n * 100).toFixed(1) + '%' : '-';
-  $('#a1coin').innerHTML = A1.last.slice(-14).map(o => `<i class="${o ? '' : 'e'}">${o ? '홀' : '짝'}</i>`).join('');
+  $('#a1coin').innerHTML = A1.last.slice(-12).map(o => `<i class="${o ? '' : 'e'}">${o ? '홀' : '짝'}</i>`).join('');
   const xm = Math.max(100, A1.n), per = A1.stake * (1 - A1.pay / 2);
   lineChart($('#a1cv'), [
     { d:[A1.start, A1.start - per * xm], col:'#8c96a3', dash:[5, 4], lw:1.5, step:xm },
@@ -479,49 +676,57 @@ function a1draw(){
   ['#a1o', '#a1e', '#a1x100', '#a1x1000'].forEach(s => $(s).disabled = dead);
 }
 function a1play(k, pick){
+  let lastOdd = null, lastWin = null;
   for (let i = 0; i < k && A1.bal >= A1.stake; i++) {
     const odd = coin(), mine = pick === undefined ? coin() : pick, win = odd === mine;
     A1.bal += win ? A1.stake * (A1.pay - 1) : -A1.stake; A1.bal = Math.round(A1.bal);
-    A1.n++; if (win) A1.w++; A1.hist.push(A1.bal); A1.last.push(odd);
+    A1.n++; if (win) A1.w++; A1.hist.push(A1.bal); A1.last.push(odd); lastOdd = odd; lastWin = win;
   }
   if (A1.last.length > 40) A1.last = A1.last.slice(-20);
+  const big = $('#a1big'), dl = $('#a1d');
+  if (lastOdd !== null) { big.textContent = lastOdd ? '홀' : '짝'; big.className = 'coinbig' + (lastOdd ? '' : ' e'); void big.offsetWidth; big.classList.add('spin'); }
+  if (k === 1 && lastWin !== null) { dl.textContent = lastWin ? `맞혔어요 +${nf(A1.stake * (A1.pay - 1))}원` : `틀렸어요 −${nf(A1.stake)}원`; dl.className = lastWin ? 'up' : 'dn'; }
+  else { dl.textContent = `${nf(k)}판을 한꺼번에 돌렸어요`; dl.className = ''; }
   a1draw();
   const exp = A1.start - A1.stake * (1 - A1.pay / 2) * A1.n, d = A1.bal - A1.start;
-  let t = `${nf(A1.n)}판 뒤 <b>${won(A1.bal)}</b>. 처음보다 ${sgn(d)}이고, 계산한 평균은 ${won(exp)}입니다.`;
-  if (A1.bal < A1.stake) t += ' 돈이 떨어져 더 걸 수 없습니다.';
-  else if (A1.n < 300 && d > 0) t += ' 판 수가 적을 때는 이렇게 딴 상태일 수 있습니다. 더 돌려 보세요.';
-  else if (A1.n >= 1000 && Math.abs(A1.pay - 2) < .001) t += ' 배당 2.00배에서는 평균이 내려가지 않습니다. 오르내릴 뿐입니다.';
+  let t = `${nf(A1.n)}판 뒤 <b>${won(A1.bal)}</b>. 처음보다 ${sgn(d)}이고, 계산한 평균은 ${won(exp)}이에요.`;
+  if (A1.bal < A1.stake) t += ' 돈이 떨어져 더 걸 수 없어요.';
+  else if (A1.n < 100) t += ' 100판을 넘기면 예상의 답이 나와요.';
+  else if (A1.n < 300 && d > 0) t += ' 판 수가 적을 때는 이렇게 딴 상태일 수 있어요. 더 돌려 보세요.';
+  else if (A1.n >= 1000 && Math.abs(A1.pay - 2) < .001) t += ' 배당 2.00배에서는 평균이 내려가지 않아요. 오르내릴 뿐이에요.';
   $('#a1res').innerHTML = t;
   if (A1.n >= 100) reveal(1);
 }
-function a1reset(){ Object.assign(A1, { bal:A1.start, n:0, w:0, hist:[A1.start], last:[] }); a1draw(); $('#a1res').textContent = '처음으로 돌렸습니다.'; }
+function a1reset(){ Object.assign(A1, { bal:A1.start, n:0, w:0, hist:[A1.start], last:[] }); $('#a1big').textContent = '?'; $('#a1big').className = 'coinbig'; $('#a1d').textContent = ''; a1draw(); $('#a1res').textContent = '처음으로 돌렸어요.'; }
 init[1] = () => { a1eq(); a1draw(); };
 $('#a1o').onclick = () => a1play(1, true);
 $('#a1e').onclick = () => a1play(1, false);
 $('#a1x100').onclick = () => a1play(100);
 $('#a1x1000').onclick = () => a1play(1000);
 $('#a1r').onclick = a1reset;
-$('#a1p').oninput = e => { A1.pay = +e.target.value; $('#a1pv').textContent = A1.pay.toFixed(2) + '배'; a1eq(); a1reset(); $('#a1res').textContent = `배당을 ${A1.pay.toFixed(2)}배로 바꿨습니다. 다시 돌려 보세요.`; };
+$('#a1p').oninput = e => { A1.pay = +e.target.value; $('#a1pv').textContent = A1.pay.toFixed(2) + '배'; a1eq(); a1reset(); $('#a1res').textContent = `배당을 ${A1.pay.toFixed(2)}배로 바꿨어요. 다시 돌려 보세요.`; };
 
 /* ---------- 실험 2 ---------- */
 function a2run(n){
-  const res = [];
+  const res = [], rate = [];
   for (let p = 0; p < 100; p++) {
-    let b = 100000;
-    for (let i = 0; i < n && b >= 1000; i++) b += coin() ? 950 : -1000;
-    res.push(b - 100000);
+    let b = 100000, w = 0, k = 0;
+    for (; k < n && b >= 1000; k++) { if (coin()) { b += 950; w++; } else b -= 1000; }
+    res.push(b - 100000); rate.push(w / k * 100);
   }
   const win = res.filter(v => v > 0).length, mean = res.reduce((a, v) => a + v, 0) / 100, bust = res.filter(v => v <= -99050).length;
+  const lo = Math.min(...rate), hi = Math.max(...rate);
   barChart($('#a2cv'), res);
   $('#a2w').textContent = win + '명';
   $('#a2m').textContent = sgn(mean); $('#a2m').className = mean < 0 ? 'bad' : 'good';
-  $('#a2e').textContent = n >= 20000 ? '10만 원 거의 전부 잃음' : sgn(-25 * n);
+  $('#a2e').textContent = `${lo.toFixed(1)}~${hi.toFixed(1)}%`;
+  const rng = `맞힌 비율은 가장 낮은 사람 ${lo.toFixed(1)}%, 가장 높은 사람 ${hi.toFixed(1)}%로 ${(hi - lo).toFixed(1)}%p 차이예요.`;
   $('#a2res').innerHTML = n >= 20000
-    ? `${nf(n)}판씩 하니 딴 사람은 <b>${win}명</b>이고, ${bust}명은 10만 원을 다 잃어 중간에 멈췄습니다. 판마다 25원이면 4,000판쯤에서 10만 원이 바닥납니다.`
-    : `${nf(n)}판씩 했을 때 딴 사람은 <b>${win}명</b>, 가장 많이 딴 사람은 ${sgn(Math.max(...res))}, 가장 많이 잃은 사람은 ${sgn(Math.min(...res))}입니다. 100명 평균은 ${sgn(mean)}입니다.`;
+    ? `${nf(n)}판씩 하니 딴 사람은 <b>${win}명</b>이고, ${bust}명은 10만 원을 다 잃어 중간에 멈췄어요. 판마다 25원이면 4,000판쯤에서 10만 원이 바닥나요. ${rng}`
+    : `${nf(n)}판씩 했을 때 딴 사람은 <b>${win}명</b>, 가장 많이 딴 사람은 ${sgn(Math.max(...res))}, 가장 많이 잃은 사람은 ${sgn(Math.min(...res))}이에요. 계산한 평균 손익은 ${sgn(-25 * n)}. ${rng}`;
   reveal(2);
 }
-document.querySelectorAll('#x2 .ctl button').forEach(b => b.onclick = () => a2run(+b.dataset.n));
+$$('#x2 .ctl button').forEach(b => b.onclick = () => a2run(+b.dataset.n));
 init[2] = () => barChart($('#a2cv'), [0]);
 
 /* ---------- 실험 3 ---------- */
@@ -542,15 +747,15 @@ function a3one(){
   $('#a3st').textContent = r.mxSt + '번'; $('#a3mx').textContent = won(r.mxBet);
   const d = r.b - 100000;
   $('#a3res').innerHTML = r.mxSt >= 6
-    ? `여섯 번 넘게 연속으로 진 구간이 있었습니다. 그 구간에서만 63,000원 넘게 빠졌고 60판 뒤 <b>${sgn(d)}</b>입니다.`
-    : `이번 사람은 여섯 번 연속으로 지지 않았습니다. 60판 뒤 <b>${sgn(d)}</b>. 몇 번 더 눌러 보세요.`;
+    ? `여섯 번 넘게 연속으로 진 구간이 있었어요. 그 구간에서만 63,000원 넘게 빠졌고 60판 뒤 <b>${sgn(d)}</b>이에요.`
+    : `이번 사람은 여섯 번 연속으로 지지 않았어요. 60판 뒤 <b>${sgn(d)}</b>. 몇 번 더 눌러 보세요.`;
 }
 function a3all(){
   const res = []; for (let p = 0; p < 100; p++) res.push(mart(60).b - 100000);
   barChart($('#a3cv'), res);
   const win = res.filter(v => v > 0), lose = res.filter(v => v < 0), avg = a => a.length ? a.reduce((x, v) => x + v, 0) / a.length : 0, mean = avg(res);
   $('#a3bal').textContent = '-'; $('#a3bal').className = ''; $('#a3st').textContent = '-'; $('#a3mx').textContent = '-';
-  $('#a3res').innerHTML = `100명 가운데 <b>${win.length}명</b>이 평균 ${sgn(avg(win))}을 땄고, <b>${lose.length}명</b>이 평균 ${sgn(avg(lose))}을 잃었습니다. 100명 평균은 ${sgn(mean)}입니다. 돌릴 때마다 플러스와 마이너스를 오가고, 계산한 기댓값은 0원입니다. 딴 사람이 더 많지만 잃은 사람 한 명의 금액이 더 큽니다.`;
+  $('#a3res').innerHTML = `100명 가운데 <b>${win.length}명</b>이 평균 ${sgn(avg(win))}을 땄고, <b>${lose.length}명</b>이 평균 ${sgn(avg(lose))}을 잃었어요. 100명 평균은 ${sgn(mean)}이에요. 돌릴 때마다 플러스와 마이너스를 오가고, 계산한 기댓값은 0원이에요. 딴 사람이 더 많지만 잃은 사람 한 명의 금액이 더 커요.`;
   reveal(3);
 }
 $('#a3one').onclick = a3one; $('#a3all').onclick = a3all;
@@ -561,7 +766,7 @@ function a4draw(){
   const k = +$('#a4k').value, od = Math.pow(1.9, k), pr = Math.pow(.5, k);
   $('#a4kv').textContent = k + '경기';
   $('#a4od').textContent = od.toFixed(2) + '배';
-  $('#a4pr').textContent = k === 1 ? '1/2' : '1/' + Math.pow(2, k);
+  $('#a4pr').textContent = '1/' + Math.pow(2, k);
   $('#a4ev').textContent = won(1000 * od * pr); $('#a4ev').className = 'bad';
   $('#a4tb').innerHTML = '<tr><th>묶는 경기</th><th>배당</th><th>다 맞힐 확률</th><th>1,000원의 기댓값</th></tr>' +
     [1, 2, 3, 4, 5, 6].map(n => `<tr${n === k ? ' class="hl"' : ''}><td>${n}경기</td><td>${Math.pow(1.9, n).toFixed(2)}배</td><td>1/${Math.pow(2, n)}</td><td>${won(1000 * Math.pow(.95, n))}</td></tr>`).join('');
@@ -570,7 +775,7 @@ function a4run(){
   const k = +$('#a4k').value, od = Math.pow(1.9, k); let hit = 0;
   for (let i = 0; i < 1000; i++) { let ok = true; for (let j = 0; j < k; j++) if (!coin()) { ok = false; break; } if (ok) hit++; }
   const back = Math.round(hit * 1000 * od);
-  $('#a4res').innerHTML = `${k}경기 묶음 1,000장에 100만 원을 썼습니다. 맞은 것은 <b>${hit}장</b>, 돌려받은 돈은 <b>${won(back)}</b>입니다. 계산한 평균은 ${won(1e6 * Math.pow(.95, k))}입니다.` + (k >= 4 ? ' 맞는 장이 적어서 돌릴 때마다 차이가 큽니다. 여러 번 눌러 평균을 가늠해 보세요.' : '');
+  $('#a4res').innerHTML = `${k}경기 묶음 1,000장에 100만 원을 썼어요. 맞은 것은 <b>${hit}장</b>, 돌려받은 돈은 <b>${won(back)}</b>이에요. 계산한 평균은 ${won(1e6 * Math.pow(.95, k))}이에요.` + (k >= 4 ? ' 맞는 장이 적어서 돌릴 때마다 차이가 커요. 여러 번 눌러 평균을 가늠해 보세요.' : '');
   if (k >= 2) reveal(4); else $('#a4res').innerHTML += ' 이제 경기 수를 늘려서 사 보세요.';
 }
 $('#a4k').oninput = a4draw; $('#a4run').onclick = a4run;
@@ -586,7 +791,7 @@ $('#a5run').onclick = () => {
   }
   $('#a5c').textContent = nf(cnt) + '번';
   $('#a5p').textContent = (even / cnt * 100).toFixed(1) + '%';
-  $('#a5res').innerHTML = `홀이 다섯 번 이상 이어진 바로 뒤의 판 ${nf(cnt)}번 가운데 짝은 <b>${nf(even)}번</b>이었습니다. 돌릴 때마다 조금씩 다르지만 50% 근처를 벗어나지 않습니다.`;
+  $('#a5res').innerHTML = `홀이 다섯 번 이상 이어진 바로 뒤의 판 ${nf(cnt)}번 가운데 짝은 <b>${nf(even)}번</b>이었어요. 돌릴 때마다 조금씩 다르지만 50% 근처를 벗어나지 않아요.`;
   reveal(5);
 };
 
@@ -595,9 +800,9 @@ const A6 = { stake:5000, n:200, r:.95 };
 function a6draw(){
   const tot = A6.stake * A6.n, day = tot * (1 - A6.r);
   $('#a6t').textContent = won(tot); $('#a6d').textContent = won(day); $('#a6m').textContent = won(day * 30);
-  $('#a6res').innerHTML = `한 판 ${won(A6.stake)}, 하루 ${A6.n}판, 환급률 ${(A6.r * 100).toFixed(1).replace('.0', '')}%. 30일 동안 건 돈의 합계는 <b>${won(tot * 30)}</b>이고 평균 손실은 <b>${won(day * 30)}</b>입니다.`;
+  $('#a6res').innerHTML = `한 판 ${won(A6.stake)}, 하루 ${A6.n}판, 환급률 ${(A6.r * 100).toFixed(1).replace('.0', '')}%. 30일 동안 건 돈의 합계는 <b>${won(tot * 30)}</b>이고 평균 손실은 <b>${won(day * 30)}</b>이에요.`;
 }
-document.querySelectorAll('#x6 .ctl[data-k]').forEach(g => g.addEventListener('click', e => {
+$$('#x6 .ctl[data-k]').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   [...g.children].forEach(x => x.classList.toggle('on', x === b));
   A6[g.dataset.k] = +b.dataset.v; a6draw(); reveal(6);
@@ -605,15 +810,13 @@ document.querySelectorAll('#x6 .ctl[data-k]').forEach(g => g.addEventListener('c
 init[6] = () => { a6draw(); };
 
 /* ---------- 차례 표시·화면 크기 ---------- */
-const secs = [...document.querySelectorAll('.st')];
+score();
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id));
+  if (e.isIntersecting) $$('#nav a').forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin:'-40% 0px -50% 0px' }) : null;
-if (io) secs.forEach(s => io.observe(s));
+if (io) $$('.st').forEach(s => io.observe(s));
 let rt = 0;
-window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
-  if (!$('#x1').hidden) a1draw();
-}, 150); });
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('#x1').hidden) a1draw(); }, 150); });
 </script>
 </body>
 </html>
