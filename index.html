@@ -653,6 +653,7 @@ details.fold .in{padding:0 16px 16px}
     <button class="btn" id="btnNew" hidden>처음부터 다시</button>
     <p class="col" id="colInfo"></p>
     <a class="tlink" href="teacher.html">선생님용 안내 · 반 결과 보기</a>
+    <a class="tlink" href="parent.html" style="margin-top:0">학부모 편 · 같은 일주일을 부모의 폰으로</a>
   </div>
 </section>
 
@@ -2107,7 +2108,7 @@ async function end(id){
       ${betHTML}
       ${admHTML()}
       <div class="sec aside"><h3>도움 받을 곳</h3><h4>본인 일이 아니어도, 친구 일로도 연락할 수 있습니다</h4><div class="box">
-        <div class="help"><b><a href="tel:1336">1336</a></b><p>한국도박문제예방치유원. 24시간 무료 전화 상담, 문자는 #1336, 온라인 채팅 상담 넷라인.</p></div>
+        <div class="help"><b><a href="tel:1336">1336</a></b><p>한국도박문제예방치유원. 무료 전화 상담(매일 오전 9시~밤 10시), 문자는 #1336, 카카오톡·채팅 상담도 됩니다.</p></div>
         <div class="help"><b><a href="tel:1388">1388</a></b><p>청소년상담복지센터. 도박 말고도 돈, 친구, 가족 문제를 함께 상담합니다.</p></div>
         <div class="help"><b><a href="tel:1332">1332</a></b><p>금융감독원 불법사금융 신고. 대리입금과 불법 독촉을 신고합니다.</p></div>
         <div class="help"><b><a href="tel:112">112</a></b><p>협박을 받고 있다면 경찰과 학교전담경찰관에게. 대화 내용은 지우지 말고 남겨 둡니다.</p></div>
@@ -2151,6 +2152,7 @@ async function end(id){
       <div class="sec"><h3>결말 모으기 ${col.length} / ${NE}</h3><div class="ends">${Object.keys(ENDS).map(k => col.includes(k) ? `<div><small>${ENDS[k].k}</small>${esc(ENDS[k].t)}</div>` : `<div class="no"><small>${ENDS[k].k}</small>아직 보지 못함</div>`).join('')}</div></div>
       <p class="src" id="clsSt"></p>
       <button class="btn pri" onclick="location.reload()">다른 선택으로 다시 하기</button>
+      <a class="btn sec" href="parent.html" style="margin-top:8px;text-decoration:none">학부모 편 보기 · 같은 일주일을 부모의 폰으로</a>
       <p class="src" style="text-align:center">등장하는 사람·사이트·계좌는 모두 지어낸 것이며, 사진은 AI로 재현한 장면입니다.</p>
     </div>`;
   $('#game').classList.remove('on'); $('#end').classList.add('on'); window.scrollTo(0, 0);

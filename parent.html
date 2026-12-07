@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7일의 톡 학부모 편 — 아이의 일주일을 부모의 폰으로</title>
+<meta name="description" content="아이가 도박 사이트에 빠져드는 일주일을 부모의 폰으로 겪어 보는 5분 체험과, 알게 된 날 무엇을 할지 정리한 학부모 가이드.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7일의 톡 · 학부모 편">
+<meta property="og:description" content="치킨을 쏘겠다는 아이, 교재비 3만 원, 모르는 번호의 문자. 같은 일주일을 부모의 폰으로 봅니다. 5분 체험과 가이드.">
+<meta property="og:image" content="https://kimju1416.github.io/tok-7days/img/pm-og.jpg">
+<meta property="og:url" content="https://kimju1416.github.io/tok-7days/parent.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E05A1E'/%3E%3Ctext x='32' y='47' font-size='42' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3E7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --pt:#E05A1E; --pt-d:#C24A15; --bg:#FBF6F1; --card:#fff; --bd:#EFE2D6; --tx:#2E2418; --sub:#75665A;
+  --ok:#1D7A4D; --ok-bg:#E7F3EC; --warn:#B26B0F; --warn-bg:#FBF0DE; --err:#C0392B; --err-bg:#F9E8E6;
+  --chat:#C5D2DC; --mine:#FFE566;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--tx);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.scr{display:none;min-height:100vh;min-height:100dvh}
+.scr.on{display:block}
+
+/* 시작 화면 */
+#start{position:relative;background:#14110e;color:#fff}
+#start .bgimg{position:absolute;inset:0;background:#14110e url(img/pm-cover.jpg) center bottom/cover no-repeat}
+#start .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.72) 0%,rgba(15,12,10,.1) 46%,rgba(15,12,10,.2) 58%,rgba(15,12,10,.94) 82%)}
+#start .in{position:relative;max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:28px 24px 24px;display:flex;flex-direction:column}
+.tag-ai{font-size:11px;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:1px 6px;align-self:flex-start}
+#start .kick{font-size:14px;font-weight:700;color:#ffb48f;letter-spacing:.06em;margin-top:36px}
+#start h1{font-size:42px;line-height:1.18;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+#start .lead{font-size:16px;color:rgba(255,255,255,.88);margin-top:12px}
+#start .meta{font-size:13px;color:rgba(255,255,255,.72);margin-top:auto;padding-top:24px}
+.who{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:rgba(255,255,255,.8)}
+.who div{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:10px;overflow:hidden}
+.who button{min-width:64px;height:44px;font-weight:700;font-size:15px;color:rgba(255,255,255,.75)}
+.who button[aria-pressed=true]{background:#fff;color:var(--tx)}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;font-weight:700;font-size:16px;width:100%;text-decoration:none}
+.btn.pri{background:var(--pt);color:#fff}
+.btn.pri:active{background:var(--pt-d)}
+.btn.sec{background:#fff;border:1px solid var(--bd);color:var(--tx)}
+#start .btn{margin-top:14px}
+#start .btn+.btn{margin-top:8px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.tlink{display:block;text-align:center;font-size:13px;color:rgba(255,255,255,.75);margin-top:6px;padding:10px}
+
+/* 게임 화면 */
+#game{background:#221d18}
+.wrap{max-width:430px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#000}
+.hud{display:flex;align-items:stretch;background:#1b1713;color:#fff;border-bottom:1px solid #332b23;flex:none}
+.hud .c{flex:1;padding:7px 10px;border-right:1px solid #332b23;min-width:0;overflow:hidden}
+.hud .c:last-child{border-right:0}
+.hud .l{font-size:11px;color:#a89684;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.hud .v{font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em;transition:color .3s}
+.hud .v small{font-size:11px;font-weight:600;color:#a89684;margin-left:1px}
+.hud .v.bad{color:#ff8f7d}.hud .v.good{color:#7fd6a4}
+.hud .c.day{flex:none;width:50px}
+.hud .c.snd{flex:none;width:48px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.3;color:#a89684;text-align:center}
+.hud .c.fl .v{animation:fl .6s}
+@keyframes fl{0%{transform:scale(1.18)}100%{transform:none}}
+
+.phone{position:relative;flex:1;min-height:0;background:var(--chat);overflow:hidden;display:flex;flex-direction:column}
+.sbar{flex:none;height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:12px;font-weight:600;background:#fff;color:#222}
+.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view.on{display:flex}
+#vList{background:#fff}
+.lhead{flex:none;padding:14px 18px 10px;font-size:22px;font-weight:700}
+#rooms{flex:1;overflow-y:auto;overflow-x:hidden}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:10px 18px;text-align:left;min-height:68px}
+.row:active{background:#f4f4f4}
+.av{flex:none;width:46px;height:46px;border-radius:18px;background:#b9c4cf center/cover;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
+.av.s{width:36px;height:36px;border-radius:14px;font-size:13px}
+.row .mid{flex:1;min-width:0;overflow:hidden}
+.row .nm{font-weight:600;font-size:15px}
+.row .pv{display:block;color:#636d76;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rt{flex:none;text-align:right;font-size:11px;color:#6b757e;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.bdg{background:#F0452F;color:#fff;border-radius:10px;min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.row.new{background:#FFF8E0}
+
+.rhead{flex:none;height:48px;display:flex;align-items:center;gap:6px;padding:0 8px;background:rgba(197,210,220,.96);border-bottom:1px solid rgba(0,0,0,.06)}
+.rhead .bk{min-width:44px;height:44px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:2px}
+.rhead .bk svg{width:22px;height:22px}
+.rhead .bk .bdg{height:18px;min-width:18px;font-size:11px;padding:0 5px}
+.rhead .bk.pulse{animation:pu 1s ease-in-out infinite}
+@keyframes pu{50%{transform:translateX(-4px)}}
+.rhead .ttl{font-weight:700;font-size:16px}
+#msgs{flex:1;overflow-y:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:6px}
+.m{display:flex;gap:8px;max-width:100%;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.m .bx{max-width:76%}
+.m .wh{font-size:12px;color:#44505a;margin:0 0 3px 2px}
+.m .ln{display:flex;align-items:flex-end;gap:5px}
+.m .bb{background:#fff;border-radius:14px;padding:8px 11px;font-size:15.5px;line-height:1.45;white-space:pre-wrap}
+.m .tm{font-size:11px;color:#46525c;white-space:nowrap;flex:none;padding-bottom:2px}
+.m .tm b{display:block;color:#b08a00;font-weight:700;text-align:right}
+.m.me{justify-content:flex-end}
+.m.me .ln{flex-direction:row-reverse}
+.m.me .bb{background:var(--mine)}
+.m.me .bx{display:flex;flex-direction:column;align-items:flex-end}
+.m .sp{width:36px;flex:none}
+.m.sys{justify-content:center}
+.m.sys span{background:rgba(0,0,0,.38);color:#fff;font-size:12px;border-radius:12px;padding:3px 12px;text-align:center}
+.m .ph{display:block;width:190px;height:190px;object-fit:cover;border-radius:14px;background:#dfe5ea}
+.sms .m .bb{border-radius:10px;font-size:14.5px}
+.typing .bb{display:flex;gap:4px;padding:12px 12px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa3ab;animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{opacity:.3}30%{opacity:1}}
+
+#bottom{flex:none;background:#fff;border-top:1px solid #e3e8ec;padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-height:62%;overflow-y:auto}
+.fake{min-height:44px;border-radius:22px;background:#f1f3f5;color:#6b757e;display:flex;align-items:center;padding:6px 16px;font-size:13px;width:100%;text-align:left}
+.fake.go{background:#FFF3C4;color:#5a4a12;font-weight:600}
+.chs .lb{font-size:12.5px;font-weight:600;color:#565f67;margin:2px 4px 8px}
+.chs button{display:block;width:100%;text-align:left;min-height:48px;padding:11px 14px;border-radius:14px;background:var(--mine);font-weight:600;font-size:15.5px;margin-bottom:6px;line-height:1.4}
+.chs button.act{background:#EEF1F4;border:1px solid #d9dfe5}
+.chs button:active{filter:brightness(.94)}
+
+#banner{position:absolute;left:8px;right:8px;top:30px;z-index:30;background:rgba(32,32,34,.95);color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;transform:translateY(calc(-100% - 44px));visibility:hidden;transition:transform .25s,visibility 0s .25s;text-align:left}
+#banner.on{transform:none;visibility:visible;transition:transform .25s}
+#banner .nm{display:block;font-weight:700;font-size:13px}
+#banner .tx{display:block;font-size:13px;color:#d9d9d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#banner .mid{min-width:0;flex:1}
+
+.ovl{position:absolute;inset:0;z-index:40;display:none}
+.ovl.on{display:flex}
+#dayc{background:#14110e;color:#fff;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 32px;z-index:60}
+#dayc .n{font-size:15px;font-weight:700;color:var(--pt);letter-spacing:.14em}
+#dayc .t{font-size:38px;font-weight:800;line-height:1.2;margin-top:6px;letter-spacing:-.02em}
+#dayc .s{font-size:15px;color:#b9a998;margin-top:10px}
+#dayc .go{position:absolute;bottom:36px;left:32px;font-size:13px;color:#8d7d6d}
+#dayc>*{animation:in .5s ease-out both}
+#dayc .t{animation-delay:.15s}#dayc .s{animation-delay:.3s}
+#narr{background:rgba(15,12,10,.55);align-items:flex-end;z-index:55}
+#narr .bx{width:100%;background:#1b1713;color:#fff;border-radius:14px 14px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease-out;max-height:92%;overflow-y:auto}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+#narr p{font-size:16.5px;line-height:1.65;white-space:pre-wrap}
+#narr .ops{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+#narr .ops button{min-height:50px;border-radius:10px;background:#fff;color:var(--tx);font-weight:700;font-size:15.5px;padding:10px 14px;text-align:left;line-height:1.4}
+#narr .ops button.one{text-align:center;background:var(--pt);color:#fff}
+
+/* 결말·가이드 */
+#end{background:var(--bg)}
+.pg{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.ehero{position:relative;margin:0 -20px;min-height:340px;background:#14110e center 30%/cover no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.ehero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.15) 20%,rgba(15,12,10,.9) 88%)}
+.ehero>*{position:relative}
+.ehero .tag-ai{position:absolute;left:20px;top:16px}
+.ehero .k{font-size:13px;font-weight:700;letter-spacing:.1em;color:#ffb48f;padding:0 20px}
+.ehero h2{font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.02em;padding:2px 20px 0}
+.ehero p{font-size:15.5px;color:rgba(255,255,255,.9);padding:10px 20px 22px;white-space:pre-wrap}
+.sec{margin-top:36px}
+.sec>h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.sec>.sub{font-size:14.5px;color:var(--sub);margin-top:4px}
+.box{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:14px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--bd);border-radius:14px;margin-top:20px}
+.nums div{padding:14px 12px;border-right:1px solid var(--bd);min-width:0}
+.nums div:last-child{border:0}
+.nums small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.nums b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums b.bad{color:var(--err)}.nums b.good{color:var(--ok)}
+@media(max-width:380px){.nums div{padding:12px 8px}.nums b{font-size:16px}.nums small{font-size:11.5px;line-height:1.3}}
+.pick{padding:14px 0;border-bottom:1px solid var(--bd)}
+.pick:first-child{padding-top:0}.pick:last-child{border:0;padding-bottom:0}
+.pick .q{font-size:12.5px;color:var(--sub);font-weight:600}
+.pick .a{font-weight:700;margin:3px 0 4px;display:flex;gap:8px;align-items:flex-start}
+.pick .w{font-size:15px;color:#5b4c3e}
+.chip{flex:none;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;margin-top:2px;white-space:nowrap}
+.chip.g{background:var(--ok-bg);color:var(--ok)}.chip.b{background:var(--err-bg);color:var(--err)}.chip.n{background:#EFEAE4;color:#6b5d50}
+/* 같은 일주일, 두 개의 폰 */
+.tw{margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.tw .hd,.tw .r{display:grid;grid-template-columns:44px 1fr 1fr}
+.tw .hd{background:#F4ECE4;font-size:12.5px;font-weight:700;color:#5b4c3e}
+.tw .hd span{padding:9px 10px}
+.tw .r{border-top:1px solid var(--bd)}
+.tw .r>*{padding:12px 10px;font-size:14.5px;line-height:1.5;min-width:0}
+.tw .r b{font-size:13px;color:var(--pt);font-weight:800;padding-right:0}
+.tw .r .k{background:#16130f;color:#e9e2da}
+.tw .hd .k{background:#16130f;color:#f3c64b}
+.go2{display:block;margin-top:10px;font-size:14.5px;font-weight:700;color:var(--pt-d);padding:8px 0;text-underline-offset:3px}
+
+/* 가이드 */
+#guide{scroll-margin-top:12px}
+.ghead{margin-top:44px;padding-top:32px;border-top:1px solid var(--bd)}
+.ghead .k{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--pt-d)}
+.ghead h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:2px}
+.ghead p{font-size:15.5px;color:#5b4c3e;margin-top:8px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.toc a{font-size:14px;font-weight:600;text-decoration:none;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;min-height:44px;display:flex;align-items:center}
+.gsec{scroll-margin-top:12px}
+.gsec .no{font-size:13px;font-weight:700;color:var(--pt-d);letter-spacing:.06em}
+.gsec p{font-size:15.5px;color:#4d4035;margin-top:10px}
+.chk{list-style:none;margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:14px}
+.chk li{border-bottom:1px solid var(--bd)}
+.chk li:last-child{border:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;min-height:48px;cursor:pointer;font-size:15.5px}
+.chk input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--pt)}
+.chk small{display:block;font-size:13.5px;color:var(--sub)}
+.chkn{font-size:14.5px;color:#5b4c3e;margin-top:10px;min-height:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.two>div{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px}
+.two h4{font-size:13.5px;font-weight:700;margin-bottom:8px}
+.two .yes h4{color:var(--ok)}.two .no2 h4{color:var(--err)}
+.two li{list-style:none;font-size:15px;padding:8px 0;border-top:1px solid var(--bd);line-height:1.5}
+.two li:first-of-type{border:0;padding-top:0}
+.two li small{display:block;color:var(--sub);font-size:13.5px}
+.steps{list-style:none;counter-reset:s;margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:4px 16px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--bd);font-size:15.5px}
+.steps li:last-child{border:0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:#F4ECE4;color:#5b4c3e;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.steps span{display:block;font-size:14.5px;color:#5b4c3e}
+.help{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--bd)}
+.help:first-child{padding-top:0}.help:last-child{border:0;padding-bottom:0}
+.help a.t{flex:none;width:92px;height:44px;letter-spacing:-.02em;border-radius:10px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;text-decoration:none;color:var(--pt-d);font-variant-numeric:tabular-nums}
+.help b{display:block;font-size:15.5px}
+.help p{font-size:14.5px;color:#5b4c3e;margin:0}
+.stat{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--bd)}
+.stat:first-child{padding-top:0}.stat:last-child{border:0;padding-bottom:0}
+.stat b{flex:none;width:84px;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat p{font-size:14.5px;color:#4d4035;margin:0}
+.src{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.6}
+.src a{text-underline-offset:2px}
+.note{font-size:14px;color:#5b4c3e;background:#F4ECE4;border-radius:10px;padding:12px 14px;margin-top:12px}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:36px}
+.foot{font-size:13px;color:var(--sub);margin-top:28px;line-height:1.7}
+body.gonly #endTop{display:none}
+body.gonly .ghead{margin-top:0;border-top:0}
+body.big{font-size:18px}
+body.big .m .bb,body.big .chs button{font-size:18px}
+body.big #narr p{font-size:18.5px}
+body.big .gsec p,body.big .chk label,body.big .steps li,body.big .two li,body.big .pick .w,body.big .tw .r>*{font-size:17px}
+
+@media(min-width:700px){
+  #game{display:none;align-items:center;justify-content:center}
+  #game.on{display:flex}
+  .wrap{height:min(100dvh,900px);width:430px;border-radius:14px;overflow:hidden}
+}
+#rot{display:none}
+@media(orientation:landscape) and (max-height:500px){
+  body.play #rot{display:flex;position:fixed;inset:0;z-index:200;background:#14110e;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+  #rot b{font-size:20px}
+  #rot span{font-size:14px;color:#b9a998}
+}
+@media(max-height:620px){#start h1{font-size:34px}#start .kick{margin-top:16px}#start .lead{font-size:15px}}
+@media print{#start,#game,#endTop,.acts,.toc{display:none!important}#end{display:block!important}}
+</style>
+</head>
+<body>
+
+<div id="rot" role="alert"><b>폰을 세로로 돌려 주세요</b><span>메신저 화면은 세로에 맞춰 만들었습니다.</span></div>
+
+<!-- 시작 -->
+<section id="start" class="scr on">
+  <div class="bgimg"></div><div class="shade"></div>
+  <div class="in">
+    <span class="tag-ai">AI 재현 사진</span>
+    <p class="kick">7일의 톡 · 학부모 편</p>
+    <h1>아이 방 문틈으로<br>불빛이 샙니다</h1>
+    <p class="lead">아이가 도박 사이트에 빠져드는 일주일을 이번에는 부모의 폰으로 봅니다. 아이에게 보낼 말은 직접 고릅니다.</p>
+    <p class="meta">약 5분 체험 · 결말 4가지 · 끝나면 학부모 가이드<br>등장하는 사람·학원·번호는 모두 지어낸 것입니다.</p>
+    <div class="who"><span>아이가 나를 부르는 말</span><div><button id="whoM" aria-pressed="true">엄마</button><button id="whoD" aria-pressed="false">아빠</button></div></div>
+    <button class="btn pri" id="btnStart">체험 시작</button>
+    <a class="btn" href="#guide" id="btnGuide">가이드만 바로 보기</a>
+    <a class="tlink" href="index.html">학생용 «7일의 톡» 해 보기</a>
+  </div>
+</section>
+
+<!-- 게임 -->
+<section id="game" class="scr">
+  <div class="wrap">
+    <div class="hud">
+      <div class="c day"><div class="l">DAY</div><div class="v" id="hDay">1</div></div>
+      <div class="c" id="cOut"><div class="l">나간 돈</div><div class="v" id="hOut">0<small>원</small></div></div>
+      <div class="c" id="cTalk"><div class="l">아이의 말문</div><div class="v" id="hTalk">반쯤</div></div>
+      <button class="c snd" id="btnFont" aria-label="글자 크게" aria-pressed="false">글자<br>보통</button>
+      <button class="c snd" id="btnSnd" aria-label="소리" aria-pressed="true">소리<br>켬</button>
+    </div>
+    <div class="phone">
+      <div class="sbar"><span id="clk">오후 10:52</span><span>LTE 78%</span></div>
+      <div id="vList" class="view on">
+        <div class="lhead">채팅</div>
+        <div id="rooms"></div>
+      </div>
+      <div id="vRoom" class="view">
+        <div class="rhead">
+          <button class="bk" id="btnBack" aria-label="채팅 목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="bdg" id="backBdg" hidden></span></button>
+          <div class="ttl" id="rTitle"></div>
+        </div>
+        <div id="msgs" role="log" aria-live="polite"></div>
+        <div id="bottom"></div>
+      </div>
+      <button id="banner"></button>
+      <div id="narr" class="ovl"></div>
+      <div id="dayc" class="ovl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 결말 + 가이드 -->
+<section id="end" class="scr">
+  <div class="pg">
+    <div id="endTop"></div>
+
+    <div id="guide">
+      <div class="ghead">
+        <div class="k">학부모 가이드</div>
+        <h2>아이의 도박을 알게 된 날</h2>
+        <p>알아채는 법, 처음 건넬 말, 돈과 빚을 다루는 순서, 도움받을 곳을 한 장에 모았습니다. 필요한 곳만 골라 읽어도 됩니다.</p>
+        <nav class="toc" aria-label="가이드 차례">
+          <a href="#g1">신호</a><a href="#g2">첫 마디</a><a href="#g3">빚</a><a href="#g4">대리입금</a><a href="#g5">폰·계좌</a><a href="#g6">도움받을 곳</a><a href="#g7">숫자</a>
+        </nav>
+      </div>
+
+      <div class="sec gsec" id="g1">
+        <div class="no">1</div><h3>놓치기 쉬운 신호</h3>
+        <p>하나만으로 도박이라고 단정할 수는 없습니다. 돈, 폰, 잠, 말수가 같은 시기에 함께 달라졌다면 눈여겨볼 때입니다. 요즘 아이에게 해당하는 것에 표시해 보세요.</p>
+        <ul class="chk">
+          <li><label><input type="checkbox"><span>용돈을 자주 달라고 하고, 금액이 점점 커진다<small>학용품, 교통비, 교재비처럼 이유가 매번 다르다</small></span></label></li>
+          <li><label><input type="checkbox"><span>지갑의 현금이나 카드 결제 내역에 모르는 지출이 있다<small>부모의 폰이나 계정으로 결제한 흔적</small></span></label></li>
+          <li><label><input type="checkbox"><span>자기 물건이나 가족 물건을 판다</span></label></li>
+          <li><label><input type="checkbox"><span>폰을 숨기고, 사용 기록을 지운다<small>폰을 그만 쓰라고 하면 전과 다르게 화를 낸다</small></span></label></li>
+          <li><label><input type="checkbox"><span>밤늦게까지 폰이나 PC를 하고 잠이 부족하다</span></label></li>
+          <li><label><input type="checkbox"><span>짜증이 늘고 가족과 대화, 식사를 피한다<small>방에서 잘 나오지 않는다</small></span></label></li>
+          <li><label><input type="checkbox"><span>돈에 관한 거짓말이 드러난 적이 있다</span></label></li>
+          <li><label><input type="checkbox"><span>학교에서 연락이 온다<small>수업 중 졸음, 지각·결석, 성적 저하, 친구와의 돈 거래 갈등</small></span></label></li>
+        </ul>
+        <p class="chkn" id="chkN" data-msg="여러 개가 겹친다면 오늘 저녁 이야기를 시작해 보세요. 표시한 내용은 이 기기 밖으로 나가지 않습니다."></p>
+        <p class="note">더 확인하고 싶다면 치유원 누리집의 <a href="https://www.kcgp.or.kr/portal/pp/selfDgnss/cagiDgnss.do?menuNo=200032" target="_blank" rel="noopener">청소년 도박문제 선별검사(9문항)</a>를 아이와 함께 해 볼 수 있습니다.</p>
+      </div>
+
+      <div class="sec gsec" id="g2">
+        <div class="no">2</div><h3>알게 된 날, 첫 마디</h3>
+        <p>치유원의 보호자 매뉴얼은 도박 문제를 의지 부족으로 보지 말라고 하고, 훈계나 강압적인 조치만으로는 효과가 없다고 적습니다. 판단보다 듣는 것이 먼저입니다.</p>
+        <div class="two">
+          <div class="yes"><h4>이렇게 시작합니다</h4><ul>
+            <li>"혼내려는 게 아니야. 무슨 일인지 듣고 싶어."<small>알고 있다는 사실과 혼내지 않겠다는 약속을 함께</small></li>
+            <li>"말해 줘서 고맙다."<small>털어놓은 것 자체를 먼저 인정</small></li>
+            <li>"언제부터, 얼마를, 누구에게."<small>사실을 차례로 묻고 끝까지 듣기</small></li>
+            <li>"같이 해결하자. 상담도 같이 가자."<small>혼자 두지 않는다는 말</small></li>
+          </ul></div>
+          <div class="no2"><h4>이런 말은 문을 닫습니다</h4><ul>
+            <li>"너 미쳤어? 당장 폰 내놔."<small>아이는 사실 대신 가장 빨리 끝나는 대답을 고릅니다</small></li>
+            <li>"누굴 닮아서 그러니."<small>비난은 숨기는 쪽으로 밀어냅니다</small></li>
+            <li>"이번만 내가 막아 줄게."<small>3번 «빚» 참고</small></li>
+            <li>"집안 망신이니 아무한테도 말하지 마."<small>보호자 혼자 해결하려 하지 말고 학교, 상담 기관과 함께</small></li>
+          </ul></div>
+        </div>
+        <p>화가 나는 것은 당연합니다. 그날은 듣는 데까지만 하고, 규칙과 책임은 다음 날 정해도 늦지 않습니다. 아이가 상담을 거부하면 보호자가 먼저 상담받을 수 있습니다.</p>
+      </div>
+
+      <div class="sec gsec" id="g3">
+        <div class="no">3</div><h3>빚을 대신 갚기 전에</h3>
+        <p>치유원 매뉴얼은 "도박 빚을 대신 갚아주는 것은 도박문제를 지속시키는 요인이 될 수 있습니다"라고 적습니다. 부모가 결국 해결해 줄 것이라고 기대하게 되고, 스스로 책임질 기회를 잃기 때문입니다. 바로 갚아 주기보다 아래 순서를 먼저 밟습니다.</p>
+        <ol class="steps">
+          <li><b>빚을 전부 적습니다</b><span>누구에게, 얼마를, 언제 빌렸는지 아이가 직접 씁니다. 사이트에 넣은 돈, 친구에게 빌린 돈, 모르는 사람에게 빌린 돈을 나눕니다.</span></li>
+          <li><b>갚을 의무가 없는 돈을 가려냅니다</b><span>불법 대리입금의 이자와 수수료가 여기에 듭니다. 4번을 보세요.</span></li>
+          <li><b>친구에게 빌린 돈은 아이가 갚는 계획을 세웁니다</b><span>용돈에서 조금씩, 감당할 수 있는 만큼. 부모는 계획을 같이 짜고 지키는지 봅니다.</span></li>
+          <li><b>상담을 잡습니다</b><span>돈 문제 정리와 다시 하고 싶은 마음은 따로 다뤄야 합니다. 1336은 재정·법률 문제도 함께 상담합니다.</span></li>
+        </ol>
+      </div>
+
+      <div class="sec gsec" id="g4">
+        <div class="no">4</div><h3>대리입금 연락이 왔을 때</h3>
+        <p>대리입금은 SNS나 오픈채팅에서 청소년에게 소액을 빌려주고 "수고비", "지각비"라는 이름으로 높은 이자를 받는 불법 사금융입니다. 법정 최고금리는 연 20%이고, 며칠 만에 원금의 두세 배를 요구하는 것은 그 자체로 불법입니다.</p>
+        <ol class="steps">
+          <li><b>답장하지 않습니다</b><span>흥정하거나 사정하지 않습니다. 돈이 나오는 집으로 보이면 명목이 새로 붙을 수 있습니다.</span></li>
+          <li><b>증거를 남깁니다</b><span>대화 화면, 상대 번호와 계정, 입금 내역, 받은 계좌를 캡처해 둡니다. 아이의 폰에 있는 대화도 지우지 않게 합니다.</span></li>
+          <li><b>신고합니다</b><span>협박을 받고 있으면 112. 불법사금융 상담과 신고는 금융감독원 1332(3번, 평일 낮). 학교에도 알려 학교전담경찰관과 연결합니다.</span></li>
+          <li><b>아이에게 미리 알려 둡니다</b><span>통장이나 카드를 "잠깐 빌려 달라"는 부탁, "고액 알바"는 대포통장 범죄로 이어지고 넘긴 사람도 처벌받을 수 있습니다.</span></li>
+        </ol>
+        <p class="note">2025년 7월 22일부터 등록하지 않은 업자와 맺은 이자 약정은 무효이고, 연 60%를 넘는 계약은 원금과 이자 모두 무효입니다. 신고해서 불이익을 받는 쪽은 빌려준 사람입니다.</p>
+      </div>
+
+      <div class="sec gsec" id="g5">
+        <div class="no">5</div><h3>폰과 계좌에서 해 둘 것</h3>
+        <p>치유원 매뉴얼은 몰래 감시하기보다 규칙을 미리 약속하고 함께 확인하라고 권합니다.</p>
+        <div class="box">
+          <div class="help"><div><b>결제 내역은 주 1회 함께 봅니다</b><p>간편결제와 금융 앱 내역을 아이와 같이 확인합니다. 혼자 뒤지는 것이 아니라 정해진 시간에 같이 보는 것입니다.</p></div></div>
+          <div class="help"><div><b>간편결제에 한도와 알림을 겁니다</b><p>사용 한도, 결제 알림, 일정 금액 이상은 보호자 승인. 부모의 폰과 카드에는 비밀번호나 생체인증을 걸어 둡니다.</p></div></div>
+          <div class="help"><div><b>휴대폰 소액결제 한도를 낮추거나 막습니다</b><p>부모 동의 없는 결제를 막는 기능을 씁니다.</p></div></div>
+          <div class="help"><div><b>내 카드 명세서와 계좌를 정기적으로 봅니다</b><p>실태조사에서 다른 사람 명의로 도박을 한 청소년은 35.1%였고, 그 가운데 62.5%가 부모 명의였습니다.</p></div></div>
+          <div class="help"><div><b>도박 광고와 유해 사이트를 차단합니다</b><p>보호자용 관리 앱으로 앱 사용 시간과 결제를 관리할 수 있습니다.</p></div></div>
+          <div class="help"><div><b>폰 사용 규칙은 미리 약속하고 한결같이</b><p>잘 지킨 날은 바로 칭찬합니다. 규칙 없이 갑자기 뺏는 것과는 다릅니다.</p></div></div>
+        </div>
+      </div>
+
+      <div class="sec gsec" id="g6">
+        <div class="no">6</div><h3>도움받을 곳</h3>
+        <div class="box">
+          <div class="help"><a class="t" href="tel:1336">1336</a><div><b>한국도박문제예방치유원</b><p>본인과 가족 모두 무료. 전화는 매일 오전 9시~밤 10시. 문자는 #1336, 카카오톡 상담도 같은 시간. 누리집 채팅은 평일 오전 9시~오후 6시. 밤에는 전화상담 예약을 남기면 아침에 전화가 옵니다.</p></div></div>
+          <div class="help"><a class="t" href="tel:1388">1388</a><div><b>청소년상담 1388</b><p>365일 24시간. 청소년과 보호자 모두 이용할 수 있고 문자와 카카오톡 상담도 됩니다. 도박 말고도 돈, 친구, 가족 문제를 함께 다룹니다.</p></div></div>
+          <div class="help"><a class="t" href="tel:1332">1332</a><div><b>금융감독원 불법사금융 신고</b><p>연결 뒤 3번. 평일 오전 9시~오후 6시(점심 12~1시 제외). 대리입금과 불법 독촉.</p></div></div>
+          <div class="help"><a class="t" href="tel:112">112</a><div><b>경찰</b><p>협박을 받고 있거나 급할 때. 학교폭력과 함께 얽힌 일은 117로도 신고할 수 있습니다.</p></div></div>
+          <div class="help"><a class="t" href="tel:18550112" style="font-size:15px">1855-0112</a><div><b>불법사행산업감시신고센터</b><p>사행산업통합감독위원회. 불법 도박 사이트 신고. 사이트 주소, 이용 내역, 입출금 계좌를 함께 내면 도움이 됩니다.</p></div></div>
+          <div class="help"><div><b>학교</b><p>담임이나 상담교사에게 알리면 학교전담경찰관, 치유원 상담과 이어 줍니다. 보호자 혼자 해결하려 하지 않는 것이 매뉴얼의 권고입니다.</p></div></div>
+        </div>
+      </div>
+
+      <div class="sec gsec" id="g7">
+        <div class="no">7</div><h3>숫자로 보는 청소년 도박</h3>
+        <div class="box">
+          <div class="stat"><b>4.0%</b><p>초등 4학년부터 고등학생까지 100명 중 4명이 도박을 해 본 적이 있습니다. 약 15만 7천 명으로 추산됩니다.</p></div>
+          <div class="stat"><b>12.5세</b><p>처음 해 본 나이의 평균입니다. 열 명 중 한 명 넘게(14.0%) 아홉 살 이전에 처음 해 봤습니다.</p></div>
+          <div class="stat"><b>35.8%</b><p>가장 많이 해 본 것은 온라인 카지노 게임입니다. 폰 하나로, 방 안에서 합니다.</p></div>
+          <div class="stat"><b>64.7%</b><p>최근까지 계속한 청소년이 돈을 마련한 방법 1위는 부모와 친척에게 받은 용돈입니다. 가족 카드를 썼다는 응답도 11.7%였습니다.</p></div>
+          <div class="stat"><b>54.0%</b><p>청소년 절반 이상이 도박 광고를 본 적이 있습니다. 배너·팝업, 문자, SNS 순입니다.</p></div>
+        </div>
+        <p class="src">돈을 마련한 방법은 최근 6개월에도 도박을 계속한 107명의 중복 응답입니다.</p>
+      </div>
+
+      <div class="sec gsec">
+        <h3 style="font-size:17px">출처</h3>
+        <p class="src">한국도박문제예방치유원 「청소년보호자 도박문제 대응 매뉴얼」(2025년 5월) · 같은 기관 「2025년 청소년 도박 실태조사」(전국 633개교 13,481명, 2025년 12월 29일 발표) · 치유원 누리집 상담 안내(2026년 12월 확인) · 금융감독원 불법사금융 신고 안내 · 대부업법(2025년 7월 22일 개정 시행). 원문을 풀어 옮겼으며 따옴표 안의 한 문장만 그대로 인용했습니다. <a href="https://www.kcgp.or.kr" target="_blank" rel="noopener">kcgp.or.kr</a></p>
+      </div>
+
+    </div>
+
+    <div class="acts">
+      <button class="btn pri" id="btnAgain">체험 처음부터 다시</button>
+      <a class="btn sec" href="index.html">학생용 «7일의 톡» 해 보기</a>
+      <button class="btn sec" id="btnShare">이 페이지 주소 복사</button>
+    </div>
+    <p class="foot">이 페이지의 이야기는 지어낸 것이고 사진은 AI로 재현한 것입니다. 가이드는 공공기관 자료를 옮긴 것으로, 전문 상담을 대신하지 않습니다. 걱정되는 일이 있으면 1336에 먼저 전화해 보세요.</p>
+  </div>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+
+/* ---------- 상태 ---------- */
+let P = '엄마';                      // 아이가 나를 부르는 말
+const S = { day:1, out:0, trust:0, picks:[], told:false };
+const ROOMS = {
+  son:{ name:'현우', av:'img/pm-son.jpg' },
+  tch:{ name:'박선영 선생님', av:'img/av-tch.jpg' },
+  dy:{ name:'도윤 엄마', letter:'도', color:'#a08c74' },
+  sms:{ name:'문자 메시지', letter:'문', color:'#6b8f71', sms:true },
+  loan:{ name:'모르는 번호', letter:'?', color:'#59636e' },
+};
+const R = {}; let seq = 0;
+for (const k in ROOMS) R[k] = { msgs:[], unread:0, last:0 };
+let cur = null, clock = '오후 10:52', fast = false, waitRoom = null, pending = null, sndOn = true, actx = null, gen = 0;
+function T(t){ clock = t; $('#clk').textContent = t; }
+const sleep = ms => wait(fast ? Math.min(ms, 70) : ms);
+
+/* ---------- 소리 ---------- */
+function beep(f = 880, d = .09, type = 'sine', vol = .12){
+  if (!sndOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = f; g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+  } catch (e) {}
+}
+function buzz(pt){ if (!sndOn) return; try { if (navigator.vibrate) navigator.vibrate(pt); } catch (e) {} }
+function chime(){ beep(1046, .09, 'triangle', .16); setTimeout(() => beep(1568, .16, 'triangle', .14), 95); buzz(70); }
+function pop(){ beep(660, .05, 'triangle', .07); }
+function thud(){ beep(160, .28, 'sawtooth', .09); setTimeout(() => beep(110, .3, 'sine', .14), 60); buzz([90, 50, 90]); }
+function setBig(v){ document.body.classList.toggle('big', v); $('#btnFont').innerHTML = '글자<br>' + (v ? '크게' : '보통'); $('#btnFont').setAttribute('aria-pressed', v); try { localStorage.setItem('tok7.big', v ? '1' : ''); } catch (e) {} if (cur) scrollEnd(); }
+$('#btnFont').onclick = () => setBig(!document.body.classList.contains('big'));
+$('#btnSnd').onclick = () => { sndOn = !sndOn; $('#btnSnd').innerHTML = '소리<br>' + (sndOn ? '켬' : '끔'); $('#btnSnd').setAttribute('aria-pressed', sndOn); };
+try { if (localStorage.getItem('tok7.big')) setBig(true); } catch (e) {}
+
+/* ---------- 위 줄 ---------- */
+const talkWord = () => S.trust <= -1 ? '닫힘' : S.trust >= 2 ? '열림' : '반쯤';
+function flash(id){ const c = $(id); c.classList.remove('fl'); void c.offsetWidth; c.classList.add('fl'); }
+function hud(){
+  $('#hDay').textContent = S.day > 7 ? '+' + S.day : S.day;
+  $('#hOut').innerHTML = S.out.toLocaleString('ko-KR') + '<small>원</small>';
+  $('#hOut').classList.toggle('bad', S.out > 0);
+  const w = talkWord(), el = $('#hTalk');
+  el.textContent = w; el.classList.toggle('bad', w === '닫힘'); el.classList.toggle('good', w === '열림');
+}
+function pay(n){ S.out += n; hud(); flash('#cOut'); thud(); }
+function trust(d){ const b = talkWord(); S.trust += d; hud(); if (b !== talkWord()) flash('#cTalk'); }
+
+/* ---------- 목록·방 ---------- */
+function avHTML(o, cls = ''){
+  return o.av ? `<span class="av ${cls}" style="background-image:url(${o.av})"></span>` : `<span class="av ${cls}" style="background:${o.color || '#b9c4cf'}">${esc(o.letter || '')}</span>`;
+}
+function preview(m){ return m.kind === 'photo' ? '사진' : m.text.replace(/\n/g, ' '); }
+function renderList(){
+  const ks = Object.keys(ROOMS).filter(k => R[k].msgs.length).sort((a, b) => R[b].last - R[a].last);
+  const tg = target();
+  $('#rooms').innerHTML = ks.map(k => {
+    const r = R[k], m = r.msgs[r.msgs.length - 1];
+    return `<button class="row${tg === k ? ' new' : ''}" data-k="${k}">${avHTML(ROOMS[k])}<span class="mid"><span class="nm">${esc(ROOMS[k].name)}</span><span class="pv">${esc(preview(m))}</span></span><span class="rt">${m.time}${r.unread ? `<span class="bdg">${r.unread}</span>` : (tg === k ? '<span class="bdg">답장</span>' : '')}</span></button>`;
+  }).join('') || '<p style="padding:18px;color:#6b757e;font-size:14px">아직 온 메시지가 없습니다.</p>';
+  const n = ks.reduce((a, k) => a + (k === cur ? 0 : R[k].unread), 0);
+  $('#backBdg').hidden = !n; $('#backBdg').textContent = n;
+}
+$('#rooms').onclick = e => { const b = e.target.closest('[data-k]'); if (b) openRoom(b.dataset.k); };
+function msgHTML(room, m, prev){
+  if (m.kind === 'sys') return `<div class="m sys"><span>${esc(m.text)}</span></div>`;
+  const body = m.kind === 'photo' ? `<img class="ph" src="img/${m.text}.jpg" alt="${esc(m.alt || '사진')}">` : `<div class="bb">${esc(m.text)}</div>`;
+  if (m.who === 'me') return `<div class="m me"><div class="bx"><div class="ln">${body}<span class="tm">${m.read ? '' : `<b class="rd" data-id="${m.id}">1</b>`}${m.time}</span></div></div></div>`;
+  const same = prev && prev.who === m.who && prev.kind !== 'sys';
+  return `<div class="m">${same ? '<span class="sp"></span>' : avHTML(ROOMS[room], 's')}<div class="bx">${same ? '' : `<div class="wh">${esc(m.who)}</div>`}<div class="ln">${body}<span class="tm">${m.time}</span></div></div></div>`;
+}
+function scrollEnd(){ const el = $('#msgs'); el.scrollTop = el.scrollHeight; }
+function target(){ return (waitRoom && waitRoom.room) || (pending && pending.room) || null; }
+function renderBottom(){
+  const b = $('#bottom');
+  if (pending && pending.room === cur) {
+    b.innerHTML = `<div class="chs"><div class="lb">${esc(pending.label)}</div>${pending.opts.map((o, i) => `<button data-i="${i}"${o.say === null ? ' class="act"' : ''}>${esc(o.t)}</button>`).join('')}</div>`;
+  } else {
+    const tg = target();
+    if (tg && tg !== cur) b.innerHTML = `<button class="fake go" data-go="${tg}">'${esc(ROOMS[tg].name)}' 채팅방을 확인하세요</button>`;
+    else b.innerHTML = `<div class="fake">${ROOMS[cur] && ROOMS[cur].sms ? '답장할 수 없는 번호입니다' : '화면을 누르면 대화가 빨리 넘어갑니다'}</div>`;
+  }
+  scrollEnd();
+}
+$('#bottom').onclick = e => {
+  const g = e.target.closest('button[data-go]'); if (g) return openRoom(g.dataset.go);
+  const b = e.target.closest('button[data-i]'); if (!b || !pending) return;
+  if (Date.now() - pending.at < 400) return;
+  const p = pending; pending = null; renderBottom(); renderList(); p.res(+b.dataset.i);
+};
+function openRoom(k){
+  cur = k; R[k].unread = 0;
+  if (waitRoom && waitRoom.room === k) { const w = waitRoom; waitRoom = null; w.res(); }
+  $('#vList').classList.remove('on'); $('#vRoom').classList.add('on');
+  $('#vRoom').classList.toggle('sms', !!ROOMS[k].sms);
+  $('#rTitle').textContent = ROOMS[k].name;
+  const ms = R[k].msgs;
+  $('#msgs').innerHTML = ms.map((m, i) => msgHTML(k, m, ms[i - 1])).join('');
+  const tg = target();
+  $('#btnBack').classList.toggle('pulse', !!tg && tg !== k);
+  hideBanner(); renderList(); renderBottom();
+  if (!(history.state && history.state.room)) { try { history.pushState({ room:1 }, ''); } catch (e) {} }
+}
+function showList(){ cur = null; $('#vRoom').classList.remove('on'); $('#vList').classList.add('on'); renderList(); }
+$('#btnBack').onclick = showList;
+window.addEventListener('popstate', () => { if ($('#game').classList.contains('on') && cur) showList(); });
+$('#msgs').onclick = () => { fast = true; };
+
+let bannerT = 0, bannerRoom = null;
+function banner(room, text){
+  bannerRoom = room;
+  $('#banner').innerHTML = `${avHTML(ROOMS[room], 's')}<span class="mid"><span class="nm">${esc(ROOMS[room].name)}</span><span class="tx">${esc(text)}</span></span>`;
+  $('#banner').classList.add('on');
+  clearTimeout(bannerT); bannerT = setTimeout(hideBanner, 3800);
+}
+function hideBanner(){ $('#banner').classList.remove('on'); }
+$('#banner').onclick = () => { if (bannerRoom) openRoom(bannerRoom); };
+
+/* ---------- 이야기 도구 ---------- */
+class Stop extends Error {}
+let mid = 0;
+async function say(room, who, text, o = {}){
+  const g = gen, r = R[room];
+  if (cur === room && who !== 'me' && o.kind !== 'sys') {
+    const t = document.createElement('div'); t.className = 'm typing';
+    t.innerHTML = `${avHTML(ROOMS[room], 's')}<div class="bx"><div class="bb"><i></i><i></i><i></i></div></div>`;
+    $('#msgs').appendChild(t); scrollEnd();
+    await sleep(o.d ?? Math.min(1500, 480 + text.length * 30));
+    t.remove();
+  } else await sleep(o.d ?? (who === 'me' ? 250 : 550));
+  if (g !== gen) throw new Stop();
+  const m = { who, text, kind: o.kind || 'text', time: clock, alt: o.alt, id: ++mid, read: false };
+  if (who === 'me' && !o.unread) setTimeout(() => { m.read = true; const e = document.querySelector(`.rd[data-id="${m.id}"]`); if (e) e.remove(); }, 900 + Math.random() * 700);
+  const prev = r.msgs[r.msgs.length - 1];
+  r.msgs.push(m); r.last = ++seq;
+  if (cur === room) {
+    $('#msgs').insertAdjacentHTML('beforeend', msgHTML(room, m, prev)); scrollEnd();
+    if (who !== 'me' && o.kind !== 'sys') pop();
+  } else if (who !== 'me' && o.kind !== 'sys') { r.unread++; banner(room, preview(m)); chime(); }
+  renderList();
+  await sleep(who === 'me' ? 420 : 300);
+  if (g !== gen) throw new Stop();
+}
+const me = (room, text, o) => say(room, 'me', text, o);
+const sys = (room, text) => say(room, '', text, { kind:'sys', d:200 });
+function need(room){
+  if (cur === room) return Promise.resolve();
+  fast = false;
+  return new Promise(res => {
+    waitRoom = { room, res }; renderList();
+    if (cur) { renderBottom(); $('#btnBack').classList.add('pulse'); }
+  });
+}
+// 선택. opts: [{t:'단추 글', say:보낼 말(없으면 t, null이면 말 대신 행동), g:'g'|'b'|'n', why:'해설'}]
+async function choose(room, q, opts, label){
+  await need(room); fast = false;
+  const g = gen;
+  const i = await new Promise(res => { pending = { room, opts, res, label: label || '보낼 말 고르기', at: Date.now() }; renderBottom(); renderList(); });
+  if (g !== gen) throw new Stop();
+  const o = opts[i];
+  S.picks.push({ day:S.day, q, a:o.t, g:o.g || 'n', why:o.why || '' });
+  const line = o.say === undefined ? o.t : o.say;
+  if (line) await me(room, line, o.unread ? { unread:true } : undefined);
+  return i;
+}
+async function narr(text){
+  const g = gen;
+  fast = false;
+  await wait(cur ? 900 : 250);
+  if (g !== gen) throw new Stop();
+  await new Promise(res => {
+    const el = $('#narr'), at = Date.now();
+    el.innerHTML = `<div class="bx" role="dialog" aria-modal="true"><p>${esc(text)}</p><div class="ops"><button class="one" data-i="0">계속</button></div></div>`;
+    el.classList.add('on');
+    el.onclick = ev => {
+      const b = ev.target.closest('button[data-i]'); if (!b || Date.now() - at < 400) return;
+      el.classList.remove('on'); el.onclick = null; res();
+    };
+  });
+  if (g !== gen) throw new Stop();
+}
+function day(n, title, sub, time){
+  const g = gen;
+  S.day = n; T(time); hud(); fast = false; showList(); hideBanner();
+  return new Promise((res, rej) => {
+    const el = $('#dayc');
+    el.innerHTML = `<div class="n">${n > 7 ? n + '일 뒤' : 'DAY ' + n}</div><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div><div class="go">화면을 누르면 넘어갑니다</div>`;
+    el.classList.add('on');
+    const t = setTimeout(done, 4200);
+    function done(){ clearTimeout(t); el.onclick = null; el.classList.remove('on'); g === gen ? res() : rej(new Stop()); }
+    setTimeout(() => { el.onclick = done; }, 500);
+  });
+}
+
+/* ---------- 이야기 ---------- */
+async function story(){
+  let c; const hon = P === '엄마' ? '어머님' : '아버님';
+  const c_ = {};
+
+  /* DAY 1 */
+  await day(1, '기분 좋은 밤', '월요일 밤, 자려고 누웠을 때', '오후 10:52');
+  await narr('현우 방 문틈으로 불빛이 샌다.\n시험 기간도 아닌데 요즘 계속 늦게 잔다.\n\n폰이 울렸다. 방 안에 있는 현우다.');
+  await say('son', '현우', `${P} 아직 안 자?`);
+  await need('son');
+  await say('son', '현우', '내일 저녁에 치킨 내가 쏠게');
+  await say('son', '현우', '용돈 좀 남았음ㅋㅋ');
+  c = await choose('son', '용돈이 떨어질 때인데 아이가 한턱을 내겠다고 한다', [
+    { t:'우리 아들 다 컸네. 잘 먹을게', g:'n', why:'기분 좋게 넘어가기 쉬운 장면입니다. 용돈 주기와 맞지 않게 씀씀이가 갑자기 커지는 것은 가장 먼저 보이는 신호 가운데 하나입니다. 이날 현우는 처음 세 판을 내리 이겼습니다. 사이트가 그렇게 정해 둔 판이었습니다.' },
+    { t:'웬 돈이야? 용돈 준 지 2주 됐는데', g:'g', why:'돈이 어디서 났는지 가볍게 물었습니다. 이날 답을 듣지 못해도 괜찮습니다. 부모가 돈의 흐름을 보고 있다는 것을 아이가 아는 것만으로 다음 대화가 쉬워집니다.' },
+  ]);
+  c_.d1 = c;
+  if (c === 0) { await say('son', '현우', '양념 반 후라이드 반'); await say('son', '현우', '잔다'); }
+  else { await say('son', '현우', '모아 둔 거야'); await say('son', '현우', '왜 의심함ㅋㅋ'); await say('son', '현우', '잔다'); }
+  T('오전 1:40');
+  await narr('새벽에 물을 마시러 나왔을 때도 문틈의 불빛은 그대로였다.');
+
+  /* DAY 2 */
+  await day(2, '엎어 놓은 폰', '화요일 저녁', '오후 7:12');
+  await me('son', '밥 먹어라');
+  await me('son', 'p-dinner', { kind:'photo', alt:'차려 놓은 저녁상', d:500 });
+  await say('son', '현우', '이따가');
+  T('오후 7:40');
+  await narr('20분 뒤에야 나온 현우는 폰을 식탁에 엎어 놓고 밥을 먹었다.\n진동이 울릴 때마다 폰을 들고 화장실에 갔다. 세 번이었다.');
+  T('오후 9:05');
+  await say('dy', '도윤 엄마', `현우 ${P}, 늦게 죄송해요`);
+  await say('dy', '도윤 엄마', '우리 도윤이가 요즘 밤새 폰만 붙들고 있는데 현우는 괜찮아요?');
+  await need('dy');
+  await me('dy', '우리 애도 그래요. 사춘기라 그런가 봐요');
+  await say('dy', '도윤 엄마', '그렇죠? 저만 그런 게 아니네요');
+  c = await choose('son', '아이가 폰을 숨기고, 얼굴이 피곤해 보인다', [
+    { t:'폰 좀 그만 봐. 한 번만 더 그러면 압수야', g:'b', why:'폰을 뺏겠다는 말은 쓰는 시간을 줄이기보다 숨기게 만듭니다. 이날부터 현우는 알림을 끄고 화면 잠금 번호를 바꿨습니다.' },
+    { t:'요즘 무슨 일 있어? 얼굴이 피곤해 보여서', g:'g', why:'무엇을 하는지가 아니라 어떻게 지내는지를 물었습니다. 바로 답이 오지 않아도, 물어봐 준 사람이라는 기억이 남습니다. 나중에 털어놓을 상대를 고를 때 그 기억이 쓰입니다.' },
+    { t:'아무 말도 하지 않는다', say:null, g:'n', why:'잔소리로 들릴까 봐 지나갔습니다. 싸움은 없었지만, 폰을 숨기는 것과 생활 리듬이 바뀌는 것은 함께 나타날 때 눈여겨볼 신호입니다.' },
+  ]);
+  c_.d2 = c;
+  if (c === 0) { trust(-1); await say('son', '현우', '알았어'); await say('son', '현우', '안 본다고'); }
+  else if (c === 1) { trust(1); await say('son', '현우', '아냐'); await say('son', '현우', '그냥 좀 피곤해'); await say('son', '현우', '걱정 마'); }
+  else await narr('현우 방 문은 닫혀 있었다.\n노크하려다가 그만뒀다.');
+
+  /* DAY 3 */
+  await day(3, '교재비', '수요일 오후', '오후 4:20');
+  await say('sms', '한빛은행', `[Web발신]\n한빛은행 출금 300,000원\n받는 분 김현우\n메모 12월 학원비`);
+  await me('son', '학원비 30만 원 보냈다. 오늘 가서 꼭 내');
+  await need('son');
+  await say('son', '현우', '응');
+  T('오후 9:44');
+  await say('son', '현우', `${P}`);
+  await say('son', '현우', '교재비 3만 원만');
+  await say('son', '현우', '학원에서 새 문제집 사래. 내일까지');
+  c = await choose('son', '이번 달 들어 세 번째 돈 부탁이다', [
+    { t:'보냈다. 영수증 받아 와', g:'n', why:'금액이 작고 이유가 그럴듯하면 그냥 보내게 됩니다. 돈을 달라는 횟수가 늘고 그때마다 이유가 달라지는 것은 도박 문제에서 자주 보이는 신호입니다. 이 3만 원은 그날 밤 사이트로 들어갔습니다.' },
+    { t:'무슨 교재? 학원에 내가 직접 물어볼게', g:'g', why:'돈을 주기 전에 쓰임새를 확인했습니다. 아이를 의심해서가 아니라 큰돈이든 작은 돈이든 같은 방식으로 다룬다는 것을 보여 주는 일입니다. 현우는 말을 바꿨고, 그것도 하나의 정보입니다.' },
+    { t:'요즘 돈 얘기가 잦네. 혹시 곤란한 일 있어?', g:'g', why:'돈보다 사정을 먼저 물었습니다. 현우는 아니라고 했지만 이 질문을 기억합니다.' },
+  ]);
+  c_.d3 = c;
+  if (c === 0) { pay(30000); await say('sms', '한빛은행', '[Web발신]\n한빛은행 출금 30,000원\n받는 분 김현우'); await say('son', '현우', 'ㅇㅇ 고마워'); }
+  else if (c === 1) { await say('son', '현우', '아 됐어'); await say('son', '현우', '그냥 내 용돈으로 살게'); }
+  else { trust(1); await say('son', '현우', '...', { d:1400 }); await say('son', '현우', '아니야'); await say('son', '현우', '됐어 안 줘도 돼'); }
+
+  /* DAY 4 */
+  await day(4, '미납', '목요일 낮', '오후 1:32');
+  await narr('새벽 2시쯤 현우 방에서 진동 소리가 여러 번 났다.\n아침에 현우는 눈이 벌건 채로 밥도 안 먹고 나갔다.');
+  await say('sms', '한빛수학학원', '[Web발신]\n한빛수학학원입니다.\n김현우 학생 12월 수강료 300,000원이 아직 납부되지 않았습니다.\n이번 주 결석 2회');
+  await need('sms');
+  T('오후 1:50');
+  await say('tch', '박선영 선생님', `현우 ${hon}, 안녕하세요. 담임 박선영입니다`);
+  await need('tch');
+  await say('tch', '박선영 선생님', '현우가 이번 주 내내 수업 시간에 엎드려 있습니다');
+  await say('tch', '박선영 선생님', '어제는 친구와 돈 문제로 언성을 높이는 것도 봤습니다. 댁에서는 어떤지 여쭙니다');
+  await me('tch', '선생님, 저도 걱정하던 참입니다. 오늘 현우와 이야기해 보겠습니다');
+  await say('tch', '박선영 선생님', '네. 이야기 나눠 보시고 편하실 때 연락 주세요');
+  c = await choose('son', '학원비는 미납이고, 담임에게서도 연락이 왔다', [
+    { t:'학원비 어디다 썼어. 지금 당장 전화 받아', g:'b', unread:true, why:'화가 나는 것은 당연합니다. 다만 첫 마디가 추궁이면 아이는 사실 대신 가장 빨리 끝나는 대답을 고릅니다. 현우는 "친구 빌려줬다"고 했습니다. 거짓말이 하나 더 늘었습니다.' },
+    { t:'학원에서 연락 왔어. 혼내려는 게 아니야. 무슨 일인지 듣고 싶어', g:'g', why:'알고 있다는 사실과 혼내지 않겠다는 약속을 함께 전했습니다. 아이가 말문을 여는 데 가장 큰 걸림돌은 혼날 것이라는 예상입니다.' },
+    { t:'묻지 않고 학원비를 다시 낸다', say:null, g:'b', why:'당장의 문제는 사라졌습니다. 하지만 현우가 배운 것은 "돈이 비어도 조용히 메워진다"입니다. 부모가 뒷일을 말없이 처리해 주면 아이는 결과를 겪지 않고, 문제는 더 오래 갑니다.' },
+  ]);
+  c_.d4 = c;
+  if (c === 0) {
+    trust(-2);
+    await narr('전화는 받지 않았다. 메시지 옆의 1은 40분 동안 지워지지 않았다.');
+    T('오후 2:35');
+    { const last = R.son.msgs[R.son.msgs.length - 1]; last.read = true; if (cur === 'son') openRoom('son'); }
+    await say('son', '현우', '친구 빌려줬어');
+    await say('son', '현우', '다음 주에 받아서 낼게');
+    await narr('저녁에 집에 온 현우에게 폰을 내놓으라고 했다. 현우는 방문을 닫았다.\n문 너머로 큰소리가 오갔다.');
+  } else if (c === 1) {
+    const open = S.trust >= 1;
+    trust(2);
+    await say('son', '현우', '...', { d:1800 });
+    if (open) {
+      S.told = true;
+      await say('son', '현우', `${P} 나 사실`);
+      await say('son', '현우', '도박 사이트에 넣었어');
+      await say('son', '현우', '처음엔 땄는데 다 잃었고 학원비도 거기 넣었어');
+      await say('son', '현우', '빌린 돈도 있어', { d:1500 });
+      await me('son', '말해 줘서 고맙다. 집에서 얘기하자. 저녁 먹고');
+      await narr('저녁 식탁에서 현우는 고개를 들지 못했다.\n화가 치밀었지만 오늘은 끝까지 듣기만 하기로 했다.');
+    } else {
+      await say('son', '현우', '나중에 말할게');
+      await say('son', '현우', '지금은 말 못 해');
+      await me('son', '알았어. 기다릴게. 네 편인 거 알지');
+      await narr('그날 밤 현우는 방에서 나오지 않았다.\n그래도 문은 잠그지 않았다.');
+    }
+  } else {
+    pay(300000);
+    await say('sms', '한빛은행', '[Web발신]\n한빛은행 출금 300,000원\n받는 분 한빛수학학원');
+    await narr('현우에게는 묻지 않았다.\n묻는 순간 무언가 무너질 것 같았다.');
+  }
+
+  /* DAY 5 */
+  await day(5, '모르는 번호', '금요일 저녁', '오후 8:06');
+  await say('loan', '모르는 번호', '김현우 보호자 되시죠');
+  await need('loan');
+  await say('loan', '모르는 번호', '현우가 지난주에 5만 원 빌려 갔습니다');
+  await say('loan', '모르는 번호', '수고비랑 지각비 합쳐서 오늘까지 14만 원입니다');
+  await say('loan', '모르는 번호', '학생증 사진이랑 부모님 연락처 다 받아 놨고요');
+  await say('loan', '모르는 번호', '오늘 안 들어오면 학교하고 반 친구들한테 돌립니다');
+  await narr(S.told ? '어제 현우가 말한 그 사람이다.\n5만 원이 일주일 만에 14만 원이 되어 있다.' : '현우가 돈을 빌렸다는 말은 처음 듣는다.\n5만 원이 일주일 만에 14만 원이 되어 있다.');
+  T('오후 8:15');
+  await me('dy', '도윤 엄마, 혹시 대리입금이라고 들어 봤어요?');
+  await say('dy', '도윤 엄마', '그거 애들 사이에 돈다던데.. 현우가요?');
+  await need('dy');
+  await say('dy', '도윤 엄마', '그냥 얼른 갚아 주고 끝내요. 학교에 소문나면 애만 힘들어요');
+  c = await choose('loan', '모르는 사람이 아이의 빚 14만 원을 오늘까지 보내라고 한다', [
+    { t:'14만 원 보내면 끝나는 거죠? 애한테는 연락하지 마세요', g:'b', why:'소문이 무서워 가장 빠른 길을 골랐습니다. 불법 대리입금은 갚아도 끝나지 않을 수 있습니다. 돈이 나오는 집으로 보이면 수수료 명목이 새로 붙습니다. 등록하지 않은 업자와 맺은 이자 약정은 법으로 무효입니다.' },
+    { t:'답장하지 않는다. 화면을 저장하고 경찰에 신고한다', say:null, g:'g', why:'대꾸하지 않고 증거부터 남겼습니다. 법정 최고금리(연 20%)를 넘는 이자를 받는 것도, 학교에 알리겠다는 협박도 처벌 대상입니다. 신고는 빌린 아이가 아니라 빌려준 쪽을 겨눕니다.' },
+  ], '어떻게 할지 고르기');
+  c_.d5 = c;
+  if (c === 0) {
+    pay(140000);
+    await say('sms', '한빛은행', '[Web발신]\n한빛은행 출금 140,000원\n받는 분 박*호');
+    await say('loan', '모르는 번호', '확인했습니다');
+    T('오후 8:52');
+    await say('loan', '모르는 번호', '아 그런데 연장 수수료 6만 원이 빠졌네요');
+    await say('loan', '모르는 번호', '내일 낮 12시까지 부탁드립니다');
+  } else {
+    await narr('메시지를 전부 캡처해 두고 112에 신고했다.\n돈을 더 보내지 말고, 연락에 응하지 말고, 대화와 입금 내역은 지우지 말라는 안내를 받았다.\n월요일 아침에는 금융감독원 1332에도 신고하기로 했다.');
+    await say('loan', '모르는 번호', '읽고 답이 없으시네');
+    await say('loan', '모르는 번호', '내일 학교로 찾아갑니다');
+    await narr('더는 답하지 않았다. 담임 선생님께도 상황을 알렸다.\n이틀 뒤 그 번호는 조용해졌다.');
+  }
+  if (!S.told) {
+    T('오후 10:10');
+    await narr(c_.d4 === 0
+      ? '밤에 현우 방 문을 두드렸다. 모르는 번호 이야기를 꺼내자 현우는 한참 말이 없었다.\n\n"어차피 말하면 소리부터 지를 거잖아."\n\n그러고 나서야 조금씩 말했다. 도박 사이트, 학원비, 빌린 돈.'
+      : '밤에 현우 방 문을 두드렸다. 모르는 번호 이야기를 꺼내자 현우는 한참 말이 없다가 입을 열었다.\n\n도박 사이트. 처음엔 땄다는 것. 학원비. 빌린 돈.');
+    S.told = true;
+  }
+
+  /* DAY 6 */
+  await day(6, '이번 한 번만', '토요일 오전', '오전 11:03');
+  await say('son', '현우', `${P} 미안`);
+  await need('son');
+  await say('son', '현우', '나 진짜 이제 안 해');
+  await say('son', '현우', '근데 친구들한테 빌린 것도 있어서');
+  await say('son', '현우', '20만 원만 있으면 다 정리돼');
+  await say('son', '현우', '이번 한 번만 막아 줘. 진짜 마지막이야');
+  c = await choose('son', '아이가 20만 원으로 이번 한 번만 막아 달라고 한다', [
+    { t:'이번이 진짜 마지막이야. 보낸다', g:'b', why:'아이가 울면서 하는 부탁을 거절하기는 어렵습니다. 하지만 빚을 대신 갚아 주면 도박의 결과가 아이에게 닿지 않습니다. 한국도박문제예방치유원의 보호자 매뉴얼도 대신 갚아 주는 것이 문제를 이어지게 하는 요인이 될 수 있다고 적습니다.' },
+    { t:'돈은 안 보낼 거야. 대신 누구한테 얼마를 빚졌는지 같이 적어 보자', g:'g', why:'돈과 도움을 나눴습니다. 빚은 전부 적어서 한눈에 보고, 갚을 방법은 아이가 감당할 수 있는 만큼으로 같이 정합니다. 불법 대리입금처럼 갚을 의무가 없는 돈도 이때 가려집니다.' },
+    { t:'돈은 무슨 돈이야. 오늘부터 폰도 용돈도 없어', g:'b', why:'돈을 주지 않은 것은 옳았지만 그다음이 없었습니다. 치유원 매뉴얼은 훈계나 강압적인 조치만으로는 효과가 없다고 적습니다. 폰과 용돈을 끊어도 빚과 하고 싶은 마음은 그대로 남습니다. 벌과 함께 "같이 해결하자"는 말이 있어야 아이가 다음에도 부모에게 옵니다.' },
+  ]);
+  c_.d6 = c;
+  if (c === 0) { pay(200000); await say('sms', '한빛은행', '[Web발신]\n한빛은행 출금 200,000원\n받는 분 김현우'); await say('son', '현우', '고마워'); await say('son', '현우', '진짜 안 할게'); }
+  else if (c === 1) { trust(1); await say('son', '현우', '...', { d:1500 }); await say('son', '현우', '알았어'); await say('son', '현우', '적어서 나갈게'); }
+  else { trust(-2); await narr('답은 오지 않았다.\n현우의 폰은 그날 안방 서랍으로 들어갔다.'); }
+
+  /* DAY 7 이후 */
+  let id;
+  if (c_.d6 === 0) {
+    id = 'P2';
+    await day(30, '다시, 마지막', '한 달 뒤 수요일 밤', '오후 11:20');
+    await say('son', '현우', `${P}`);
+    await need('son');
+    await say('son', '현우', '진짜 마지막으로 10만 원만');
+    await say('son', '현우', '이번엔 진짜 급해');
+    await narr('지난번에도 마지막이라고 했다.\n통장에서 나간 돈을 더해 보다가 그만뒀다.');
+  } else if (c_.d6 === 2) {
+    id = 'P3';
+    await day(21, '닫힌 문', '3주 뒤 화요일', '오후 3:10');
+    await narr('폰은 아직 안방 서랍에 있다.\n현우는 말수가 줄었고 방문은 늘 닫혀 있다. 집은 조용해졌다.');
+    await say('tch', '박선영 선생님', `현우 ${hon}, 통화 가능하실까요`);
+    await need('tch');
+    await say('tch', '박선영 선생님', '현우가 친구 폰을 빌려서 사이트에 접속한 것을 오늘 알게 됐습니다');
+    await say('tch', '박선영 선생님', '친구들에게 빌린 돈도 더 늘어난 것 같습니다');
+  } else if (c_.d5 === 1) {
+    id = 'P1';
+    await day(7, '같이 간 날', '일요일 오후', '오후 2:10');
+    await narr('현우가 적어 온 종이에는 사이트에 넣은 돈, 친구 셋에게 빌린 돈, 모르는 번호에게 빌린 돈이 적혀 있었다.\n생각보다 많았다. 그래도 종이 한 장에 다 들어갔다.');
+    await me('tch', '선생님, 주말에 죄송합니다. 현우 일로 상의드릴 것이 있습니다');
+    await say('tch', '박선영 선생님', '말씀해 주셔서 감사합니다. 내일 상담 선생님과 함께 뵙겠습니다');
+    T('오후 4:30');
+    await say('son', '현우', '1336에 문자 보냈더니 답 옴');
+    await need('son');
+    await say('son', '현우', '상담 수요일 4시래');
+    await say('son', '현우', `${P}도 같이 가는 거지`);
+    await me('son', '같이 가');
+  } else {
+    id = 'P4';
+    await day(7, '방향을 바꾼 날', '일요일 오후', '오후 1:20');
+    await say('loan', '모르는 번호', '연장 수수료 6만 원 아직입니다');
+    await need('loan');
+    await say('loan', '모르는 번호', '오늘까지 안 들어오면 이자 다시 붙습니다');
+    await narr('14만 원을 보냈는데도 끝나지 않았다.\n이번에는 답장하지 않고 화면을 저장한 뒤 112에 신고했다.\n더 보내지 말고 대화는 지우지 말라는 안내를 받았다. 내일 아침에는 1332에도 신고하기로 했다.');
+    T('오후 3:40');
+    await say('son', '현우', '다 적었어');
+    await need('son');
+    await say('son', '현우', '생각보다 많아. 미안');
+    await me('son', '숨긴 것 없이 적어 줘서 고맙다. 수요일에 상담 같이 가자');
+    await say('son', '현우', '응');
+  }
+  await wait(900);
+  end(id);
+}
+
+/* ---------- 결말 ---------- */
+const ENDS = {
+  P1:{ t:'같이 간 부모', img:'pe-together', tone:'g',
+    d:'돈은 대신 갚지 않았다. 대신 빚을 종이 한 장에 같이 적었고, 불법 독촉은 신고했고, 상담 날짜를 잡았다.\n현우가 잃은 돈은 돌아오지 않았다. 그래도 이날부터 현우는 혼자 막지 않아도 됐다.\n\n끊는 일은 한 번에 끝나지 않는다. 다음에 흔들릴 때 현우가 누구에게 먼저 말할지는 이번 주에 정해졌다.' },
+  P4:{ t:'방향을 바꾼 부모', img:'pe-together', tone:'n',
+    d:'처음에는 돈으로 막으려 했다. 갚아도 끝나지 않는다는 것을 알고 나서 방향을 바꿨다.\n나간 돈은 아깝지만 늦지는 않았다. 빚을 같이 적고, 신고하고, 상담을 잡았다.\n\n처음부터 잘하는 부모는 드물다. 중요한 것은 두 번째 선택이었다.' },
+  P2:{ t:'대신 갚아 준 부모', img:'pe-pay', tone:'b',
+    d:'급한 불은 껐다. 독촉도 멈췄고 집도 조용해졌다.\n그런데 빚이 사라지자 그만둘 이유도 같이 사라졌다. 한 달 뒤 현우는 같은 말을 다시 했다.\n\n대신 갚아 준 돈은 아이에게 "잃어도 막아 줄 사람이 있다"는 뜻으로 읽힌다.' },
+  P3:{ t:'문이 닫힌 집의 부모', img:'pe-phone', tone:'b',
+    d:'돈은 주지 않았고 폰도 뺏었다. 틀린 선택은 아니었다.\n하지만 빚과 하고 싶은 마음은 그대로 남았고, 현우는 친구의 폰으로 옮겨 갔다. 부모가 아는 것은 전보다 줄었다.\n\n막는 것과 함께 "같이 해결하자"는 말이 있어야 아이가 다시 부모에게 온다.' },
+};
+const WEEK = [
+  [1, '문틈의 불빛. 치킨을 쏘겠다는 아이', '친구가 보낸 추천 코드로 만 원 충전. 처음 세 판은 무조건 이기게 정해 둔 판이었고, 만 원이 6만 원이 됐다'],
+  [2, '식탁에 엎어 놓은 폰. 진동이 울리면 화장실', '환전을 눌렀더니 "합계의 300%를 베팅해야 환전". 돈을 빼려고 더 걸었다'],
+  [3, '교재비 3만 원 부탁', '승률이 25%로 내려갔고 여섯 판 뒤에는 0%. 용돈을 다 잃었고, 통장에는 학원비 30만 원이 들어와 있었다'],
+  [4, '새벽의 진동. 학원비 미납 문자와 담임의 연락', '학원비를 충전했다. 새벽 2시까지 "본전 회복 이벤트". 다 잃고 대리입금으로 5만 원을 빌렸다'],
+  [5, '모르는 번호의 독촉', '지각비가 시간마다 붙었다. 학생증 사진과 부모 연락처는 빌릴 때 이미 넘어가 있었다'],
+  [6, '"이번 한 번만 막아 줘"', '친구들에게 빌린 돈, 업자의 독촉, 그리고 "복귀 보너스 50%" 문자'],
+];
+function end(id){
+  gen++;
+  const E = ENDS[id], gl = { g:['g', '도움이 된 말'], b:['b', '멀어지게 한 말'], n:['n', '지나친 순간'] };
+  const good = S.picks.filter(p => p.g === 'g').length;
+  $('#endTop').innerHTML = `
+    <div class="ehero" style="background-image:url(img/${E.img}.jpg)">
+      <span class="tag-ai">AI 재현 사진</span>
+      <div class="k">내가 닿은 결말</div>
+      <h2>${esc(E.t)}</h2>
+      <p>${esc(E.d)}</p>
+    </div>
+    <div class="nums">
+      <div><small>내 통장에서 나간 돈</small><b class="${S.out ? 'bad' : ''}">${won(S.out)}</b></div>
+      <div><small>아이의 말문</small><b class="${talkWord() === '열림' ? 'good' : talkWord() === '닫힘' ? 'bad' : ''}">${talkWord()}</b></div>
+      <div><small>도움이 된 선택</small><b>${good} / ${S.picks.length}</b></div>
+    </div>
+    <div class="sec"><h3>내가 한 말 돌아보기</h3>
+      <div class="box">${S.picks.map(p => `<div class="pick"><div class="q">${p.day > 7 ? p.day + '일 뒤' : 'DAY ' + p.day} · ${esc(p.q)}</div><div class="a"><span class="chip ${gl[p.g][0]}">${gl[p.g][1]}</span><span>${esc(p.a)}</span></div><div class="w">${esc(p.why)}</div></div>`).join('')}</div>
+    </div>
+    <div class="sec"><h3>같은 일주일, 두 개의 폰</h3>
+      <p class="sub">부모의 폰에 보인 것은 왼쪽이 전부였습니다. 그 시간 현우의 폰에서는 오른쪽 일이 있었습니다.</p>
+      <div class="tw">
+        <div class="hd"><span></span><span>부모가 본 것</span><span class="k">현우의 폰</span></div>
+        ${WEEK.map(w => `<div class="r"><b>D${w[0]}</b><span>${esc(w[1])}</span><span class="k">${esc(w[2])}</span></div>`).join('')}
+      </div>
+      <a class="go2" href="index.html">현우가 본 화면을 직접 해 보기 · 학생용 «7일의 톡»</a>
+    </div>`;
+  document.body.classList.remove('play', 'gonly');
+  $('#game').classList.remove('on'); $('#start').classList.remove('on'); $('#end').classList.add('on');
+  window.scrollTo(0, 0);
+  try { const a = JSON.parse(localStorage.getItem('tok7.pends') || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem('tok7.pends', JSON.stringify(a)); } } catch (e) {}
+}
+
+/* ---------- 시작·가이드만 보기 ---------- */
+function reset(){
+  gen++;
+  Object.assign(S, { day:1, out:0, trust:0, picks:[], told:false });
+  for (const k in R) Object.assign(R[k], { msgs:[], unread:0, last:0 });
+  seq = 0; cur = null; pending = null; waitRoom = null; fast = false;
+  $('#narr').classList.remove('on'); $('#dayc').classList.remove('on'); hideBanner();
+}
+function startGame(){
+  reset();
+  ROOMS.dy.name = '도윤 엄마';
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+  document.body.classList.add('play'); document.body.classList.remove('gonly');
+  $('#start').classList.remove('on'); $('#end').classList.remove('on'); $('#game').classList.add('on');
+  hud(); showList(); window.scrollTo(0, 0);
+  story().catch(e => { if (!(e instanceof Stop)) throw e; });
+}
+function showGuide(){
+  gen++;
+  document.body.classList.remove('play');
+  if (!$('#endTop').innerHTML) document.body.classList.add('gonly');
+  $('#start').classList.remove('on'); $('#game').classList.remove('on'); $('#end').classList.add('on');
+}
+$('#whoM').onclick = () => { P = '엄마'; $('#whoM').setAttribute('aria-pressed', true); $('#whoD').setAttribute('aria-pressed', false); };
+$('#whoD').onclick = () => { P = '아빠'; $('#whoD').setAttribute('aria-pressed', true); $('#whoM').setAttribute('aria-pressed', false); };
+$('#btnStart').onclick = startGame;
+$('#btnAgain').onclick = () => { $('#endTop').innerHTML = ''; $('#end').classList.remove('on'); $('#start').classList.add('on'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} window.scrollTo(0, 0); };
+$('#btnGuide').onclick = () => { showGuide(); };
+$('#btnShare').onclick = async () => {
+  const b = $('#btnShare'), u = location.href.replace(/#.*$/, '');
+  try { await navigator.clipboard.writeText(u); b.textContent = '주소를 복사했습니다'; }
+  catch (e) { b.textContent = u; }
+  setTimeout(() => { b.textContent = '이 페이지 주소 복사'; }, 2500);
+};
+if (/^#g(uide|\d)$/.test(location.hash)) { showGuide(); const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+window.addEventListener('hashchange', () => { if (/^#g(uide|\d)$/.test(location.hash) && !$('#end').classList.contains('on')) showGuide(); });
+
+/* 신호 목록: 표시한 개수만 센다(기기 밖으로 나가지 않음) */
+document.addEventListener('change', e => {
+  if (!e.target.matches('.chk input')) return;
+  const n = document.querySelectorAll('.chk input:checked').length, el = $('#chkN');
+  if (el) el.textContent = n ? `${n}개에 표시했습니다. ` + el.dataset.msg : '';
+});
+</script>
+</body>
+</html>
