@@ -654,6 +654,7 @@ details.fold .in{padding:0 16px 16px}
     <p class="col" id="colInfo"></p>
     <a class="tlink" href="teacher.html">선생님용 안내 · 반 결과 보기</a>
     <a class="tlink" href="parent.html" style="margin-top:0">학부모 편 · 같은 일주일을 부모의 폰으로</a>
+    <a class="tlink" href="math.html" style="margin-top:0">확률 실험실 · 조작이 없어도 잃는 이유</a>
   </div>
 </section>
 
@@ -2152,6 +2153,7 @@ async function end(id){
       <div class="sec"><h3>결말 모으기 ${col.length} / ${NE}</h3><div class="ends">${Object.keys(ENDS).map(k => col.includes(k) ? `<div><small>${ENDS[k].k}</small>${esc(ENDS[k].t)}</div>` : `<div class="no"><small>${ENDS[k].k}</small>아직 보지 못함</div>`).join('')}</div></div>
       <p class="src" id="clsSt"></p>
       <button class="btn pri" onclick="location.reload()">다른 선택으로 다시 하기</button>
+      <a class="btn sec" href="math.html" style="margin-top:8px;text-decoration:none">확률 실험실 · 조작이 없어도 잃는 이유</a>
       <a class="btn sec" href="parent.html" style="margin-top:8px;text-decoration:none">학부모 편 보기 · 같은 일주일을 부모의 폰으로</a>
       <p class="src" style="text-align:center">등장하는 사람·사이트·계좌는 모두 지어낸 것이며, 사진은 AI로 재현한 장면입니다.</p>
     </div>`;
