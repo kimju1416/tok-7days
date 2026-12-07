@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOP OX 서바이벌 — STOP 도박예방교육</title>
+<meta property="og:title" content="STOP OX 서바이벌">
+<meta property="og:description" content="반 전체가 일어나서 하는 OX 퀴즈 · 끝까지 살아남는 사람은 몇 명일까요">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.5}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 32px;border-bottom:1px solid var(--ink);font-weight:800;font-size:17px}
+.bar i{width:18px;height:18px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.bar a{margin-left:auto}
+.btn{font:inherit;font-size:16px;font-weight:700;height:52px;padding:0 24px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.inv{background:var(--ink);color:var(--bg)}
+.btn.inv:hover{background:var(--red);border-color:var(--red)}
+.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.btn.on{background:var(--ink);color:var(--bg)}
+main{max-width:1200px;margin:0 auto;padding:48px 32px 96px}
+.over{font-size:15px;font-weight:800;color:var(--red)}
+h1{font-size:64px;line-height:1.1;font-weight:900;letter-spacing:-.045em;margin:10px 0 14px}
+.lead{font-size:20px;color:var(--sub);max-width:680px}
+h2{font-size:15px;font-weight:800;border-top:2px solid var(--ink);padding-top:14px;margin:44px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.how{font-size:17px;padding-left:22px}
+.how li{margin:8px 0}
+.start{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.start .btn{height:64px;font-size:20px;padding:0 36px}
+.best{font-size:15px;color:var(--sub)}
+/* 문제 화면 */
+#play{display:none;min-height:calc(100vh - 56px);flex-direction:column;max-width:1320px;margin:0 auto;padding:28px 32px 32px}
+.top{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-weight:800}
+.top .no{font-size:30px;font-variant-numeric:tabular-nums}
+.top .no small{font-size:16px;color:var(--sub);margin-left:4px}
+.top .tag{font-size:15px;color:var(--sub)}
+.top .live{margin-left:auto;font-size:16px}
+.top .live b{font-size:30px;font-variant-numeric:tabular-nums;margin-left:6px}
+.qz{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+#qt{font-size:clamp(30px,5.2vw,68px);line-height:1.22;font-weight:800;letter-spacing:-.04em;max-width:1100px}
+#cd{font-size:clamp(72px,13vw,170px);font-weight:900;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;margin-top:20px;min-height:1em}
+#cd.end{color:var(--red)}
+#ans{display:none;margin-top:8px}
+#ans .mk{font-size:clamp(90px,16vw,210px);font-weight:900;line-height:.95;letter-spacing:-.06em}
+#ans .mk.x{color:var(--red)}
+#ans p{font-size:clamp(20px,2.6vw,34px);font-weight:600;line-height:1.4;max-width:1000px;margin-top:14px}
+#ans .me{font-size:clamp(18px,2vw,26px);font-weight:800;margin-top:14px}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ox button{font:inherit;height:clamp(76px,13vh,130px);font-size:clamp(44px,7vw,84px);font-weight:900;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}
+.ox button:hover,.ox button.pick{background:var(--ink);color:var(--bg)}
+.ox button:disabled{opacity:.35;cursor:default}
+.ctl{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.ctl label{font-size:15px;font-weight:700;margin-left:auto;display:flex;align-items:center;gap:8px}
+.ctl input{font:inherit;font-size:20px;font-weight:800;width:92px;height:52px;border:1px solid var(--ink);border-radius:2px;background:#fff;text-align:center}
+.hint{font-size:13px;color:var(--sub);margin-top:10px}
+/* 결과 */
+#end{display:none}
+.big{font-size:clamp(80px,14vw,180px);font-weight:900;letter-spacing:-.06em;line-height:1}
+.big small{font-size:.3em;letter-spacing:-.02em;margin-left:8px}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:16px;margin-top:8px}
+th{text-align:left;font-size:13px;color:var(--sub);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.m{font-weight:900;font-size:20px;white-space:nowrap}
+td.m.x{color:var(--red)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.help{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:8px}
+.help div{border-top:2px solid var(--ink);padding-top:12px}
+.help b{display:block;font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.help span{font-size:14px;color:var(--sub)}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+summary{cursor:pointer;padding:16px 0;font-weight:800;list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{padding:0 0 18px 20px;font-size:15px}
+details li{margin:6px 0}
+@media(max-width:640px){.bar{padding:14px 20px}main{padding:32px 20px 72px}h1{font-size:44px}#play{padding:18px 20px 24px}.help{grid-template-columns:1fr;gap:20px}.ctl label{margin-left:0;width:100%}td:nth-child(4){display:none}th:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><i></i>STOP 도박예방교육<a class="btn sm" href="archive.html#sGame">자료 모음</a></div>
+
+<main id="home">
+  <p class="over">S 살펴보기 · T 따져 보기 · O 멈추기 · P 함께하기</p>
+  <h1>STOP OX<br>서바이벌</h1>
+  <p class="lead">모두 일어섭니다. 맞으면 서 있고, 틀리면 앉습니다. 열 문제 뒤에 몇 명이 서 있을까요.</p>
+
+  <h2>문제 고르기</h2>
+  <div class="row" id="sets"></div>
+
+  <h2>하는 방법</h2>
+  <div class="row" id="modes">
+    <button class="btn sm on" data-m="class">반 전체가 함께 (큰 화면)</button>
+    <button class="btn sm" data-m="solo">혼자 풀기 (내 폰)</button>
+  </div>
+  <ol class="how" id="howClass">
+    <li>문제가 뜨면 열을 셉니다. 그 사이에 O는 창가 쪽, X는 복도 쪽으로 갑니다. 자리에서 팔로 표시해도 됩니다.</li>
+    <li>숫자가 0이 되면 움직일 수 없습니다. 정답이 열립니다.</li>
+    <li>틀린 사람은 앉습니다. 선생님이 서 있는 사람 수를 적으면 기록됩니다.</li>
+    <li>모두 앉으면 다 같이 일어나 이어 갑니다. 떨어뜨리는 것보다 끝까지 푸는 것이 목표입니다.</li>
+  </ol>
+  <ol class="how" id="howSolo" hidden>
+    <li>O나 X를 누르면 바로 정답이 열립니다.</li>
+    <li>틀려도 끝까지 풉니다. 연달아 맞힌 가장 긴 기록이 남습니다.</li>
+  </ol>
+  <div class="start"><button class="btn inv" id="go">시작</button><span class="best" id="best"></span></div>
+
+  <details>
+    <summary>수업에서 쓰는 법</summary>
+    <ul>
+      <li>차시 도입 5분(알고 있는 것 확인)이나 정리 5분(배운 것 확인)에 씁니다. 수업 주간 조회, 축제 무대, 학급 대항으로도 씁니다.</li>
+      <li>학년 묶음은 그 학년 표준 프로그램 2회분에서 냈습니다. «전체 섞기»는 스물네 문제에서 열 문제를 뽑습니다.</li>
+      <li>상품을 걸지 않습니다. 끝까지 서 있던 사람에게는 풀이를 한 번 더 말해 볼 기회를 줍니다.</li>
+      <li>자판: O, X로 고르고 스페이스로 정답 공개와 다음 문제.</li>
+    </ul>
+  </details>
+</main>
+
+<section id="play">
+  <div class="top"><span class="no"><span id="no">1</span><small id="of">/ 10</small></span><span class="tag" id="tg"></span><span class="live" id="live"></span></div>
+  <div class="qz">
+    <p id="qt"></p>
+    <div id="cd"></div>
+    <div id="ans"><div class="mk" id="mk"></div><p id="ex"></p><div class="me" id="me"></div></div>
+  </div>
+  <div class="ox"><button id="bo" aria-label="O">O</button><button id="bx" aria-label="X">X</button></div>
+  <div class="ctl">
+    <button class="btn inv" id="next">정답 공개</button>
+    <button class="btn" id="quit">그만하기</button>
+    <label id="lv">서 있는 사람 <input id="alive" type="number" min="0" inputmode="numeric" placeholder="명"></label>
+  </div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<main id="end">
+  <p class="over" id="eo"></p>
+  <div class="big" id="eb"></div>
+  <p class="lead" id="el" style="margin-top:14px"></p>
+  <h2>문제와 풀이</h2>
+  <table><thead><tr><th>번호</th><th>문제</th><th>정답</th><th>풀이</th><th id="th5"></th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="start"><button class="btn inv" id="again">한 번 더</button><button class="btn" id="homeb">처음으로</button></div>
+  <h2>혼자 해결하지 않아도 됩니다</h2>
+  <div class="help">
+    <div><b>1336</b><span>한국도박문제예방치유원 · 매일 오전 9시~밤 10시</span></div>
+    <div><b>1388</b><span>청소년상담 · 24시간</span></div>
+  </div>
+</main>
+
+<script>
+var Q=[
+ {g:1,e:'T',q:'확률 1%인 뽑기를 100번 하면 반드시 한 번은 나온다.',a:0,x:'100명이 100번씩 뽑으면 약 37명은 한 번도 못 뽑습니다.'},
+ {g:1,e:'T',q:'아흔아홉 번 꽝이었다면 백 번째에는 나올 확률이 높아진다.',a:0,x:'뽑기는 앞 결과를 기억하지 않습니다. 백 번째도 똑같이 1%입니다.'},
+ {g:1,e:'S',q:'참가비 없는 경품 추첨은 도박과 같은 구조다.',a:0,x:'건 것이 없으면 잃을 것도 없습니다. 추첨이라고 다 도박은 아닙니다.'},
+ {g:1,e:'S',q:'금액이 작아도 돈을 걸고 우연에 맡기면 도박과 같은 구조다.',a:1,x:'돈을 건다, 우연으로 정해진다, 얻거나 잃는다. 세 조건이 다 맞습니다.'},
+ {g:1,e:'O',q:'거절할 때는 까닭을 길게 설명할수록 좋다.',a:0,x:'길어지면 틈이 생깁니다. «나는 안 해»를 짧게 되풀이하는 쪽이 셉니다.'},
+ {g:1,e:'O',q:'도박을 권하는 말은 «너만 안 해»처럼 친구 사이를 건드릴 때가 많다.',a:1,x:'권하는 말은 도박의 재미보다 혼자 빠질까 봐 불안한 마음을 노립니다.'},
+ {g:1,e:'P',q:'친구가 도박 빚을 털어놓으면 내 돈을 빌려주는 것이 돕는 길이다.',a:0,x:'갚아 주면 다시 걸 돈이 생깁니다. 함께 어른에게 가는 것이 돕는 길입니다.'},
+ {g:2,e:'T',q:'건 돈의 90%를 돌려주는 게임에 1,000원씩 100판을 걸면 평균 1만 원을 잃는다.',a:1,x:'한 판에 평균 100원씩 사라집니다. 100판이면 1만 원입니다.'},
+ {g:2,e:'S',q:'도박 사이트가 주는 «가입 축하 포인트»는 조건 없는 공짜 돈이다.',a:0,x:'찾으려면 조건이 붙고, 3만 포인트는 평균 300판이면 사라집니다. 오래 하게 만드는 미끼입니다.'},
+ {g:2,e:'S',q:'«오늘 자정 마감, 선착순»은 따져 볼 시간을 주지 않으려는 말이다.',a:1,x:'서두르게 만들면 조건을 읽지 않고 누르게 됩니다.'},
+ {g:2,e:'O',q:'통장과 카드를 하루만 빌려주는 것은 법에 걸리지 않는다.',a:0,x:'하루라도 법으로 금지돼 있습니다. 그 계좌가 범죄에 쓰이면 빌려준 사람도 책임을 집니다.'},
+ {g:2,e:'T',q:'5만 원을 빌려 일주일 뒤 8만 원을 갚으면 한 주 이자가 60%다.',a:1,x:'3만 원 ÷ 5만 원 = 60%. 법이 정한 한도는 한 해에 20%입니다.'},
+ {g:2,e:'P',q:'이미 통장을 빌려줬다면 들키기 전에 혼자 조용히 해결하는 것이 좋다.',a:0,x:'바로 보호자와 선생님께 알리고, 대화와 입금 내역을 남겨 둡니다. 숨길수록 커집니다.'},
+ {g:2,e:'O',q:'«내 이름으로는 안 돼서 그래. 대신 보내 줘»는 들어줘도 괜찮은 부탁이다.',a:0,x:'까닭을 말하지 못하는 돈은 옮기지 않습니다. 보낸 기록에 내 이름이 남습니다.'},
+ {g:3,e:'T',q:'320명이 반반 게임을 다섯 번 하면 다섯 번 다 맞힌 사람이 평균 10명 나온다.',a:1,x:'회마다 절반이 남습니다. 320, 160, 80, 40, 20, 10.'},
+ {g:3,e:'T',q:'다섯 번을 연달아 맞힌 사람은 여섯 번째에도 맞힐 확률이 높다.',a:0,x:'여전히 2분의 1입니다. 방법이 있어서가 아니라 누군가는 그렇게 되기 때문입니다.'},
+ {g:3,e:'S',q:'수익 인증 사진이 있으면 정말로 돈을 땄다고 믿어도 된다.',a:0,x:'화면 사진은 쉽게 고칠 수 있고, 잃은 날은 올리지 않습니다.'},
+ {g:3,e:'S',q:'인증 글을 올리는 사람은 글로 얻는 것이 따로 있을 수 있다.',a:1,x:'쪽지로 끌어들여 가입시키면 추천 수수료를 받습니다.'},
+ {g:3,e:'P',q:'친구가 비밀로 해 달라고 하면 위험해 보여도 끝까지 비밀을 지켜야 한다.',a:0,x:'비밀보다 안전이 먼저입니다. «같이 선생님께 가 보자»가 친구를 지키는 말입니다.'},
+ {g:3,e:'P',q:'«그러게 왜 했어»라는 말은 친구가 정신을 차리는 데 도움이 된다.',a:0,x:'탓하는 말을 들으면 더 숨깁니다. «말해 줘서 고마워»가 먼저입니다.'},
+ {g:0,e:'T',q:'1,000원에서 시작해 질 때마다 두 배로 걸면, 열 번 연달아 졌을 때 건 돈이 모두 100만 원을 넘는다.',a:1,x:'1,023,000원입니다. 열한 번째에 이겨도 남는 돈은 1,000원입니다.'},
+ {g:0,e:'T',q:'1,000원을 걸고 주사위 6이 나오면 5,000원을 받는 게임은 오래 하면 이득이다.',a:0,x:'한 판에 평균 167원씩 잃습니다. 600판이면 10만 원입니다.'},
+ {g:0,e:'S',q:'기계가 «도박 광고가 아니다»라고 판별했다면 믿어도 된다.',a:0,x:'기계는 낱말을 봅니다. 낱말을 바꾼 새 광고는 놓칩니다. 마지막 판단은 사람이 합니다.'},
+ {g:0,e:'P',q:'1336은 도박 문제를 상담하는 전화이고, 가족도 상담할 수 있다.',a:1,x:'한국도박문제예방치유원입니다. 청소년 상담은 1388이 24시간 받습니다.'}
+];
+var SETS=[['전체 섞기 10문제',-1],['1학년',1],['2학년',2],['3학년',3],['스물네 문제 모두',9]];
+var EN={S:'S 살펴보기',T:'T 따져 보기',O:'O 멈추기',P:'P 함께하기'};
+var set=-1,mode='class',L=[],i=0,open=false,pick=null,tm=null,left=0,rec=[],streak=0,bestRun=0,right=0;
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+$('sets').innerHTML=SETS.map(function(s){return'<button class="btn sm'+(s[1]===set?' on':'')+'" data-s="'+s[1]+'">'+s[0]+'</button>'}).join('');
+$('sets').onclick=function(e){var b=e.target.closest('button');if(!b)return;set=+b.dataset.s;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)})};
+$('modes').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});$('howClass').hidden=mode!=='class';$('howSolo').hidden=mode!=='solo';showBest()};
+function showBest(){var b=0;try{b=+localStorage.getItem('stop-ox-best')||0}catch(e){}$('best').textContent=mode==='solo'&&b?'내 기록: 연달아 '+b+'문제':''}
+function view(v){$('home').style.display=v==='home'?'':'none';$('play').style.display=v==='play'?'flex':'none';$('end').style.display=v==='end'?'block':'none';scrollTo(0,0)}
+function start(){
+  var p=set===-1?shuffle(Q.slice()).slice(0,10):set===9?shuffle(Q.slice()):shuffle(Q.filter(function(x){return x.g===set||x.g===0})).slice(0,10);
+  L=p;i=0;rec=[];streak=0;bestRun=0;right=0;$('alive').value='';
+  $('lv').style.display=mode==='class'?'':'none';
+  $('hint').textContent=mode==='class'?'O, X 자판으로 고르고 스페이스로 넘깁니다. 서 있는 사람 수는 적지 않아도 됩니다.':'';
+  view('play');ask();
+}
+function ask(){
+  var x=L[i];open=false;pick=null;clearInterval(tm);
+  $('no').textContent=i+1;$('of').textContent='/ '+L.length;$('tg').textContent=EN[x.e];
+  $('qt').textContent=x.q;$('ans').style.display='none';$('cd').style.display='';$('cd').className='';
+  $('bo').className='';$('bx').className='';$('bo').disabled=$('bx').disabled=false;
+  $('next').textContent='정답 공개';$('next').style.display=mode==='solo'?'none':'';
+  $('live').innerHTML=mode==='solo'?'연달아 <b>'+streak+'</b>':(rec.length&&rec[rec.length-1].n!==''?'서 있는 사람 <b>'+rec[rec.length-1].n+'</b>':'');
+  if(mode==='class'){left=10;$('cd').textContent=left;tm=setInterval(function(){left--;$('cd').textContent=Math.max(left,0);if(left<=0){clearInterval(tm);$('cd').className='end';$('cd').textContent='멈춤';$('bo').disabled=$('bx').disabled=true}},1000)}
+  else $('cd').textContent='';
+}
+function choose(v){
+  if(open||$('bo').disabled)return;pick=v;$('bo').className=v===1?'pick':'';$('bx').className=v===0?'pick':'';
+  if(mode==='solo')reveal();
+}
+function reveal(){
+  var x=L[i];open=true;clearInterval(tm);$('cd').style.display='none';
+  $('mk').textContent=x.a?'O':'X';$('mk').className='mk'+(x.a?'':' x');$('ex').textContent=x.x;
+  var ok=pick===x.a;
+  if(mode==='solo'){if(ok){streak++;right++;bestRun=Math.max(bestRun,streak)}else streak=0;$('me').textContent=ok?'맞혔습니다. 연달아 '+streak+'문제':'틀렸습니다. 다시 1부터 셉니다.';$('live').innerHTML='연달아 <b>'+streak+'</b>'}
+  else $('me').textContent=pick===null?'':(ok?'화면에서 고른 답: 맞음':'화면에서 고른 답: 틀림');
+  $('ans').style.display='block';$('bo').disabled=$('bx').disabled=true;
+  $('next').style.display='';$('next').textContent=i===L.length-1?'결과 보기':'다음 문제';
+  if(mode==='class')$('alive').focus();
+}
+function next(){
+  if(!open){reveal();return}
+  rec.push({q:L[i],n:mode==='class'?$('alive').value:'',ok:pick===L[i].a});$('alive').value='';
+  if(i===L.length-1){finish();return}i++;ask();
+}
+function finish(){
+  clearInterval(tm);
+  if(mode==='solo'){
+    var b=0;try{b=+localStorage.getItem('stop-ox-best')||0;if(bestRun>b)localStorage.setItem('stop-ox-best',bestRun)}catch(e){}
+    $('eo').textContent='혼자 풀기 결과';$('eb').innerHTML=right+'<small>/ '+rec.length+'</small>';
+    $('el').textContent='연달아 가장 길게 맞힌 것은 '+bestRun+'문제입니다.'+(bestRun>b&&b?' 내 기록을 넘었습니다.':'')+' 틀린 문제의 풀이를 한 번 소리 내어 읽어 봅니다.';
+    $('th5').textContent='나';
+  }else{
+    var last='';rec.forEach(function(r){if(r.n!=='')last=r.n});
+    $('eo').textContent='반 전체 결과';
+    $('eb').innerHTML=last!==''?last+'<small>명이 끝까지 서 있었습니다</small>':rec.length+'<small>문제를 풀었습니다</small>';
+    $('el').textContent='가장 많이 앉은 문제가 우리 반이 가장 헷갈리는 내용입니다. 그 문제의 풀이를 다 같이 읽어 봅니다.';
+    $('th5').textContent='서 있는 사람';
+  }
+  $('tb').innerHTML=rec.map(function(r,k){return'<tr><td class="n">'+(k+1)+'</td><td>'+r.q.q+'</td><td class="m'+(r.q.a?'':' x')+'">'+(r.q.a?'O':'X')+'</td><td>'+r.q.x+'</td><td class="n">'+(mode==='solo'?(r.ok?'맞음':'틀림'):(r.n!==''?r.n+'명':''))+'</td></tr>'}).join('');
+  view('end');
+}
+$('go').onclick=start;$('again').onclick=start;$('homeb').onclick=function(){view('home');showBest()};
+$('quit').onclick=function(){clearInterval(tm);if(open)rec.push({q:L[i],n:mode==='class'?$('alive').value:'',ok:pick===L[i].a});if(rec.length)finish();else view('home')};
+$('bo').onclick=function(){choose(1)};$('bx').onclick=function(){choose(0)};$('next').onclick=next;
+addEventListener('keydown',function(e){
+  if($('play').style.display!=='flex')return;
+  if(e.target.tagName==='INPUT'){if(e.key==='Enter'){e.preventDefault();next()}return}
+  var k=e.key.toLowerCase();
+  if(k==='o'||k==='ㅐ')choose(1);else if(k==='x'||k==='ㅌ')choose(0);
+  else if(k===' '||k==='enter'){e.preventDefault();if(mode==='solo'&&!open)return;next()}
+});
+showBest();
+</script>
+</body>
+</html>

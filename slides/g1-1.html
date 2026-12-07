@@ -66,6 +66,15 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 .go{display:inline-flex;align-items:center;height:60px;padding:0 28px;background:var(--ink);color:var(--bg);font-size:26px;font-weight:700;text-decoration:none;border-radius:2px;margin-top:30px;align-self:flex-start}
 .go:hover{background:var(--red)}
 .foot{margin-top:auto;font-size:22px;color:var(--sub)}
+.hid{visibility:hidden}.hid.shown{visibility:visible}
+.nw{position:relative}.qm{position:absolute;left:0;top:0;font-size:230px;line-height:.95;font-weight:900;color:var(--line)}.qm small{display:block;font-size:26px;font-weight:700;color:var(--sub);margin-top:26px;letter-spacing:-.02em}.hid.shown+.qm{display:none}
+.ask{font-size:34px;font-weight:700;margin-bottom:22px}
+.vote .ab{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.vote .ab div{border-top:2px solid var(--ink);padding-top:18px;font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.03em;min-height:170px}
+.vote .ab b{display:block;font-size:70px;font-weight:900;line-height:1;margin-bottom:14px}
+.vote .hand{font-size:24px;color:var(--sub);margin-top:6px}
+.vote .ans{font-size:31px;line-height:1.4;font-weight:700;margin-top:22px;background:var(--soft);padding:20px 26px}
+.vote .ans em{font-style:normal;color:var(--red);font-weight:900;margin-right:12px}
 #bar{position:fixed;left:0;right:0;bottom:0;height:52px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:14px}
 #bar .t{font-weight:700;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar button,#bar a{font:inherit;font-weight:600;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:2px;height:34px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
@@ -73,7 +82,7 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 #bar #cnt{font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
 @media(max-width:640px){#bar .t,#bar .x{display:none}#bar{justify-content:center}}
 :fullscreen #bar{display:none}:fullscreen #fit{bottom:0}
-@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}}
+@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}.hid{visibility:visible!important}.qm{display:none!important}}
 </style>
 </head>
 <body>
@@ -87,9 +96,11 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 <section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><h2>«게임이니까 괜찮다»?</h2><div class="two"><div><h3>다른 점</h3><p>얻는 것이 게임 안에서만 쓰입니다. 나이 등급 같은 정해진 규칙 안에서 운영됩니다.</p></div><div><h3>닮은 점</h3><p>돈을 내고, 우연에 맡기고, 얻거나 잃습니다. 아이템을 돈으로 바꿔 거래하기 시작하면 경계가 흐려집니다.</p></div></div></section>
 <section class="s q"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">T 따져 보기</p><p class="big">확률 1% 뽑기를<br>100명이 100번씩 뽑습니다.<br>빈손은 몇 명일까요?</p><p class="sub">한 번에 1,000원. 예상을 활동지에 먼저 씁니다.</p></section>
 <section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">활동 2 · T</p><h2>뽑기 실험실</h2><ol><li>내 예상을 활동지에 쓰기</li><li>50번, 100번으로 실험하고 결과 옮겨 적기</li><li>2번: «100번이면 반드시 나온다»를 반박하기</li></ol><a class="go" href="../gacha.html" target="_blank" rel="noopener">뽑기 실험실 열기 →</a><div class="tm">20<small>분</small></div></section>
-<section class="s num"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">실험 결과</p><div class="n">37<small>명</small></div><p class="c">100번을 뽑아도 100명 가운데 약 37명은 얻지 못합니다. 그 사람들이 쓴 돈은 한 사람에 10만 원입니다.</p></section>
-<section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><h2>한 번도 못 뽑을 확률</h2><table><thead><tr><th>뽑는 횟수</th><th>쓴 돈</th><th>빈손일 확률</th></tr></thead><tbody><tr><td>50번</td><td>50,000원</td><td>약 61%</td></tr><tr><td>100번</td><td>100,000원</td><td>약 <em>37%</em></td></tr><tr><td>200번</td><td>200,000원</td><td>약 13%</td></tr></tbody></table><p class="foot">0.99를 뽑는 횟수만큼 곱한 값입니다.</p></section>
+<section class="s num"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">실험 결과</p><p class="ask">100명 가운데 빈손은 몇 명? 우리 반 예상과 견줍니다.</p><div class="nw"><div class="hid"><div class="n">37<small>명</small></div><p class="c">100번을 뽑아도 100명 가운데 약 37명은 얻지 못합니다. 그 사람들이 쓴 돈은 한 사람에 10만 원입니다.</p></div><div class="qm">?<small>예상을 말한 다음 화면을 누릅니다</small></div></div></section>
+<section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><h2>한 번도 못 뽑을 확률</h2><table><thead><tr><th>뽑는 횟수</th><th>쓴 돈</th><th>빈손일 확률</th></tr></thead><tbody><tr><td>50번</td><td class="hid" data-g="1">50,000원</td><td class="hid" data-g="1">약 61%</td></tr><tr><td>100번</td><td class="hid" data-g="2">100,000원</td><td class="hid" data-g="2">약 <em>37%</em></td></tr><tr><td>200번</td><td class="hid" data-g="3">200,000원</td><td class="hid" data-g="3">약 13%</td></tr></tbody></table><p class="foot">0.99를 뽑는 횟수만큼 곱한 값입니다.</p></section>
+<section class="s vote"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">예상 대결</p><h2>아흔아홉 번 꽝이었습니다.<br>백 번째 뽑기의 확률은?</h2><div class="ab"><div><b>A</b>이제 나올 때가 됐다.<br>확률이 올라갔다</div><div><b>B</b>똑같이 1%다</div></div><p class="hand">하나, 둘, 셋에 손을 듭니다. 몇 명씩인지 칠판에 적어 둡니다.</p><p class="ans hid"><em>B</em>뽑기는 앞에서 몇 번 꽝이었는지 기억하지 않습니다.</p></section>
 <section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><h2>왜 그럴까</h2><ul><li>뽑기는 <b>앞 결과를 기억하지 않습니다.</b></li><li>아흔아홉 번 꽝이었어도 백 번째 확률은 <b>똑같이 1%</b>입니다.</li><li>«이만큼 썼으니 이제 나올 때»는 느낌일 뿐입니다.</li></ul></section>
+<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">시간이 남으면 · 마무리 놀이</p><h2>STOP OX 서바이벌</h2><ol><li>모두 일어섭니다</li><li>맞으면 서 있고, 틀리면 앉습니다</li><li>끝까지 서 있는 사람은 몇 명일까요</li></ol><a class="go" href="../quiz.html" target="_blank" rel="noopener">OX 서바이벌 열기 →</a><div class="tm">5<small>분</small></div></section>
 <section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">돌아보기</p><h2>오늘 수업 돌아보기</h2><ul><li>뽑기와 도박의 닮은 점을 말할 수 있다. (S)</li><li>확률 1%가 «100번에 한 번 보장»이 아님을 설명할 수 있다. (T)</li><li><small>활동지 끝의 STOP 체크리스트에 표시합니다.</small></li></ul></section>
 <section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 1학년 1회</div><p class="k">P 함께하기</p><h2>혼자 해결하지 않아도 됩니다</h2><div class="help"><div><b>1336</b><span>한국도박문제예방치유원<br>매일 오전 9시~밤 10시</span></div><div><b>1388</b><span>청소년상담<br>24시간</span></div><div><b style="font-size:60px;line-height:1.55">선생님</b><span>담임, 상담 선생님<br>말하면 함께 길을 찾습니다</span></div></div><p class="foot">빨리 말할수록 쉽게 끝납니다.</p></section>
 </div></div>
@@ -99,18 +110,20 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 var S=[].slice.call(document.querySelectorAll('.s')),i=0,st=document.getElementById('stage'),fit=document.getElementById('fit'),cnt=document.getElementById('cnt');
 S.forEach(function(s,k){var p=document.createElement('div');p.className='pg';p.textContent=(k+1)+' / '+S.length;s.appendChild(p)});
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});cnt.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function step(){var s=S[i],h=s.querySelector('.hid:not(.shown)');if(!h)return false;var g=h.getAttribute('data-g');if(g){[].forEach.call(s.querySelectorAll('.hid[data-g="'+g+'"]'),function(x){x.classList.add('shown')})}else h.classList.add('shown');return true}
+function fwd(){if(!step())show(i+1)}
 function scale(){var k=Math.min(fit.clientWidth/1280,fit.clientHeight/720);st.style.transform='scale('+k+')'}
 addEventListener('resize',scale);document.addEventListener('fullscreenchange',function(){setTimeout(scale,60)});scale();
 addEventListener('keydown',function(e){var k=e.key;
- if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1)}
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();fwd()}
  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1)}
  else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
  else if(k==='f'||k==='F')full()});
 function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
-st.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=st.getBoundingClientRect();show(i+((e.clientX-r.left)<r.width*.3?-1:1))});
+st.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=st.getBoundingClientRect();if((e.clientX-r.left)<r.width*.3)show(i-1);else fwd()});
 var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){show(i+(d<0?1:-1));e.preventDefault()}});
-document.getElementById('bp').onclick=function(){show(i-1)};document.getElementById('bn').onclick=function(){show(i+1)};
+st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){if(d<0)fwd();else show(i-1);e.preventDefault()}});
+document.getElementById('bp').onclick=function(){show(i-1)};document.getElementById('bn').onclick=fwd;
 document.getElementById('bf').onclick=full;document.getElementById('bpr').onclick=function(){print()};
 show((parseInt(location.hash.slice(1),10)||1)-1);
 })();

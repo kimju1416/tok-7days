@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인증 글 뒤에는 — STOP 도박예방교육</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="올라오는 인증 글은 이긴 사람만 올린 글입니다. 320명의 반반 게임으로 직접 확인하는 수업용 체험 페이지.">
+<meta name="description" content="올라오는 인증 글은 이긴 사람만 올린 글입니다. 320명 가운데 한 명이 되어 직접 확인하는 수업용 체험 페이지.">
 <meta property="og:title" content="인증 글 뒤에는 — STOP 도박예방교육">
-<meta property="og:description" content="320명이 반반 게임을 다섯 번 하면 몇 명이 남을까요. 인증 글을 따져 보는 수업용 체험 페이지.">
+<meta property="og:description" content="320명 가운데 한 명이 되어 반반 게임을 다섯 번 합니다. 인증 글을 따져 보는 수업용 체험 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
@@ -31,8 +31,9 @@ main{padding-bottom:96px}
 .btn.inv{background:var(--ink);color:var(--bg)}
 .btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
 .btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn.lg{height:60px;font-size:19px;min-width:132px}
 .btn:disabled,.btn:disabled:hover{background:transparent;border-color:var(--line);color:var(--sub);cursor:default}
-.btn:focus-visible,.opt:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn:focus-visible,.opt:focus-visible,.pc:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 첫 화면 */
 .hero{padding:64px 0 0}
@@ -54,21 +55,35 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:24px}
 [hidden]{display:none!important}
 
-/* 꾸며 낸 게시판 글 */
+/* 꾸며 낸 게시판 글 — 조각마다 누를 수 있다 */
 .fake{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.hunt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:760px;margin-bottom:10px}
+.hunt b{font-size:32px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.hunt b small{font-size:15px;font-weight:800;letter-spacing:0;margin-left:6px}
 .post{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);max-width:760px}
 .post .t{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.35;padding:16px 0 6px}
-.post .m{font-size:13px;color:var(--sub);padding-bottom:14px;border-bottom:1px solid var(--line);display:flex;gap:4px 14px;flex-wrap:wrap}
-.post .b{padding:18px 0 22px;font-size:18px}
-.post .shot{margin-top:16px;background:var(--soft);padding:16px 18px;max-width:340px}
+.post .m{font-size:14px;color:var(--sub);padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;gap:4px 10px;flex-wrap:wrap}
+.post .b{padding:18px 0 22px;font-size:20px;line-height:2}
+.pc{cursor:pointer;padding:4px 3px;border-radius:2px;-webkit-tap-highlight-color:transparent}
+.pc:hover{background:var(--soft)}
+.post .pc.on,.post .pc.on:hover{background:var(--ink);color:var(--bg)}
+.post .pc.on span{color:var(--bg)}
+.post .shot{display:block;margin-top:14px;background:var(--soft);padding:14px 18px;max-width:340px;line-height:1.5}
 .post .shot span{display:block;font-size:12px;font-weight:700;color:var(--sub)}
 .post .shot b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.3}
+.tell{font-size:18px;font-weight:700;min-height:62px;margin-top:14px;max-width:760px}
+.finds{list-style:none;padding:0;border-top:2px solid var(--ink);margin-top:20px;max-width:760px}
+.finds li{display:grid;grid-template-columns:36px minmax(0,1fr);padding:14px 0 16px;border-bottom:1px solid var(--line);margin:0}
+.finds li i{font-style:normal;font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:4px}
+.finds li b{display:block;font-size:18px;font-weight:800}
+.finds li span{display:block;font-size:16px;color:var(--sub)}
+.wrapup{margin-top:36px;max-width:760px}
+.wrapup dl{border-top:2px solid var(--ink)}
+.wrapup dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.wrapup dt{font-weight:800}
+.wrapup dd{font-weight:700;color:var(--sub)}
 
-/* 묻고 고르기 */
-.qs{border-top:2px solid var(--ink);margin-top:40px}
-.q{padding:22px 0 24px;border-bottom:1px solid var(--line)}
-.q .qt{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.4;display:flex;gap:12px}
-.q .qt i{font-style:normal;flex:none;font-variant-numeric:tabular-nums;color:var(--sub)}
+/* 고르기 */
 .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .opt{font:inherit;font-size:15px;font-weight:700;min-height:48px;padding:8px 20px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .opt:hover{background:var(--soft)}
@@ -81,21 +96,31 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .ans strong.ok{color:var(--ok)}
 
 /* 320개의 점 */
-.guess{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:18px}
-.guess label{font-size:18px;font-weight:800}
-.guess input{font:inherit;font-size:20px;font-weight:800;width:104px;height:48px;padding:0 12px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.guess input:disabled{background:var(--soft);border-color:var(--line)}
-.guess span{font-size:16px;font-weight:700}
-.now{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-top:32px}
+.setup{border-top:2px solid var(--ink);max-width:640px}
+.setup .row{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.setup .row>i{font-style:normal;font-size:13px;font-weight:800;color:var(--sub);width:16px}
+.setup label,.setup .lb{font-size:18px;font-weight:800;flex:1 1 200px;min-width:0}
+.setup .lb small{display:block;font-size:14px;font-weight:600;color:var(--sub)}
+.setup input{font:inherit;font-size:20px;font-weight:800;width:96px;height:48px;padding:0 12px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.setup input:disabled{background:var(--soft);border-color:var(--line)}
+.setup .u{font-size:16px;font-weight:700}
+.now{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-top:28px}
 .now .big{font-size:96px;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .now .big small{font-size:22px;font-weight:800;letter-spacing:0;margin-left:4px}
 .now .lab{font-size:15px;font-weight:700;color:var(--sub)}
 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:7px;max-width:640px;margin-top:20px}
 .dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--ink);border:1px solid var(--ink);transition:background .35s,border-color .35s}
 .dots i.out{background:transparent;border-color:var(--line)}
-.dots.mini{grid-template-columns:repeat(auto-fill,28px);gap:10px;max-width:none}
+.dots i.me{outline:3px solid var(--red);outline-offset:2px}
+.dots.pick i{cursor:pointer}
+.dots.mini{grid-template-columns:repeat(auto-fill,28px);gap:12px;max-width:none}
 .dots.mini i{width:28px}
-.rounds{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:28px;max-width:640px}
+.mestat{margin-top:26px;max-width:640px}
+.mestat b{display:block;font-size:40px;font-weight:900;line-height:1.25;letter-spacing:-.03em}
+.mestat span{display:block;font-size:16px;color:var(--sub);min-height:28px}
+.coin{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.coin .ask{flex:1 1 100%;font-size:16px;font-weight:800}
+.rounds{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:32px;max-width:640px}
 .rounds div{padding:10px 0 12px 12px;border-right:1px solid var(--line);min-width:0}
 .rounds div:first-child{padding-left:0}
 .rounds div:last-child{border-right:0}
@@ -106,21 +131,42 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .calc{background:var(--soft);padding:16px 18px;margin-top:20px;max-width:640px;font-size:16px}
 .calc b{font-variant-numeric:tabular-nums}
 
-/* 글 목록과 큰 숫자 대비 */
-.list{border-top:2px solid var(--ink);margin-top:20px;list-style:none;padding:0;max-width:760px}
-.list li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+/* 게시판: 올라온 글과 올라오지 않은 글 */
+.twist{border-top:2px solid var(--ink);padding-top:18px;max-width:760px}
+.twist .tq{font-size:28px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.boards{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:48px;margin-top:32px;align-items:start}
+.boards h5{font-size:14px;font-weight:800;border-top:2px solid var(--ink);padding:10px 0}
+.boards .gh h5{border-top-color:var(--line);color:var(--sub)}
+.list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
 .list li i{font-style:normal;font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .list li b{font-size:17px;font-weight:700}
 .list li span{font-size:13px;color:var(--sub);white-space:nowrap}
+.list li.mine b{font-weight:900}
+.list li.mine span{color:var(--ink);font-weight:800}
+.ghost{list-style:none;padding:0;border-top:1px dashed var(--line)}
+.ghost li{padding:12px 0;border-bottom:1px dashed var(--line);margin:0;font-size:17px;font-weight:700;color:#B9B4A9}
+.ghost li.mine{color:var(--sub)}
+.gh p{font-size:16px;font-weight:800;margin-top:14px}
 .vs{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:40px}
 .vs div{padding:16px 24px 20px 0}
 .vs div+div{padding-left:24px;border-left:1px solid var(--line)}
 .vs dt{font-size:14px;font-weight:700;color:var(--sub)}
 .vs dd{font-size:120px;font-weight:900;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:8px}
 .vs dd small{font-size:22px;font-weight:800;letter-spacing:0;margin-left:4px}
-.vs .hid dd{color:var(--red)}
 .say{font-size:28px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin-top:28px}
-.rec{font-size:14px;color:var(--sub);margin-top:14px;font-variant-numeric:tabular-nums}
+
+/* 다시 해 보기 기록 */
+.ch{margin-top:56px;border-top:2px solid var(--ink);padding-top:16px}
+.ch .tq{font-size:24px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:16px;max-width:640px}
+.chs div{padding:10px 12px 12px 0;min-width:0}
+.chs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.chs dt{font-size:12px;font-weight:700;color:var(--sub)}
+.chs dd{font-size:36px;font-weight:900;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.chs dd small{font-size:14px;font-weight:800;letter-spacing:0;margin-left:3px}
+.chsay{font-size:18px;font-weight:800;margin-top:16px;min-height:31px}
+.rec{font-size:14px;color:var(--sub);margin-top:10px;font-variant-numeric:tabular-nums}
 
 /* 물을 것 셋 */
 .three{list-style:none;padding:0;border-top:2px solid var(--ink);counter-reset:t}
@@ -157,6 +203,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   section{grid-template-columns:140px minmax(0,1fr);column-gap:32px}
   h2::before{font-size:48px}
   .vs dd{font-size:88px}
+  .boards{column-gap:28px}
 }
 @media(max-width:760px){
   body{font-size:16px}
@@ -171,37 +218,46 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   h2 small{margin-top:0}
   h3{font-size:26px}
   .post .t{font-size:20px}
-  .post .b{font-size:16px}
-  .q .qt{font-size:19px}
+  .post .b{font-size:18px}
+  .tell{font-size:16px;min-height:82px}
+  .wrapup dl div{grid-template-columns:1fr}
   .opts .opt{flex:1 1 0;padding:8px 10px}
   .opts.col .opt{flex:1 1 100%}
   .now .big{font-size:72px}
   /* 폰에서는 16칸 × 20줄 */
   .dots{grid-template-columns:repeat(16,1fr);gap:5px}
-  .dots.mini{grid-template-columns:repeat(auto-fill,24px);gap:8px}
+  .dots i.me{outline-width:2px;outline-offset:1px}
+  .dots.mini{grid-template-columns:repeat(auto-fill,24px);gap:10px}
   .dots.mini i{width:24px}
+  .mestat b{font-size:28px}
+  .coin .btn.lg{flex:1 1 0;min-width:0}
   .rounds div{padding:8px 0 10px 6px}
   .rounds dd{font-size:19px}
   .rounds dt,.rounds small{font-size:11px}
   .act .btn{flex:1 1 100%}
-  .list li{grid-template-columns:28px minmax(0,1fr)}
-  .list li span{grid-column:2}
+  .twist .tq{font-size:22px}
+  .boards{grid-template-columns:1fr;row-gap:32px}
+  .list li{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}
+  .list li b{font-size:16px}
   .vs div{padding:14px 12px 16px 0}
   .vs div+div{padding-left:14px}
   .vs dd{font-size:60px}
   .vs dd small{font-size:16px}
   .say{font-size:22px}
+  .ch .tq{font-size:20px}
+  .chs dd{font-size:26px}
+  .chs dd small{font-size:12px}
   .three li{grid-template-columns:56px minmax(0,1fr)}
   .three li::before{font-size:28px}
   .three b{font-size:23px}
   .help{grid-template-columns:1fr;border-bottom:0}
   .help a,.help a+a{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}
   .help b{font-size:44px}
-  summary{grid-template-columns:1fr auto 24px;gap:10px}
+  summary{gap:10px}
   summary b{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.dots i{transition:none}}
-@media print{.bar,.act{display:none!important}h2{position:static}}
+@media print{.bar,.act,.coin{display:none!important}h2{position:static}}
 </style>
 </head>
 <body>
@@ -214,7 +270,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <div class="wrap">
     <p class="over"><span><i class="el">S</i>살펴보기</span><span><i class="el">T</i>따져 보기</span></p>
     <h1>인증 글 뒤에는</h1>
-    <p class="lead">돈을 땄다는 인증 글이 자주 보입니다. 그 글 뒤에 보이지 않는 사람이 몇 명인지 직접 세어 봅니다.</p>
+    <p class="lead">돈을 땄다는 글, 본 적 있습니까. 오늘은 그 글 뒤에 숨은 사람을 찾습니다. 그중 한 명은 나입니다.</p>
   </div>
 </header>
 
@@ -222,79 +278,130 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 
 <!-- 단계 1 -->
 <section id="s1">
-  <h2>인증 글 읽기<small>단계 1 / 5</small></h2>
-  <h3>이 글에서 확인할 수 있는 것은 무엇입니까</h3>
-  <p class="desc">아래 글을 읽고, 질문 셋에 답을 고릅니다. 고르면 풀이가 열립니다.</p>
+  <h2>수상한 곳 찾기<small>단계 1 / 5</small></h2>
+  <h3>이 글, 어디가 수상합니까</h3>
+  <p class="desc">글에서 수상한 곳을 직접 눌러 봅니다. 다섯 군데가 숨어 있습니다. 어디든 누를 수 있습니다.</p>
 
-  <p class="fake">수업용으로 꾸며 낸 글입니다. 실제 글이 아닙니다.</p>
-  <article class="post">
+  <div class="hunt">
+    <p class="fake" style="margin:0">수업용으로 꾸며 낸 글입니다. 실제 글이 아닙니다.</p>
+    <b aria-live="polite"><span id="huntN">0</span> / 5<small>찾음</small></b>
+  </div>
+  <article class="post" id="post">
     <p class="t">5만 원으로 3시간 만에 120만 원 인증</p>
-    <p class="m"><span>글쓴이 1</span><span>조회 2,481</span><span>댓글 37</span></p>
+    <p class="m"><span class="pc" role="button" tabindex="0" data-k="x1">글쓴이 1</span><span class="pc" role="button" tabindex="0" data-k="e">조회 2,481 · 댓글 37</span></p>
     <div class="b">
-      <p>어제 5만 원으로 시작해서 3시간 만에 120만 원. 인증 사진 올린다. 방법 궁금한 사람은 쪽지 줘. 자리 얼마 안 남았음.</p>
-      <div class="shot"><span>인증 사진 (꾸며 낸 화면)</span><b>1,200,000원</b><span>보유 금액</span></div>
+      <span class="pc" role="button" tabindex="0" data-k="x2">어제 5만 원으로 시작해서</span>
+      <span class="pc" role="button" tabindex="0" data-k="a">3시간 만에 120만 원.</span>
+      <span class="pc" role="button" tabindex="0" data-k="b">인증 사진 올린다.</span>
+      <span class="pc" role="button" tabindex="0" data-k="x3">방법 궁금한 사람은</span>
+      <span class="pc" role="button" tabindex="0" data-k="c">쪽지 줘.</span>
+      <span class="pc" role="button" tabindex="0" data-k="d">자리 얼마 안 남았음.</span>
+      <span class="pc shot" role="button" tabindex="0" data-k="b"><span>인증 사진 (꾸며 낸 화면)</span><b>1,200,000원</b><span>보유 금액</span></span>
     </div>
   </article>
+  <p class="tell" id="tell" aria-live="polite">수상하다 싶은 곳을 누릅니다.</p>
+  <ol class="finds" id="finds" hidden></ol>
+  <div class="act">
+    <button class="btn" id="btnSolve" type="button">풀이 보기</button>
+  </div>
 
-  <div class="qs" id="qs"></div>
-  <p class="note" id="q1done" hidden>«자리 얼마 안 남았음»은 따져 볼 시간을 빼앗는 말입니다. 서두르게 만들면 위의 세 가지를 물어볼 틈이 없어집니다.</p>
+  <div class="wrapup" id="wrapup" hidden>
+    <p class="say" style="margin:0 0 14px">이 글만 봐서는 아무것도 확인할 수 없습니다.</p>
+    <dl>
+      <div><dt>정말로 딴 돈입니까</dt><dd>확인할 수 없습니다</dd></div>
+      <div><dt>잃은 날은 며칠입니까</dt><dd>확인할 수 없습니다</dd></div>
+      <div><dt>글쓴이는 무엇을 얻습니까</dt><dd>짐작할 수 있습니다 — 추천 수수료</dd></div>
+    </dl>
+    <p class="note">그러면 이런 글은 왜 이렇게 많이 보일까요. 다음 단계에서 직접 들어가 봅니다.</p>
+  </div>
 </section>
 
 <!-- 단계 2 -->
 <section id="s2">
-  <h2>320명의 반반 게임<small>단계 2 / 5</small></h2>
-  <h3>320명이 반반 게임을 다섯 번 합니다</h3>
-  <p class="desc">점 하나가 한 사람입니다. 맞힐 확률은 누구나 1/2입니다. 한 번 틀리면 빠집니다. 방법은 없고, 모두 찍습니다.</p>
+  <h2>320명 가운데 한 명<small>단계 2 / 5</small></h2>
+  <h3>320명 가운데 한 명이 나입니다</h3>
+  <p class="desc">점 하나가 한 사람입니다. 동전을 던져 앞면인지 뒷면인지 맞히는 게임을 다섯 번 합니다. 한 번 틀리면 떨어집니다. 방법은 없습니다. 모두 찍습니다.</p>
 
-  <div class="guess">
-    <label for="guess">5회 뒤 몇 명이 남을까요?</label>
-    <input id="guess" type="number" inputmode="numeric" min="0" max="320" step="1" placeholder="예상" autocomplete="off">
-    <span>명</span>
+  <div class="setup">
+    <div class="row"><i>1</i><span class="lb" id="seatLb">내 자리를 고릅니다<small>아래 점 하나를 누릅니다.</small></span><button class="btn sm" id="btnSeat" type="button">아무 자리나</button></div>
+    <div class="row"><i>2</i><label for="guess">5회 뒤 몇 명이 남을까요?</label><input id="guess" type="number" inputmode="numeric" min="0" max="320" step="1" placeholder="예상" autocomplete="off"><span class="u">명</span></div>
   </div>
-  <p class="note" id="guessNote">예상을 적으면 진행할 수 있습니다.</p>
 
   <div class="now" aria-live="polite">
     <span class="big"><span id="nowN">320</span><small>명</small></span>
     <span class="lab" id="nowLab">시작 전 · 0 / 5회</span>
   </div>
-  <div class="dots" id="dots" role="img" aria-label="320명 가운데 320명이 남아 있습니다."></div>
+  <div class="dots pick" id="dots" role="img" aria-label="320명 가운데 320명이 남아 있습니다."></div>
+
+  <div class="mestat" aria-live="polite">
+    <b id="meB">나는 어디에 있습니까</b>
+    <span id="meS">점 하나를 눌러 내 자리를 고릅니다.</span>
+  </div>
+  <div class="coin" id="coin">
+    <p class="ask" id="coinAsk">1회 · 앞면일까요, 뒷면일까요</p>
+    <button class="btn inv lg" id="btnH" type="button" disabled>앞면</button>
+    <button class="btn inv lg" id="btnT" type="button" disabled>뒷면</button>
+    <button class="btn inv lg" id="btnWatch" type="button" hidden>다음 회 보기</button>
+  </div>
 
   <dl class="rounds" id="rounds"></dl>
-
-  <div class="act">
-    <button class="btn inv" id="btnRound" type="button" disabled>1회 진행</button>
-  </div>
 
   <div id="after5" hidden>
     <p class="say" id="cmp"></p>
     <p class="calc">다섯 번을 모두 맞힐 확률은 <b>1/2 × 1/2 × 1/2 × 1/2 × 1/2 = 1/32</b>입니다. <b>320 × 1/32 = 10명</b>. 아무도 방법을 몰라도 평균 10명은 다섯 번을 다 맞힙니다.</p>
+    <p class="note">이제 아래 단계 3으로 내려갑니다.</p>
   </div>
 </section>
 
 <!-- 단계 3 -->
 <section id="s3">
   <h2>글은 누가 올릴까<small>단계 3 / 5</small></h2>
-  <h3>남은 사람만 글을 올립니다</h3>
-  <p class="desc">빠진 사람은 글을 올리지 않습니다. 다섯 번을 다 맞힌 사람만 인증 글을 올린다면 게시판은 어떻게 보일까요.</p>
+  <h3>게임이 끝났습니다. 이제 게시판을 봅니다</h3>
+  <p class="desc" id="s3desc">단계 2에서 5회까지 진행하면 열립니다.</p>
 
-  <div class="act" style="margin-top:0">
-    <button class="btn inv" id="btnPosts" type="button" disabled>인증 글 보기</button>
+  <div class="twist" id="twist" hidden>
+    <p class="tq" id="twQ"></p>
+    <div class="opts" id="twOpts">
+      <button class="opt" type="button" data-v="post" aria-pressed="false">올린다</button>
+      <button class="opt" type="button" data-v="nopost" aria-pressed="false">안 올린다</button>
+    </div>
+    <p class="tell" id="twSay" aria-live="polite" style="min-height:0"></p>
   </div>
-  <p class="note" id="postsNote">단계 2에서 5회까지 진행하면 볼 수 있습니다.</p>
 
   <div id="board" hidden>
-    <p class="fake" style="margin-top:28px">수업용으로 꾸며 낸 글 제목입니다.</p>
-    <ol class="list" id="list"></ol>
+    <div class="boards">
+      <div>
+        <h5>게시판에 올라온 글 <span class="fake" style="margin-left:6px">수업용으로 꾸며 낸 제목</span></h5>
+        <ol class="list" id="list"></ol>
+      </div>
+      <div class="gh">
+        <h5>이 게시판에 없는 글</h5>
+        <ul class="ghost" id="ghost"></ul>
+        <p id="ghostN"></p>
+      </div>
+    </div>
     <dl class="vs">
       <div><dt>올라온 글</dt><dd><span id="vsUp">0</span><small>개</small></dd></div>
-      <div class="hid"><dt>글을 올리지 않은 사람</dt><dd><span id="vsHid">0</span><small>명</small></dd></div>
+      <div><dt>글을 올리지 않은 사람</dt><dd style="color:var(--red)"><span id="vsHid">0</span><small>명</small></dd></div>
     </dl>
     <p class="say">게시판만 보면 다들 이기는 것처럼 보입니다.</p>
-    <p class="desc" style="margin:8px 0 0">올라온 글을 쓴 사람도 방법을 아는 것이 아닙니다. 320명 가운데 남은 사람일 뿐입니다.</p>
-    <div class="act">
-      <button class="btn" id="btnAgain" type="button">320명으로 다시 해 보기</button>
+    <p class="desc" id="boardSay" style="margin:8px 0 0"></p>
+
+    <div class="ch">
+      <p class="tq">다섯 번 다 살아남을 때까지, 몇 번 다시 해야 할까요?</p>
+      <dl class="chs">
+        <div><dt>내 도전</dt><dd><span id="chN">0</span><small>번</small></dd></div>
+        <div><dt>다 살아남음</dt><dd><span id="chW">0</span><small>번</small></dd></div>
+        <div><dt>평균 몇 번에 한 번</dt><dd>32<small>번</small></dd></div>
+      </dl>
+      <p class="chsay" id="chSay" aria-live="polite"></p>
+      <div class="act" style="margin-top:12px">
+        <button class="btn inv" id="btnFast" type="button">빠르게 다시</button>
+        <button class="btn" id="btnAgain" type="button">직접 골라서 다시</button>
+      </div>
+      <p class="rec" id="rec"></p>
+      <p class="rec" id="rec2"></p>
     </div>
-    <p class="rec" id="rec"></p>
   </div>
 </section>
 
@@ -302,21 +409,17 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <section id="s4">
   <h2>여섯 번째는?<small>단계 4 / 5</small></h2>
   <h3>다섯 번을 모두 맞힌 사람이 여섯 번째에도 맞힐 확률은?</h3>
-  <p class="desc">하나를 고릅니다.</p>
+  <p class="desc">다섯 번이나 맞혔으니 뭔가 있어 보입니다. 하나를 고릅니다.</p>
 
-  <div class="qs" style="margin-top:0">
-    <div class="q">
-      <div class="opts col" id="q4opts" style="margin-top:0">
-        <button class="opt" type="button" data-v="hi" aria-pressed="false">1/2보다 높다</button>
-        <button class="opt" type="button" data-v="half" aria-pressed="false">1/2</button>
-        <button class="opt" type="button" data-v="lo" aria-pressed="false">1/2보다 낮다</button>
-      </div>
-      <div class="ans" id="q4ans" hidden aria-live="polite">
-        <p class="v" id="q4mine"></p>
-        <strong class="ok">답은 1/2입니다.</strong>
-        <p>앞 결과는 다음 결과에 영향을 주지 않습니다. 다섯 번을 맞혔다고 여섯 번째 확률이 오르지도, 내리지도 않습니다.</p>
-      </div>
-    </div>
+  <div class="opts col" id="q4opts" style="margin-top:0;max-width:520px">
+    <button class="opt" type="button" data-v="hi" aria-pressed="false">1/2보다 높다</button>
+    <button class="opt" type="button" data-v="half" aria-pressed="false">1/2</button>
+    <button class="opt" type="button" data-v="lo" aria-pressed="false">1/2보다 낮다</button>
+  </div>
+  <div class="ans" id="q4ans" hidden aria-live="polite">
+    <p class="v" id="q4mine"></p>
+    <strong class="ok">답은 1/2입니다.</strong>
+    <p>동전은 앞에서 무슨 일이 있었는지 기억하지 못합니다. 다섯 번을 맞혔다고 여섯 번째 확률이 오르지도, 내리지도 않습니다.</p>
   </div>
 
   <h4>직접 확인합니다</h4>
@@ -335,9 +438,9 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <section id="s5">
   <h2>정리<small>단계 5 / 5</small></h2>
   <h3>인증 글을 보면 물을 것 셋</h3>
-  <p class="desc">글에 답이 없으면, 그 글은 믿을 근거가 없는 글입니다.</p>
+  <p class="desc">다음에 이런 글을 보면 이 셋을 물어봅니다. 글에 답이 없으면 믿을 근거도 없습니다.</p>
   <ol class="three">
-    <li><div><b>잃은 사람은 어디 있나</b><span>글을 올리지 않은 사람이 훨씬 많습니다.</span></div></li>
+    <li><div><b>잃은 사람은 어디 있나</b><span>글을 올리지 않은 사람이 훨씬 많습니다. 방금 직접 봤습니다.</span></div></li>
     <li><div><b>이 글로 글쓴이가 얻는 것은</b><span>끌어들인 사람 수만큼 수수료를 받는 경우가 많습니다.</span></div></li>
     <li><div><b>왜 서두르라고 하나</b><span>따져 볼 시간을 주지 않으려는 말입니다.</span></div></li>
   </ol>
@@ -358,12 +461,12 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <div class="in">
       <p>3학년 창체 1회 «가짜 당첨 인증 가려내기»에서 씁니다. 짝이 되는 활동지는 <a href="ws/g3-1.html">ws/g3-1.html</a>입니다.</p>
       <ol>
-        <li>도입 5분: 큰 화면에 단계 1의 글을 띄우고, 질문 셋을 손을 들어 고릅니다.</li>
-        <li>활동 20분: 단계 2에서 예상을 먼저 적게 한 뒤 1회씩 진행합니다. 5회 뒤 단계 3의 글 목록과 숫자 대비를 보여 줍니다. «320명으로 다시 해 보기»로 두세 번 더 돌려 남는 수가 달라지는 것을 확인합니다.</li>
+        <li>도입 5분: 큰 화면에 단계 1의 글을 띄우고, 수상한 곳을 학생이 말하면 교사가 눌러 줍니다. 못 찾은 곳은 «풀이 보기»로 엽니다.</li>
+        <li>활동 20분: 단계 2에서 각자 자리와 예상을 정하고 앞면·뒷면을 고르며 5회까지 갑니다. 단계 3에서 «올린다 / 안 올린다»를 고른 뒤 게시판과 «없는 글»을 비교합니다. «빠르게 다시»로 다 살아남을 때까지 몇 번 걸리는지 세어 봅니다.</li>
         <li>따져 보기 10분: 단계 4의 질문에 각자 답을 정한 뒤 6회를 진행합니다. 활동지에 까닭을 한 문장으로 씁니다.</li>
         <li>정리 5분: 단계 5의 물을 것 셋을 함께 읽고, 도움 받는 곳을 안내합니다.</li>
       </ol>
-      <p class="note">학생 폰으로 각자 돌리면 모둠마다 남는 수가 달라 비교하기 좋습니다. 돈과 글은 모두 가상입니다.</p>
+      <p class="note">학생 폰으로 각자 하면 떨어진 회차와 남는 수가 서로 달라 비교하기 좋습니다. 살아남은 학생에게 «어떻게 골랐습니까»를 물으면 방법이 없다는 점이 드러납니다. 돈과 글은 모두 가상입니다.</p>
     </div>
   </details>
 
@@ -378,59 +481,82 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   var N = 320;                              // 처음 사람 수
   var AVG = [320, 160, 80, 40, 20, 10];     // 회차별 평균
   var $ = function(id){ return document.getElementById(id); };
+  var each = function(list, fn){ Array.prototype.forEach.call(list, fn); };
 
-  /* ---------- 단계 1: 질문 셋 ---------- */
-  var QS = [
-    { q:'정말로 딴 돈인가', a:'no', head:'확인할 수 없습니다.',
-      ex:'화면 사진은 쉽게 고칠 수 있습니다. 남의 것을 가져올 수도 있습니다.' },
-    { q:'잃은 날은 며칠인가', a:'no', head:'확인할 수 없습니다.',
-      ex:'딴 날만 올립니다. 잃은 날의 사진은 올라오지 않습니다.' },
-    { q:'글쓴이가 얻는 것은 무엇인가', a:'guess', head:'확인할 수는 없지만 짐작할 수 있습니다.',
-      ex:'쪽지로 끌어들여 가입시키면 추천 수수료를 받습니다. 글을 올리는 까닭이 따로 있습니다.' }
+  /* ---------- 단계 1: 수상한 곳 찾기 ---------- */
+  var CLUES = {
+    a:{ t:'3시간 만에 120만 원', ex:'딴 날만 올립니다. 잃은 날이 며칠인지는 어디에도 없습니다.' },
+    b:{ t:'인증 사진', ex:'화면 사진은 쉽게 고칠 수 있습니다. 남의 것을 가져올 수도 있습니다. 정말 딴 돈인지 확인할 길이 없습니다.' },
+    c:{ t:'쪽지 줘', ex:'쪽지로 끌어들여 가입시키면 글쓴이가 추천 수수료를 받습니다. 글을 올리는 까닭이 따로 있습니다.' },
+    d:{ t:'자리 얼마 안 남았음', ex:'따져 볼 시간을 빼앗는 말입니다. 서두르면 물어볼 틈이 없어집니다.' },
+    e:{ t:'조회 2,481 · 댓글 37', ex:'많이 봤다고 사실이 되지는 않습니다. 본 사람은 많아도 확인한 사람은 없습니다.' }
+  };
+  var ORDER = ['a','b','c','d','e'];
+  var MISS = [
+    '여기는 평범한 말입니다. 다른 곳을 눌러 봅니다.',
+    '여기는 아닙니다. 숫자와 재촉하는 말을 살펴봅니다.',
+    '이곳은 괜찮습니다. 글쓴이가 바라는 것이 드러난 곳을 찾아봅니다.'
   ];
-  var q1count = 0;
+  var found = {}, foundByMe = 0, missN = 0, solved = false;
 
-  function buildQs(){
-    var box = $('qs');
-    box.innerHTML = '';
-    q1count = 0;
-    $('q1done').hidden = true;
-    QS.forEach(function(item, i){
-      var d = document.createElement('div');
-      d.className = 'q';
-      d.innerHTML =
-        '<p class="qt"><i>' + (i + 1) + '</i><span>' + item.q + '</span></p>' +
-        '<div class="opts">' +
-          '<button class="opt" type="button" data-v="yes" aria-pressed="false">확인할 수 있다</button>' +
-          '<button class="opt" type="button" data-v="no" aria-pressed="false">확인할 수 없다</button>' +
-        '</div>' +
-        '<div class="ans" hidden aria-live="polite"><p class="v"></p><strong></strong><p></p></div>';
-      var btns = d.querySelectorAll('.opt');
-      var ans = d.querySelector('.ans');
-      Array.prototype.forEach.call(btns, function(b){
-        b.addEventListener('click', function(){
-          Array.prototype.forEach.call(btns, function(x){ x.disabled = true; });
-          b.setAttribute('aria-pressed', 'true');
-          ans.querySelector('.v').textContent = '내가 고른 답: ' + b.textContent;
-          ans.querySelector('strong').textContent = item.head;
-          ans.querySelectorAll('p')[1].textContent = item.ex;
-          ans.hidden = false;
-          q1count++;
-          if (q1count === QS.length) $('q1done').hidden = false;
-        });
-      });
-      box.appendChild(d);
+  function drawHunt(){
+    $('huntN').textContent = foundByMe;
+    each(document.querySelectorAll('#post .pc'), function(el){
+      var k = el.getAttribute('data-k');
+      el.className = el.className.replace(/\s*\bon\b/, '') + (found[k] ? ' on' : '');
     });
+    var h = '', n = 0;
+    ORDER.forEach(function(k){
+      if (!found[k]) return;
+      n++;
+      h += '<li><i>' + n + '</i><div><b>«' + CLUES[k].t + '»</b><span>' + CLUES[k].ex + '</span></div></li>';
+    });
+    $('finds').innerHTML = h;
+    $('finds').hidden = n === 0;
+    var all = n === ORDER.length;
+    $('wrapup').hidden = !all;
+    $('btnSolve').hidden = all;
+  }
+
+  function tapPiece(el){
+    if (solved) return;
+    var k = el.getAttribute('data-k');
+    if (CLUES[k]){
+      if (!found[k]){ found[k] = true; foundByMe++; }
+      var left = ORDER.length - foundByMe;
+      $('tell').textContent = '찾았습니다. ' + CLUES[k].ex + (left > 0 ? ' 아직 ' + left + '군데 남았습니다.' : ' 다섯 군데를 모두 찾았습니다.');
+      if (left === 0) solved = true;
+    } else {
+      $('tell').textContent = MISS[missN % MISS.length];
+      missN++;
+    }
+    drawHunt();
+  }
+
+  function solveAll(){
+    ORDER.forEach(function(k){ found[k] = true; });
+    solved = true;
+    $('tell').textContent = foundByMe + '군데를 직접 찾았습니다. 나머지는 아래 풀이에서 확인합니다.';
+    drawHunt();
+  }
+
+  function resetHunt(){
+    found = {}; foundByMe = 0; missN = 0; solved = false;
+    $('tell').textContent = '수상하다 싶은 곳을 누릅니다.';
+    drawHunt();
   }
 
   /* ---------- 단계 2~4: 320명 ---------- */
-  var alive = [];      // 사람마다 남아 있는지
-  var round = 0;       // 진행한 회차 (0~5)
-  var hist = [N];      // 회차별 남은 수
+  var alive = [];        // 사람마다 남아 있는지
+  var outRound = [];     // 떨어진 회차 (0이면 남아 있음)
+  var me = -1;           // 내 자리
+  var round = 0;         // 진행한 회차 (0~5)
+  var hist = [N];        // 회차별 남은 수
+  var lastSay = '';      // 방금 회차 결과 문장
+  var twist = '';        // 단계 3에서 고른 답: post / nopost
   var sixDone = false;
-  var q4 = '';         // 단계 4에서 고른 답
-  var records = [];    // 지금까지 5회 뒤 남은 수
-  var recorded = false;
+  var q4 = '';           // 단계 4에서 고른 답
+  var attempts = 0, wins = 0, log = [], records = [];
   var dotEls = [];
 
   function countAlive(){
@@ -438,6 +564,8 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     for (var i = 0; i < N; i++) if (alive[i]) c++;
     return c;
   }
+  function side(v){ return v === 'H' ? '앞면' : '뒷면'; }
+  function flip(){ return Math.random() < 0.5 ? 'H' : 'T'; }
 
   function buildDots(){
     var g = $('dots');
@@ -445,14 +573,25 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     dotEls = [];
     for (var i = 0; i < N; i++){
       var el = document.createElement('i');
+      el.setAttribute('data-i', i);
       g.appendChild(el);
       dotEls.push(el);
     }
+    g.addEventListener('click', function(e){
+      var t = e.target;
+      if (round !== 0 || !t.hasAttribute || !t.hasAttribute('data-i')) return;
+      me = Number(t.getAttribute('data-i'));
+      drawAll();
+    });
   }
 
   function drawDots(){
-    for (var i = 0; i < N; i++) dotEls[i].className = alive[i] ? '' : 'out';
-    $('dots').setAttribute('aria-label', '320명 가운데 ' + countAlive() + '명이 남아 있습니다.');
+    for (var i = 0; i < N; i++){
+      dotEls[i].className = (alive[i] ? '' : 'out') + (i === me ? ' me' : '');
+    }
+    $('dots').className = 'dots' + (round === 0 ? ' pick' : '');
+    $('dots').setAttribute('aria-label', '320명 가운데 ' + countAlive() + '명이 남아 있습니다.' +
+      (me >= 0 ? (alive[me] ? ' 나는 남아 있습니다.' : ' 나는 떨어졌습니다.') : ''));
   }
 
   function drawRounds(){
@@ -477,58 +616,94 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   function drawState(){
     var left = countAlive();
     var g = guessValue();
+    var ready = me >= 0 && g !== null;
+    var done = round >= 5;
+    var meIn = me >= 0 && alive[me];
+
     $('nowN').textContent = left;
     $('nowLab').textContent = (round === 0 ? '시작 전' : '남은 사람') + ' · ' + round + ' / 5회 · 평균으로는 ' + AVG[round] + '명';
 
-    // 예상 입력
+    // 준비: 자리와 예상
     $('guess').disabled = round > 0;
-    if (round === 0){
-      $('guessNote').textContent = g === null
-        ? ($('guess').value.trim() === '' ? '예상을 적으면 진행할 수 있습니다.' : '0에서 320 사이의 수를 적습니다.')
-        : '내 예상 ' + g + '명. 이제 1회씩 진행합니다.';
-    } else {
-      $('guessNote').textContent = '내 예상 ' + g + '명.';
-    }
+    $('btnSeat').disabled = round > 0;
+    $('seatLb').innerHTML = me < 0
+      ? '내 자리를 고릅니다<small>아래 점 하나를 누릅니다.</small>'
+      : '내 자리를 정했습니다<small>빨간 테두리가 나입니다.' + (round === 0 ? ' 다른 점을 누르면 바뀝니다.' : '') + '</small>';
 
-    // 진행 단추
-    var br = $('btnRound');
-    if (round >= 5){ br.disabled = true; br.textContent = '5회 끝'; }
-    else { br.disabled = g === null; br.textContent = (round + 1) + '회 진행'; }
+    // 나에게 일어난 일
+    var b, s;
+    if (me < 0){ b = '나는 어디에 있습니까'; s = '점 하나를 눌러 내 자리를 고릅니다.'; }
+    else if (round === 0){
+      b = '320명 가운데 한 명이 나입니다';
+      s = g === null ? '5회 뒤 몇 명이 남을지 예상을 적으면 시작합니다.' : '준비됐습니다. 앞면인지 뒷면인지 고릅니다.';
+    }
+    else if (meIn && done){ b = '나는 다섯 번을 다 맞혔습니다'; s = lastSay + ' 방법은 없었습니다. 찍었을 뿐입니다.'; }
+    else if (meIn){ b = '나는 살아남았습니다'; s = lastSay; }
+    else {
+      b = '나는 ' + outRound[me] + '회에서 떨어졌습니다';
+      s = lastSay + (done ? '' : ' 게임은 나 없이도 계속됩니다.');
+    }
+    $('meB').textContent = b;
+    $('meS').textContent = s;
+
+    // 동전 단추
+    var watch = round > 0 && !meIn;
+    $('coin').hidden = done;
+    $('btnH').hidden = watch; $('btnT').hidden = watch;
+    $('btnWatch').hidden = !watch;
+    $('btnH').disabled = !ready; $('btnT').disabled = !ready;
+    $('btnWatch').textContent = (round + 1) + '회 보기';
+    $('coinAsk').textContent = watch
+      ? (round + 1) + '회 · 남은 ' + left + '명이 다시 고릅니다'
+      : (round + 1) + '회 · 앞면일까요, 뒷면일까요';
 
     // 5회 뒤
-    var done = round >= 5;
     $('after5').hidden = !done;
     if (done){
       var diff = Math.abs(g - left);
-      $('cmp').textContent = '내 예상 ' + g + '명, 이번에 남은 사람 ' + left + '명, 평균 10명.' +
-        (diff === 0 ? ' 예상과 같습니다.' : ' 예상과 ' + diff + '명 차이입니다.');
+      $('cmp').textContent = '내 예상 ' + g + '명, 실제로 남은 사람 ' + left + '명.' +
+        (diff === 0 ? ' 정확히 맞혔습니다.' : diff <= 3 ? ' 거의 맞혔습니다.' : left < g ? ' 생각보다 훨씬 적게 남았습니다.' : ' 생각보다 많이 남았습니다.');
     }
-    $('btnPosts').disabled = !done || !$('board').hidden;
-    $('postsNote').hidden = done;
 
-    // 단계 4
-    var canSix = done && q4 !== '' && !sixDone;
-    $('btnSix').disabled = !canSix;
-    if (sixDone) $('sixNote').textContent = '6회까지 진행했습니다.';
-    else if (!done) $('sixNote').textContent = '단계 2에서 5회까지 진행하고, 위 질문에 답하면 6회를 진행할 수 있습니다.';
-    else if (q4 === '') $('sixNote').textContent = '위 질문에 답하면 6회를 진행할 수 있습니다. 다섯 번을 모두 맞힌 사람은 ' + hist[5] + '명입니다.';
-    else $('sixNote').textContent = '다섯 번을 모두 맞힌 사람은 ' + hist[5] + '명입니다.';
-    if (done && !sixDone) drawMini(null);
-    if (!done) { $('mini').innerHTML = ''; }
+    drawTwist();
+    drawSix();
   }
 
-  function playRound(){
-    if (round >= 5 || guessValue() === null) return;
+  function drawAll(){ drawDots(); drawRounds(); drawState(); drawChallenge(); }
+
+  /* 한 회 진행: 동전 하나를 던지고, 남은 사람 각자가 앞·뒤를 고른다 */
+  function step(myPick){
+    var coin = flip(), before = countAlive();
     for (var i = 0; i < N; i++){
-      if (alive[i] && Math.random() < 0.5) alive[i] = false;   // 각자 1/2 확률로 탈락
+      if (!alive[i]) continue;
+      var p = (i === me && myPick) ? myPick : flip();
+      if (p !== coin){ alive[i] = false; outRound[i] = round + 1; }
     }
     round++;
-    hist.push(countAlive());
-    if (round === 5 && !recorded){ records.push(hist[5]); recorded = true; }
-    drawDots(); drawRounds(); drawState(); drawRec();
+    var left = countAlive();
+    hist.push(left);
+    lastSay = '동전은 ' + side(coin) + '이었습니다.' +
+      (myPick ? ' 나는 ' + side(myPick) + '을 골랐습니다.' : '') +
+      ' 이번 회에 ' + (before - left) + '명이 떨어졌습니다.';
+    if (round === 5) finishRun();
   }
 
-  /* 단계 3: 남은 사람 수만큼 글 제목 */
+  function finishRun(){
+    var meIn = alive[me];
+    attempts++;
+    if (meIn) wins++;
+    log.push(meIn ? 0 : outRound[me]);
+    records.push(hist[5]);
+  }
+
+  function playRound(myPick){
+    if (round >= 5 || me < 0 || guessValue() === null) return;
+    if (!alive[me]) myPick = null;
+    step(myPick);
+    drawAll();
+  }
+
+  /* ---------- 단계 3: 올릴까, 말까 ---------- */
   var TITLES = [
     '5연속 적중 인증',
     '다섯 번 다 맞힘, 방법 공유',
@@ -542,110 +717,216 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     '다섯 번 다 맞히는 법 알려 줌'
   ];
 
-  function showPosts(){
-    if (round < 5) return;
-    var left = hist[5];
+  function drawTwist(){
+    var done = round >= 5;
+    $('s3desc').hidden = done;
+    $('twist').hidden = !done;
+    $('board').hidden = !(done && twist !== '');
+    if (!done) return;
+    var meIn = alive[me];
+    $('twQ').textContent = meIn
+      ? '나는 다섯 번을 다 맞혔습니다. 인증 글을 올리겠습니까?'
+      : '나는 ' + outRound[me] + '회에서 떨어졌습니다. 떨어진 나는 글을 올릴까요?';
+    each($('twOpts').querySelectorAll('.opt'), function(b){
+      b.disabled = twist !== '';
+      b.setAttribute('aria-pressed', twist === b.getAttribute('data-v') ? 'true' : 'false');
+    });
+    var others = N - hist[5] - (meIn ? 0 : 1);   // 나 말고 떨어진 사람
+    var t = '';
+    if (twist === 'nopost' && !meIn) t = '대부분 그렇습니다. 떨어졌다는 글은 자랑할 것이 없습니다. 나와 같이 떨어진 ' + others + '명도 올리지 않았습니다.';
+    if (twist === 'post' && !meIn) t = '올릴 수는 있습니다. 그런데 게시판을 보면 그런 글은 내 글 하나뿐입니다. 같이 떨어진 ' + others + '명은 올리지 않았습니다.';
+    if (twist === 'post' && meIn) t = '내 글이 맨 위에 올라갔습니다. 그런데 내가 잘해서 살아남았을까요?';
+    if (twist === 'nopost' && meIn) t = '나는 올리지 않았습니다. 그래도 나머지 ' + (hist[5] - 1) + '명은 올립니다.';
+    $('twSay').textContent = t;
+    if (twist !== '') drawBoard();
+  }
+
+  var ghostCache = null;   // 한 판 안에서는 같은 줄을 유지
+  function drawBoard(){
+    var meIn = alive[me], left = hist[5];
+    var rows = [], i;
+    if (meIn && twist === 'post') rows.push({ t:'5연속 적중 인증, 방법 있음', w:'글쓴이: 나', mine:true });
+    var start = attempts % TITLES.length, k = 0;
+    for (i = 0; i < left - (meIn ? 1 : 0); i++){
+      k++;
+      rows.push({ t:TITLES[(start + i) % TITLES.length], w:'글쓴이 ' + k });
+    }
+    if (!meIn && twist === 'post') rows.push({ t:outRound[me] + '회에서 떨어짐', w:'글쓴이: 나', mine:true });
+
     var list = $('list');
     list.innerHTML = '';
-    var start = Math.floor(Math.random() * TITLES.length);
-    for (var i = 0; i < left; i++){
+    rows.forEach(function(r, n){
       var li = document.createElement('li');
-      li.innerHTML = '<i>' + (i + 1) + '</i><b></b><span>글쓴이 ' + (i + 1) + '</span>';
-      li.querySelector('b').textContent = TITLES[(start + i) % TITLES.length];
+      if (r.mine) li.className = 'mine';
+      li.innerHTML = '<i>' + (n + 1) + '</i><b></b><span></span>';
+      li.querySelector('b').textContent = r.t;
+      li.querySelector('span').textContent = r.w;
       list.appendChild(li);
+    });
+    if (!rows.length){
+      list.innerHTML = '<li><i></i><b>이번에는 올라온 글이 없습니다.</b><span></span></li>';
     }
-    if (left === 0){
-      var e = document.createElement('li');
-      e.innerHTML = '<i></i><b>이번에는 올라온 글이 없습니다.</b>';
-      list.appendChild(e);
+
+    // 올라오지 않은 글: 실제로 떨어진 사람들의 회차에서 뽑는다
+    if (!ghostCache){
+      var pool = [];
+      for (i = 0; i < N; i++) if (!alive[i] && i !== me) pool.push(outRound[i]);
+      for (i = pool.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1)), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      ghostCache = pool.slice(0, 7);
     }
-    $('vsUp').textContent = left;
-    $('vsHid').textContent = N - left;
-    $('board').hidden = false;
-    $('btnPosts').disabled = true;
-    drawRec();
+    var gh = '';
+    if (!meIn && twist === 'nopost') gh += '<li class="mine">' + outRound[me] + '회에서 떨어짐 · 나</li>';
+    if (meIn && twist === 'nopost') gh += '<li class="mine">다섯 번 다 맞힘 · 나 (올리지 않음)</li>';
+    ghostCache.forEach(function(r){ gh += '<li>' + r + '회에서 떨어짐</li>'; });
+    $('ghost').innerHTML = gh;
+
+    var hidden = N - rows.length;
+    $('ghostN').textContent = '이런 글 ' + hidden + '개는 올라오지 않았습니다.';
+    $('vsUp').textContent = rows.length;
+    $('vsHid').textContent = hidden;
+    $('boardSay').textContent = meIn
+      ? '나도, 올라온 글의 글쓴이들도 방법을 아는 것이 아닙니다. 320명 가운데 남은 사람일 뿐입니다. 그런데 글만 읽는 사람에게는 방법이 있는 것처럼 보입니다.'
+      : '올라온 글의 글쓴이들도 나와 똑같이 찍었습니다. 320명 가운데 남은 사람일 뿐입니다.';
   }
 
-  function drawRec(){
-    $('rec').textContent = records.length
-      ? '지금까지 5회 뒤 남은 사람: ' + records.join('명, ') + '명 (' + records.length + '번 돌림, 평균은 10명)'
-      : '';
+  function drawChallenge(){
+    $('chN').textContent = attempts;
+    $('chW').textContent = wins;
+    var s = '';
+    if (attempts > 0){
+      var last = log[log.length - 1];
+      s = last === 0
+        ? attempts + '번째 도전에서 다섯 번을 다 맞혔습니다. 방법이 생긴 것은 아닙니다. ' + attempts + '번 찍었고 그중 ' + wins + '번이 남았을 뿐입니다.'
+        : attempts + '번째 도전: ' + last + '회에서 떨어졌습니다.';
+    }
+    $('chSay').textContent = s;
+    var shown = log.slice(-24).map(function(v){ return v === 0 ? '다 맞힘' : v + '회'; });
+    $('rec').textContent = attempts ? '내가 떨어진 회차: ' + (log.length > 24 ? '… ' : '') + shown.join(', ') : '';
+    $('rec2').textContent = attempts ? '5회 뒤 남은 사람: ' + (records.length > 24 ? '… ' : '') + records.slice(-24).join(', ') + '명 (평균은 10명)' : '';
   }
 
-  /* 단계 4: 남은 사람만 따로 보여 주고 6회 진행 */
-  function drawMini(outFlags){
-    var m = $('mini');
-    var left = hist[5] || 0;
+  /* ---------- 단계 4: 6회 ---------- */
+  function drawMini(outFlags, order){
     var h = '';
-    for (var i = 0; i < left; i++) h += '<i' + (outFlags && outFlags[i] ? ' class="out"' : '') + '></i>';
-    m.innerHTML = h;
+    for (var i = 0; i < order.length; i++){
+      h += '<i class="' + (outFlags && outFlags[i] ? 'out' : '') + (order[i] === me ? ' me' : '') + '"></i>';
+    }
+    $('mini').innerHTML = h;
+  }
+  function survivors(){
+    var a = [];
+    for (var i = 0; i < N; i++) if (alive[i]) a.push(i);
+    return a;
+  }
+
+  function drawSix(){
+    var done = round >= 5;
+    $('btnSix').disabled = !(done && q4 !== '' && !sixDone);
+    if (sixDone) $('sixNote').textContent = '6회까지 진행했습니다.';
+    else if (!done) $('sixNote').textContent = '단계 2에서 5회까지 진행하고, 위 질문에 답하면 6회를 진행할 수 있습니다.';
+    else $('sixNote').textContent = '다섯 번을 모두 맞힌 사람은 ' + hist[5] + '명입니다.' +
+      (alive[me] ? ' 빨간 테두리가 나입니다.' : ' 나는 여기에 없습니다.') +
+      (q4 === '' ? ' 위 질문에 답하면 6회를 진행할 수 있습니다.' : '');
+    if (!done){ $('mini').innerHTML = ''; }
+    else if (!sixDone) drawMini(null, survivors());
   }
 
   function playSix(){
     if (round < 5 || sixDone || q4 === '') return;
-    var left = hist[5];
-    var flags = [], out = 0;
-    for (var i = 0; i < left; i++){
+    var order = survivors(), flags = [], out = 0, meOut = null;
+    for (var i = 0; i < order.length; i++){
       var o = Math.random() < 0.5;
       flags.push(o);
       if (o) out++;
+      if (order[i] === me) meOut = o;
     }
     sixDone = true;
-    drawMini(flags);
+    drawMini(flags, order);
+    var left = order.length;
     $('mini').setAttribute('aria-label', left + '명 가운데 ' + out + '명이 여섯 번째에 틀렸습니다.');
     $('sixSay').textContent = left === 0
       ? '이번에는 다섯 번을 모두 맞힌 사람이 없습니다.'
-      : '다섯 번을 다 맞힌 ' + left + '명 가운데 ' + out + '명이 여섯 번째에 틀렸습니다. 남은 사람은 ' + (left - out) + '명입니다.';
+      : '다섯 번을 다 맞힌 ' + left + '명 가운데 ' + out + '명이 여섯 번째에 틀렸습니다.' +
+        (meOut === true ? ' 나도 그중 한 명입니다.' : meOut === false ? ' 나는 또 남았습니다. 그래도 일곱 번째 확률은 1/2입니다.' : '');
     $('after6').hidden = false;
-    drawState();
+    drawSix();
   }
 
   function pickQ4(btn){
     if (q4 !== '') return;
     q4 = btn.getAttribute('data-v');
-    var btns = $('q4opts').querySelectorAll('.opt');
-    Array.prototype.forEach.call(btns, function(x){ x.disabled = true; });
+    each($('q4opts').querySelectorAll('.opt'), function(x){ x.disabled = true; });
     btn.setAttribute('aria-pressed', 'true');
     $('q4mine').textContent = '내가 고른 답: ' + btn.textContent;
     $('q4ans').hidden = false;
-    drawState();
+    drawSix();
   }
 
-  /* 다시 하기 */
-  function resetSim(){
-    alive = [];
-    for (var i = 0; i < N; i++) alive.push(true);
-    round = 0; hist = [N]; sixDone = false; recorded = false; q4 = '';
-    $('board').hidden = true;
+  /* ---------- 다시 하기 ---------- */
+  function resetRun(){
+    alive = []; outRound = [];
+    for (var i = 0; i < N; i++){ alive.push(true); outRound.push(0); }
+    round = 0; hist = [N]; lastSay = ''; twist = ''; sixDone = false; ghostCache = null;
     $('after6').hidden = true;
-    $('q4ans').hidden = true;
-    Array.prototype.forEach.call($('q4opts').querySelectorAll('.opt'), function(x){
-      x.disabled = false; x.setAttribute('aria-pressed', 'false');
-    });
-    $('mini').innerHTML = '';
-    drawDots(); drawRounds(); drawState(); drawRec();
+  }
+
+  // 빠르게 다시: 같은 자리에서 다섯 번을 한꺼번에 찍는다
+  function fastRun(){
+    if (me < 0 || guessValue() === null) return;
+    resetRun();
+    for (var r = 0; r < 5; r++) step(alive[me] ? flip() : null);
+    twist = alive[me] ? 'post' : 'nopost';
+    drawAll();
   }
 
   function resetAll(){
     $('guess').value = '';
-    buildQs();
-    resetSim();
+    me = -1; q4 = ''; attempts = 0; wins = 0; log = []; records = [];
+    $('q4ans').hidden = true;
+    each($('q4opts').querySelectorAll('.opt'), function(x){ x.disabled = false; x.setAttribute('aria-pressed', 'false'); });
+    resetHunt();
+    resetRun();
+    drawAll();
     $('top').scrollIntoView();
   }
 
-  /* 시작 */
-  buildQs();
+  /* ---------- 시작 ---------- */
   buildDots();
+  each(document.querySelectorAll('#post .pc'), function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); tapPiece(el); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tapPiece(el); }
+    });
+  });
+  $('btnSolve').addEventListener('click', solveAll);
   $('guess').addEventListener('input', drawState);
-  $('btnRound').addEventListener('click', playRound);
-  $('btnPosts').addEventListener('click', showPosts);
+  $('btnSeat').addEventListener('click', function(){
+    if (round !== 0) return;
+    me = Math.floor(Math.random() * N);
+    drawAll();
+  });
+  $('btnH').addEventListener('click', function(){ playRound('H'); });
+  $('btnT').addEventListener('click', function(){ playRound('T'); });
+  $('btnWatch').addEventListener('click', function(){ playRound(null); });
+  each($('twOpts').querySelectorAll('.opt'), function(b){
+    b.addEventListener('click', function(){
+      if (round < 5 || twist !== '') return;
+      twist = b.getAttribute('data-v');
+      drawState();
+    });
+  });
+  $('btnFast').addEventListener('click', fastRun);
+  $('btnAgain').addEventListener('click', function(){ resetRun(); drawAll(); $('s2').scrollIntoView(); });
   $('btnSix').addEventListener('click', playSix);
-  $('btnAgain').addEventListener('click', function(){ resetSim(); $('s2').scrollIntoView(); });
   $('btnReset').addEventListener('click', resetAll);
-  Array.prototype.forEach.call($('q4opts').querySelectorAll('.opt'), function(b){
+  each($('q4opts').querySelectorAll('.opt'), function(b){
     b.addEventListener('click', function(){ pickQ4(b); });
   });
-  resetSim();
+  resetHunt();
+  resetRun();
+  drawAll();
 })();
 </script>
 </body>

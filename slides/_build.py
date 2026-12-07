@@ -65,6 +65,15 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 .go{display:inline-flex;align-items:center;height:60px;padding:0 28px;background:var(--ink);color:var(--bg);font-size:26px;font-weight:700;text-decoration:none;border-radius:2px;margin-top:30px;align-self:flex-start}
 .go:hover{background:var(--red)}
 .foot{margin-top:auto;font-size:22px;color:var(--sub)}
+.hid{visibility:hidden}.hid.shown{visibility:visible}
+.nw{position:relative}.qm{position:absolute;left:0;top:0;font-size:230px;line-height:.95;font-weight:900;color:var(--line)}.qm small{display:block;font-size:26px;font-weight:700;color:var(--sub);margin-top:26px;letter-spacing:-.02em}.hid.shown+.qm{display:none}
+.ask{font-size:34px;font-weight:700;margin-bottom:22px}
+.vote .ab{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.vote .ab div{border-top:2px solid var(--ink);padding-top:18px;font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.03em;min-height:170px}
+.vote .ab b{display:block;font-size:70px;font-weight:900;line-height:1;margin-bottom:14px}
+.vote .hand{font-size:24px;color:var(--sub);margin-top:6px}
+.vote .ans{font-size:31px;line-height:1.4;font-weight:700;margin-top:22px;background:var(--soft);padding:20px 26px}
+.vote .ans em{font-style:normal;color:var(--red);font-weight:900;margin-right:12px}
 #bar{position:fixed;left:0;right:0;bottom:0;height:52px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:14px}
 #bar .t{font-weight:700;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bar button,#bar a{font:inherit;font-weight:600;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:2px;height:34px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
@@ -72,7 +81,7 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 #bar #cnt{font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
 @media(max-width:640px){#bar .t,#bar .x{display:none}#bar{justify-content:center}}
 :fullscreen #bar{display:none}:fullscreen #fit{bottom:0}
-@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}}
+@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}.hid{visibility:visible!important}.qm{display:none!important}}
 '''
 
 JS = r'''
@@ -80,18 +89,20 @@ JS = r'''
 var S=[].slice.call(document.querySelectorAll('.s')),i=0,st=document.getElementById('stage'),fit=document.getElementById('fit'),cnt=document.getElementById('cnt');
 S.forEach(function(s,k){var p=document.createElement('div');p.className='pg';p.textContent=(k+1)+' / '+S.length;s.appendChild(p)});
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});cnt.textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function step(){var s=S[i],h=s.querySelector('.hid:not(.shown)');if(!h)return false;var g=h.getAttribute('data-g');if(g){[].forEach.call(s.querySelectorAll('.hid[data-g="'+g+'"]'),function(x){x.classList.add('shown')})}else h.classList.add('shown');return true}
+function fwd(){if(!step())show(i+1)}
 function scale(){var k=Math.min(fit.clientWidth/1280,fit.clientHeight/720);st.style.transform='scale('+k+')'}
 addEventListener('resize',scale);document.addEventListener('fullscreenchange',function(){setTimeout(scale,60)});scale();
 addEventListener('keydown',function(e){var k=e.key;
- if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(i+1)}
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();fwd()}
  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(i-1)}
  else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
  else if(k==='f'||k==='F')full()});
 function full(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
-st.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=st.getBoundingClientRect();show(i+((e.clientX-r.left)<r.width*.3?-1:1))});
+st.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=st.getBoundingClientRect();if((e.clientX-r.left)<r.width*.3)show(i-1);else fwd()});
 var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){show(i+(d<0?1:-1));e.preventDefault()}});
-document.getElementById('bp').onclick=function(){show(i-1)};document.getElementById('bn').onclick=function(){show(i+1)};
+st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){if(d<0)fwd();else show(i-1);e.preventDefault()}});
+document.getElementById('bp').onclick=function(){show(i-1)};document.getElementById('bn').onclick=fwd;
 document.getElementById('bf').onclick=full;document.getElementById('bpr').onclick=function(){print()};
 show((parseInt(location.hash.slice(1),10)||1)-1);
 })();
@@ -118,13 +129,26 @@ def pt(title, items, k=''):
     return sec('pt', '%s<h2>%s</h2><ul>%s</ul>' % ('<p class="k">%s</p>' % k if k else '', title, li))
 
 
-def num(n, unit, cap, k=''):
-    return sec('num', '%s<div class="n">%s<small>%s</small></div><p class="c">%s</p>' % ('<p class="k">%s</p>' % k if k else '', n, unit, cap))
+def num(n, unit, cap, k='', ask=''):
+    kk = '<p class="k">%s</p>' % k if k else ''
+    if ask:
+        return sec('num', '%s<p class="ask">%s</p><div class="nw"><div class="hid"><div class="n">%s<small>%s</small></div><p class="c">%s</p></div><div class="qm">?<small>예상을 말한 다음 화면을 누릅니다</small></div></div>' % (kk, ask, n, unit, cap))
+    return sec('num', '%s<div class="n">%s<small>%s</small></div><p class="c">%s</p>' % (kk, n, unit, cap))
 
 
-def tbl(title, head, rows, k='', foot=''):
+def vote(title, a, b, ans='', why='', k='예상 대결'):
+    tail = ('<p class="ans hid"><em>%s</em>%s</p>' % (ans, why)) if ans else '<p class="ans">답은 수업 끝에 다시 묻습니다.</p>'
+    return sec('vote', '<p class="k">%s</p><h2>%s</h2><div class="ab"><div><b>A</b>%s</div><div><b>B</b>%s</div></div><p class="hand">하나, 둘, 셋에 손을 듭니다. 몇 명씩인지 칠판에 적어 둡니다.</p>%s' % (k, title, a, b, tail))
+
+
+def tbl(title, head, rows, k='', foot='', rv=''):
     th = ''.join('<th>%s</th>' % h for h in head)
-    tr = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows)
+
+    def td(c, ri, ci):
+        if rv and ci > 0:
+            return '<td class="hid" data-g="%d">%s</td>' % (ri if rv == 'row' else ci, c)
+        return '<td>%s</td>' % c
+    tr = ''.join('<tr>%s</tr>' % ''.join(td(c, ri + 1, ci) for ci, c in enumerate(r)) for ri, r in enumerate(rows))
     return sec('tb', '%s<h2>%s</h2><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>%s'
                % ('<p class="k">%s</p>' % k if k else '', title, th, tr, '<p class="foot">%s</p>' % foot if foot else ''))
 
@@ -185,10 +209,12 @@ deck('g1-1', '1학년 1회', '게임 속 뽑기와 도박 구별하기', 'g1-1',
         ('닮은 점', '돈을 내고, 우연에 맡기고, 얻거나 잃습니다. 아이템을 돈으로 바꿔 거래하기 시작하면 경계가 흐려집니다.')),
     q('확률 1% 뽑기를<br>100명이 100번씩 뽑습니다.<br>빈손은 몇 명일까요?', '한 번에 1,000원. 예상을 활동지에 먼저 씁니다.', k='T 따져 보기'),
     act('활동 2 · T', '뽑기 실험실', ['내 예상을 활동지에 쓰기', '50번, 100번으로 실험하고 결과 옮겨 적기', '2번: «100번이면 반드시 나온다»를 반박하기'], 20, ('../gacha.html', '뽑기 실험실')),
-    num('37', '명', '100번을 뽑아도 100명 가운데 약 37명은 얻지 못합니다. 그 사람들이 쓴 돈은 한 사람에 10만 원입니다.', k='실험 결과'),
+    num('37', '명', '100번을 뽑아도 100명 가운데 약 37명은 얻지 못합니다. 그 사람들이 쓴 돈은 한 사람에 10만 원입니다.', k='실험 결과', ask='100명 가운데 빈손은 몇 명? 우리 반 예상과 견줍니다.'),
     tbl('한 번도 못 뽑을 확률', ['뽑는 횟수', '쓴 돈', '빈손일 확률'], [['50번', '50,000원', '약 61%'], ['100번', '100,000원', '약 <em>37%</em>'], ['200번', '200,000원', '약 13%']],
-        foot='0.99를 뽑는 횟수만큼 곱한 값입니다.'),
+        foot='0.99를 뽑는 횟수만큼 곱한 값입니다.', rv='row'),
+    vote('아흔아홉 번 꽝이었습니다.<br>백 번째 뽑기의 확률은?', '이제 나올 때가 됐다.<br>확률이 올라갔다', '똑같이 1%다', 'B', '뽑기는 앞에서 몇 번 꽝이었는지 기억하지 않습니다.'),
     pt('왜 그럴까', ['뽑기는 <b>앞 결과를 기억하지 않습니다.</b>', '아흔아홉 번 꽝이었어도 백 번째 확률은 <b>똑같이 1%</b>입니다.', '«이만큼 썼으니 이제 나올 때»는 느낌일 뿐입니다.']),
+    act('시간이 남으면 · 마무리 놀이', 'STOP OX 서바이벌', ['모두 일어섭니다', '맞으면 서 있고, 틀리면 앉습니다', '끝까지 서 있는 사람은 몇 명일까요'], 5, ('../quiz.html', 'OX 서바이벌')),
     look(['뽑기와 도박의 닮은 점을 말할 수 있다. (S)', '확률 1%가 «100번에 한 번 보장»이 아님을 설명할 수 있다. (T)']),
     helps(),
 ])
@@ -200,14 +226,16 @@ deck('g1-2', '1학년 2회', '권유하는 친구 거절하기', 'g1-2', [
     pt('오늘 할 일', ['<b>O 멈추기</b> 권하는 말이 노리는 마음 알아차리기', '<b>O 멈추기</b> 나의 거절 문장 만들고 말해 보기', '<b>P 함께하기</b> 힘든 친구와 함께 갈 곳 알기']),
     say('권하는 말 세 가지', [('«딱 한 판만 해 봐. 돈은 내가 대 줄게.»', ''), ('«너만 안 해. 우리 반 애들 다 해.»', ''), ('«안 할 거면 이제 같이 안 논다.»', '')], k='O 멈추기'),
     act('활동 1 · O', '권하는 말 뜯어보기', ['세 말이 각각 내 어떤 마음을 건드리는지 쓰기', '모둠에서 가장 흔들리는 말 하나 고르기'], 10),
-    tbl('이 말이 노리는 마음', ['친구의 말', '노리는 마음'], [['돈은 내가 대 줄게', '공짜니까 손해 볼 게 없다는 마음'], ['너만 안 해', '혼자만 빠질까 봐 불안한 마음'], ['같이 안 논다', '친구를 잃을까 두려운 마음']],
+    tbl('이 말이 노리는 마음', ['친구의 말', '노리는 마음'], [['돈은 내가 대 줄게', '공짜니까 손해 볼 게 없다는 마음'], ['너만 안 해', '혼자만 빠질까 봐 불안한 마음'], ['같이 안 논다', '친구를 잃을까 두려운 마음']], rv='row',
         foot='권하는 말은 도박의 재미가 아니라 <b>관계</b>를 건드립니다.'),
     REF3,
+    vote('어느 쪽이 더 잘 통할까요', '까닭을 길고 자세하게<br>설명한다', '짧은 말을<br>되풀이한다', 'B', '길게 말하면 틈이 생기고, 상대는 그 틈을 파고듭니다.'),
     two('짧게, 되풀이해서', ('길게 설명하면', '«그게 왜냐면… 엄마가… 나중에…» 틈이 생기고, 상대는 그 틈을 파고듭니다.'), ('짧게 되풀이하면', '«나는 안 해.» «그래도 안 해.» 같은 말을 되풀이하면 상대가 더 할 말이 없습니다.')),
-    act('활동 2 · O', '나의 거절 문장', ['말 하나를 골라 세 단계로 문장 쓰기', '거절 톡 연습장으로 연습하기', '짝과 역할을 바꿔 말해 보기. 눈을 보고 또렷하게'], 15, ('../refuse.html', '거절 톡 연습장')),
+    act('활동 2 · O', '나의 거절 문장', ['말 하나를 골라 세 단계로 문장 쓰기', '거절 톡 연습장에서 끈질긴 친구 물리치기. 몇 번 만에 물러날까요', '짝과 역할을 바꿔 말해 보기. 눈을 보고 또렷하게'], 15, ('../refuse.html', '거절 톡 연습장')),
     q('친구가 털어놓습니다.<br>«사실 벌써 돈을 좀 잃었어.»<br>뭐라고 할까요?', '', k='P 함께하기'),
     act('활동 3 · P', '혼자 두지 않기', ['친구에게 해 줄 한마디 쓰기', '함께 찾아갈 사람이나 기관 쓰기'], 10),
     two('도움이 되는 말', ('이렇게', '«말해 줘서 고마워. 혼자 갚으려고 하지 말고 나랑 같이 선생님께 가 보자.»'), ('이건 돕는 게 아닙니다', '«내가 빌려줄게.» 빚을 갚아 주면 다시 걸 돈이 생기고, 빌려준 사람도 묶입니다.')),
+    act('시간이 남으면 · 마무리 놀이', 'STOP OX 서바이벌', ['모두 일어섭니다', '맞으면 서 있고, 틀리면 앉습니다', '끝까지 서 있는 사람은 몇 명일까요'], 5, ('../quiz.html', 'OX 서바이벌')),
     look(['권하는 말이 노리는 마음을 알아차릴 수 있다. (O)', '나의 거절 문장을 세 단계로 말할 수 있다. (O)', '친구와 함께 도움을 청할 곳을 안다. (P)']),
     helps(),
 ])
@@ -218,6 +246,7 @@ deck('g2-1', '2학년 1회', '도박 사이트 가입 유인 따져 보기', 'g2
     cover('2학년 표준 프로그램 1회 · 알아보고 따져 보기', '도박 사이트<br>가입 유인 따져 보기', '공짜 포인트의 값은 얼마일까요', 'ST'),
     q('«가입만 하면 3만 포인트»<br>정말 공짜일까요?', '공짜로 주는 쪽은 무엇을 얻을지 생각해 봅니다.'),
     pt('오늘 할 일', ['<b>S 살펴보기</b> 광고가 쓰는 유인 장치 찾기', '<b>T 따져 보기</b> 손실 계산표로 «공짜 돈»의 값 구하기']),
+    vote('공짜 3만 포인트.<br>주는 쪽은 손해일까요', '손해다.<br>그냥 주는 돈이니까', '이득이다.<br>받은 사람이 더 쓰게 되니까', '', ''),
     box('광고 해부', '수업용으로 꾸며 낸 광고', AD, '<p class="sub">이 광고가 사람을 끌어들이려고 쓴 장치는 몇 가지일까요?</p>', k='S 살펴보기'),
     act('활동 1 · S', '광고 해부', ['장치마다 광고 속 문구 찾아 쓰기', '광고가 말하지 않는 것 쓰기', '선생님 화면의 AI 결과와 견주어 놓친 것 쓰기'], 15, (TTAK, '딱 한 판만')),
     tbl('유인 장치 넷', ['장치', '광고 속 문구', '말하지 않는 것'],
@@ -225,10 +254,12 @@ deck('g2-1', '2학년 1회', '도박 사이트 가입 유인 따져 보기', 'g2
          ['친구 끌어들이기', '추천하면 1만 포인트', '추천한 사람도 모집책이 됨'], ['믿게 하기', '환전 3분', '실제로는 찾지 못하게 막는 경우']]),
     q('건 돈의 90%만 돌려주는 게임.<br>1,000원씩 100판을 하면<br>얼마를 잃을까요?', '«평균적으로»라는 말에 주의합니다.', k='T 따져 보기'),
     act('활동 2 · T', '손실 계산표', ['10판, 100판, 500판의 건 돈 합계 쓰기', '평균적으로 돌려받는 돈과 손실 쓰기', '1번: 3만 포인트는 몇 판 만에 사라질까'], 15),
-    tbl('손실 계산표', ['판 수', '건 돈 합계', '돌려받는 돈', '평균 손실'], [['10판', '10,000원', '9,000원', '1,000원'], ['100판', '100,000원', '90,000원', '<em>10,000원</em>'], ['500판', '500,000원', '450,000원', '<em>50,000원</em>']],
+    tbl('손실 계산표', ['판 수', '건 돈 합계', '돌려받는 돈', '평균 손실'], [['10판', '10,000원', '9,000원', '1,000원'], ['100판', '100,000원', '90,000원', '<em>10,000원</em>'], ['500판', '500,000원', '450,000원', '<em>50,000원</em>']], rv='row',
         foot='한 판마다 평균 100원씩 사라집니다. 판 수가 늘수록 손실도 그만큼 늘어납니다.'),
-    num('300', '판', '3만 포인트는 평균 300판이면 사라집니다. 공짜 돈이 아니라 300판을 하게 만드는 미끼입니다.', k='30,000 ÷ 100'),
+    num('300', '판', '3만 포인트는 평균 300판이면 사라집니다. 공짜 돈이 아니라 300판을 하게 만드는 미끼입니다.', k='30,000 ÷ 100', ask='3만 포인트는 몇 판을 버틸까요?'),
+    vote('다시 묻습니다.<br>공짜 3만 포인트, 주는 쪽은', '손해다', '이득이다', 'B', '300판을 하는 동안 제 돈을 충전하게 됩니다. 처음 손든 수와 견주어 봅니다.', k='다시 대결'),
     pt('운영자 쪽에서 보면', ['판 수가 늘수록 운영자가 법니다.', '그래서 광고는 <b>더 오래, 더 여럿이</b> 하게 만듭니다.', '«공짜»라는 말을 보면 <b>숨은 조건</b>부터 찾습니다.']),
+    act('시간이 남으면 · 마무리 놀이', 'STOP OX 서바이벌', ['모두 일어섭니다', '맞으면 서 있고, 틀리면 앉습니다', '끝까지 서 있는 사람은 몇 명일까요'], 5, ('../quiz.html', 'OX 서바이벌')),
     look(['광고 속 유인 장치를 세 가지 이상 찾을 수 있다. (S)', '판 수가 늘수록 손실이 커짐을 계산으로 보일 수 있다. (T)']),
     helps(),
 ])
@@ -240,13 +271,15 @@ deck('g2-2', '2학년 2회', '돈거래·계좌 대여 권유 대처하기', 'g2
     pt('오늘 할 일', ['<b>O 멈추기</b> 돈이 걸린 부탁이 어디로 이어지는지 알기', '<b>O 멈추기</b> 거절 문장 만들고 말해 보기', '<b>P 함께하기</b> 이미 들어줬을 때 할 일 알기']),
     say('돈이 걸린 부탁 셋', [('«통장이랑 체크카드 하루만 빌려줘. 10만 원 줄게.»', ''), ('«5만 원 빌려줄게. 다음 주에 8만 원으로 갚아.»', ''), ('«내 이름으로는 안 돼서 그래. 이 계좌로 대신 보내 줘.»', '')], k='O 멈추기'),
     act('활동 1 · O', '이 부탁, 들어주면 어떻게 될까', ['부탁마다 나에게 생길 수 있는 일 쓰기', '모둠에서 견주어 보기'], 15),
+    vote('빌려준 통장이 범죄에 쓰였습니다.<br>조사받는 사람은?', '빌려 간 사람만', '빌려준 사람도', 'B', '통장과 카드를 빌려주는 것부터 법으로 금지돼 있습니다.'),
     pt('통장을 빌려주면', ['통장과 카드를 빌려주는 일은 <b>법으로 금지</b>돼 있습니다. (전자금융거래법)', '그 계좌가 범죄에 쓰이면 <b>빌려준 사람도</b> 조사와 처벌을 받을 수 있습니다.', '내 이름의 계좌 거래가 막힐 수 있습니다.']),
-    num('60', '%', '5만 원을 빌려 일주일 뒤 8만 원을 갚으면 한 주 이자가 60%입니다. 법이 정한 한도는 한 해에 20%입니다.', k='일주일 이자'),
+    num('60', '%', '5만 원을 빌려 일주일 뒤 8만 원을 갚으면 한 주 이자가 60%입니다. 법이 정한 한도는 한 해에 20%입니다.', k='일주일 이자', ask='5만 원 빌리고 일주일 뒤 8만 원. 이자는 몇 %일까요?'),
     pt('대신 보내 주면', ['도박 자금을 옮기는 일에 <b>내 이름</b>이 남습니다.', '«잠깐만», «한 번만»이라는 부탁일수록 까닭을 묻습니다.', '까닭을 말하지 못하는 돈은 옮기지 않습니다.']),
     REF3.replace('«돈 걸리는 건 안 해.»', '«빌려준 사람도 처벌받는대.»').replace('«그거 말고 농구하러 가자.»', '«급한 거면 같이 선생님한테 말하자.»').replace('«나는 안 해.»', '«안 돼. 통장은 못 빌려줘.»'),
-    act('활동 2 · O', '나의 거절 문장', ['부탁 하나를 골라 세 단계로 문장 쓰기', '거절 톡 연습장의 4~6번으로 연습하기', '짝과 역할을 바꿔 말해 보기'], 15, ('../refuse.html', '거절 톡 연습장')),
+    act('활동 2 · O', '나의 거절 문장', ['부탁 하나를 골라 세 단계로 문장 쓰기', '거절 톡 연습장 4~6번. 끈질김을 0으로 만들기', '짝과 역할을 바꿔 말해 보기'], 15, ('../refuse.html', '거절 톡 연습장')),
     pt('이미 들어줬다면', ['<b>① 알리기</b> 혼자 갚거나 숨기지 않고 보호자와 담임 선생님께 바로', '<b>② 남기기</b> 주고받은 대화와 입금 내역을 지우지 않기', '<b>③ 멈추기</b> 은행에 거래를 멈춰 달라고 하고 1332나 112에 알리기', '더 빌려서 갚지 않습니다.'], k='P 함께하기'),
     act('활동 3 · P', '이미 들어줬다면', ['친구가 지금 해야 할 일을 차례대로 쓰기'], 10),
+    act('시간이 남으면 · 마무리 놀이', 'STOP OX 서바이벌', ['모두 일어섭니다', '맞으면 서 있고, 틀리면 앉습니다', '끝까지 서 있는 사람은 몇 명일까요'], 5, ('../quiz.html', 'OX 서바이벌')),
     look(['돈거래와 계좌 대여가 어떤 일로 이어지는지 말할 수 있다. (O)', '돈이 걸린 부탁을 세 단계로 거절할 수 있다. (O)', '문제가 생겼을 때 알릴 사람과 기관을 안다. (P)']),
     helps(True),
 ])
@@ -261,13 +294,14 @@ deck('g3-1', '3학년 1회', '가짜 당첨 인증 가려내기', 'g3-1', [
     tbl('확인할 수 있을까', ['살펴볼 것', '확인', '까닭'], [['정말로 딴 돈인가', '<em>없다</em>', '화면 사진은 쉽게 고칠 수 있고 남의 것을 가져올 수도 있음'], ['잃은 날은 며칠인가', '<em>없다</em>', '딴 날만 올림'], ['글쓴이가 얻는 것', '짐작됨', '쪽지로 끌어들여 가입시키면 추천 수수료']],
         foot='«자리 얼마 안 남았음»은 따져 볼 시간을 빼앗는 말입니다.'),
     q('320명이 반반 게임을<br>다섯 번씩 합니다.<br>다 맞힌 사람은 몇 명일까요?', '예상을 먼저 말해 봅니다.', k='T 따져 보기'),
-    act('활동 2 · T', '320명의 반반 게임', ['회차마다 남는 사람 수 쓰기', '실험으로 확인하기', '1번: 다 맞힌 사람만 글을 올리면 생기는 착각 쓰기'], 15, ('../proof.html', '인증 글 뒤에는')),
-    tbl('회차마다 절반씩', ['시작', '1회 뒤', '2회 뒤', '3회 뒤', '4회 뒤', '5회 뒤'], [['320명', '160명', '80명', '40명', '20명', '<em>10명</em>']],
+    act('활동 2 · T', '320명의 반반 게임', ['회차마다 남는 사람 수 쓰기', '내 자리를 정하고 다섯 번 살아남는지 해 보기', '1번: 다 맞힌 사람만 글을 올리면 생기는 착각 쓰기'], 15, ('../proof.html', '인증 글 뒤에는')),
+    tbl('회차마다 절반씩', ['시작', '1회 뒤', '2회 뒤', '3회 뒤', '4회 뒤', '5회 뒤'], [['320명', '160명', '80명', '40명', '20명', '<em>10명</em>']], rv='col',
         foot='다섯 번을 모두 맞힐 확률은 32분의 1입니다. 320 × 1/32 = 10명.'),
-    num('310', '명', '글을 올리는 것은 다 맞힌 10명뿐입니다. 진 310명은 글을 올리지 않습니다.', k='보이지 않는 사람들'),
+    num('310', '명', '글을 올리는 것은 다 맞힌 10명뿐입니다. 진 310명은 글을 올리지 않습니다.', k='보이지 않는 사람들', ask='글을 올리지 않는 사람은 몇 명일까요?'),
     q('다섯 번을 다 맞힌 사람이<br>여섯 번째에도 맞힐 확률은?', '', k='T 따져 보기'),
-    num('1/2', '', '앞 결과는 다음 결과에 영향을 주지 않습니다. 다섯 번을 맞힌 것은 방법이 있어서가 아니라, 320명 가운데 누군가는 그렇게 되기 때문입니다.'),
+    num('1/2', '', '앞 결과는 다음 결과에 영향을 주지 않습니다. 다섯 번을 맞힌 것은 방법이 있어서가 아니라, 320명 가운데 누군가는 그렇게 되기 때문입니다.', ask='더 높다, 같다, 더 낮다 가운데 하나에 손을 듭니다.'),
     pt('인증 글을 보면 물을 것 셋', ['<b>잃은 사람은 어디 있나</b>', '<b>이 글로 글쓴이가 얻는 것은 무엇인가</b>', '<b>왜 서두르라고 하나</b>'], k='S 살펴보기'),
+    act('시간이 남으면 · 마무리 놀이', 'STOP OX 서바이벌', ['모두 일어섭니다', '맞으면 서 있고, 틀리면 앉습니다', '끝까지 서 있는 사람은 몇 명일까요'], 5, ('../quiz.html', 'OX 서바이벌')),
     look(['인증 글에서 확인할 수 없는 것을 짚을 수 있다. (S)', '딴 사람만 눈에 띄는 까닭을 확률로 설명할 수 있다. (T)']),
     helps(),
 ])
@@ -281,12 +315,14 @@ deck('g3-2', '3학년 2회', '도박 문제로 힘든 친구 돕기', 'g3-2', [
     act('활동 1 · O', '도움이 되는 말, 해가 되는 말', ['네 가지 말을 ○ ×로 가리기', '까닭 쓰기'], 15, ('../index.html', '7일의 톡')),
     tbl('함께 확인', ['친구에게 하는 말', '', '까닭'],
         [['«이번만 내가 빌려줄게.»', '<em>×</em>', '다시 걸 돈이 생기고 빌려준 사람도 묶임'], ['«비밀로 해 줄게.»', '<em>×</em>', '숨길수록 빚이 커짐. 비밀보다 안전이 먼저'],
-         ['«혼자 힘들었겠다. 같이 선생님께 가 보자.»', '○', '탓하지 않고 함께 가겠다는 말'], ['«그러게 왜 했어.»', '<em>×</em>', '탓하는 말을 들으면 더 숨김']]),
+         ['«혼자 힘들었겠다. 같이 선생님께 가 보자.»', '○', '탓하지 않고 함께 가겠다는 말'], ['«그러게 왜 했어.»', '<em>×</em>', '탓하는 말을 들으면 더 숨김']], rv='row'),
+    vote('친구가 비밀로 해 달라고 합니다', '약속이니까<br>끝까지 비밀로 한다', '친구와 함께<br>어른에게 간다', 'B', '비밀보다 안전이 먼저입니다. 혼자 몰래 알리는 것이 아니라 함께 갑니다.'),
     two('비밀을 지킬까, 친구를 지킬까', ('비밀을 지키면', '친구는 혼자 갚으려다 더 빌리게 됩니다. 시간이 갈수록 일이 커집니다.'), ('어른에게 함께 가면', '빚 독촉을 막고, 상담과 치유를 받을 길이 열립니다. 고자질이 아니라 구조 요청입니다.')),
     act('활동 2 · P', '함께 가는 길', ['도움 받을 곳마다 무엇을 도와주는지 찾아 쓰기'], 10),
     tbl('도움 받을 곳', ['곳', '도와주는 일'], [['담임·상담 선생님', '이야기를 듣고 보호자, 전문 기관과 이어 줌'], ['1336', '도박 문제 상담과 치유. 본인과 가족, 무료'], ['1388', '청소년 고민 상담. 24시간'], ['1332', '대리입금, 불법 빚 독촉 신고와 상담']]),
     say('첫 한마디', [('«말해 줘서 고마워.»', ''), ('«많이 힘들었겠다.»', ''), ('«같이 가 줄게.»', '해결책이나 훈계보다 들어 주겠다는 말이 먼저입니다.')], k='P 함께하기'),
     act('활동 3·4 · P', 'STOP 카드 만들기', ['첫 한마디 쓰기', '앞면: 친구에게 건넬 한마디. 크게, 짧게', '뒷면: 도움 받는 곳'], 15),
+    act('시간이 남으면 · 마무리 놀이', 'STOP OX 서바이벌', ['모두 일어섭니다', '맞으면 서 있고, 틀리면 앉습니다', '끝까지 서 있는 사람은 몇 명일까요'], 5, ('../quiz.html', 'OX 서바이벌')),
     look(['돈을 빌려주는 것이 돕는 일이 아님을 설명할 수 있다. (O)', '탓하지 않고 친구의 말을 들어 줄 수 있다. (P)', '친구와 함께 도움 받을 곳을 안내할 수 있다. (P)']),
     helps(True),
 ])
@@ -299,7 +335,7 @@ deck('info', '정보 심화', '가짜 도박 광고 판별하기', 'info', [
     pt('판별의 기준', ['<b>돈이나 값진 것을 거는가</b>', '<b>우연으로 정해지는가</b>', '<b>누가 이득을 보는가</b>', '<small>낱말이 아니라 구조를 봅니다.</small>'], k='S 살펴보기'),
     act('활동 1 · S', '내가 먼저, 기계는 그다음', ['문구마다 ○ ×와 근거 낱말 쓰기', '다 쓴 다음 광고 판별기로 기계의 판단 보기', '기계 판단을 활동지에 옮겨 적기'], 15, ('../adcheck.html', '광고 판별기')),
     tbl('함께 확인', ['문구', '판단', '근거'], [['가입만 해도 3만 포인트, 첫 충전은 두 배', '유인', '포인트, 충전'], ['오늘 경기 결과 맞히고 용돈 벌자. 환전 3분', '유인', '맞히고 벌자, 환전'],
-        ['체육대회 응원 행사, 참가한 반 모두 간식', '<em>아님</em>', '건 것이 없고 우연이 아님'], ['독서 퀴즈 추첨, 참가비 없음, 상품은 책', '<em>아님</em>', '추첨이지만 건 것이 없음']]),
+        ['체육대회 응원 행사, 참가한 반 모두 간식', '<em>아님</em>', '건 것이 없고 우연이 아님'], ['독서 퀴즈 추첨, 참가비 없음, 상품은 책', '<em>아님</em>', '추첨이지만 건 것이 없음']], rv='row'),
     two('기계는 이렇게 틀립니다', ('잘못 가린다', '«추첨», «이벤트»라는 낱말만 보고 멀쩡한 학교 행사를 도박 유인으로 잡습니다.'), ('놓친다', '«충전», «환전» 같은 낱말을 뺀 새 광고는 그냥 지나칩니다.')),
     act('활동 2 · S', '판별 규칙 만들기', ['내 근거를 «만약 ~이면 ~이다»로 쓰기', '판별기의 규칙을 고쳐 정답 수 올려 보기', '새 문구 셋으로 다시 시험하기'], 15, ('../adcheck.html', '광고 판별기')),
     say('규칙의 예', [('만약 «충전»이나 «환전»이 있으면 → 도박 유인을 의심한다', ''), ('만약 결과를 맞히면 돈을 준다고 하면 → 도박이다', ''), ('만약 마감과 선착순을 함께 내세우면 → 따져 볼 시간을 빼앗는 것이다', '')]),
@@ -313,18 +349,20 @@ deck('info', '정보 심화', '가짜 도박 광고 판별하기', 'info', [
 deck('math', '수학 심화', '모의실험으로 베팅 손실 확인하기', 'math', [
     cover('교과 심화 · 수학 1차시', '모의실험으로<br>베팅 손실 확인하기', '오래 할수록 잃는다를 수로 말하기', 'T'),
     box('오늘의 게임', '수업용 게임 규칙', '한 판에 1,000원을 걸고 주사위를 한 번 던진다. 6이 나오면 건 돈을 포함해 5,000원을 받고, 다른 눈이 나오면 건 돈을 잃는다.', '<p class="sub">1,000원이 5,000원이 됩니다. 할 만한 게임일까요?</p>', k='생각 열기'),
+    vote('1,000원을 걸어 5,000원을 받는 게임', '할 만하다', '손해다', '', ''),
     pt('오늘 할 일', ['<b>식으로</b> 600판의 평균 손익 구하기', '<b>실험으로</b> 60판, 600판, 6,000판 견주기', '<b>따져 보기</b> «지면 두 배로 걸기»가 통하는지']),
     act('활동 1 · T', '손익 구하기', ['6이 나올 확률 쓰기', '600판 가운데 6이 나오는 횟수(평균) 구하기', '건 돈 합계, 받는 돈 합계, 손익 구하기'], 15),
-    tbl('600판을 하면', ['구할 것', '식', '값'], [['6이 나올 확률', '', '1/6'], ['6이 나오는 횟수', '600 × 1/6', '100번'], ['건 돈 합계', '1,000 × 600', '600,000원'], ['받는 돈 합계', '5,000 × 100', '500,000원'], ['손익', '500,000 − 600,000', '<em>−100,000원</em>']]),
+    tbl('600판을 하면', ['구할 것', '식', '값'], [['6이 나올 확률', '', '1/6'], ['6이 나오는 횟수', '600 × 1/6', '100번'], ['건 돈 합계', '1,000 × 600', '600,000원'], ['받는 돈 합계', '5,000 × 100', '500,000원'], ['손익', '500,000 − 600,000', '<em>−100,000원</em>']], rv='row'),
     q('60판만 하면<br>딸 수도 있을까요?', '예상을 활동지에 쓰고 실험합니다.', k='T 따져 보기'),
     act('활동 2 · T', '모의실험과 견주기', ['판 수마다 손익 예상 쓰기', '주사위 손익 실험으로 확인하고 옮겨 적기', '한 판당 손익 계산하기'], 15, ('../dice.html', '주사위 손익 실험')),
-    num('−167', '원', '한 판당 평균 손익입니다. 5,000 × 1/6 − 1,000. 판 수가 적으면 딸 때도 있지만, 늘수록 이 값에 가까워집니다.', k='한 판당'),
+    num('−167', '원', '한 판당 평균 손익입니다. 5,000 × 1/6 − 1,000. 판 수가 적으면 딸 때도 있지만, 늘수록 이 값에 가까워집니다.', k='한 판당', ask='한 판에 평균 얼마를 따거나 잃을까요?'),
     two('적게 하면, 많이 하면', ('60판', '운에 따라 따기도 하고 잃기도 합니다. 그래서 «할 만하다»고 느낍니다.'), ('6,000판', '상대도수가 확률에 가까워집니다. 손익은 약 −1,000,000원 둘레에 모입니다.')),
     q('지면 두 배로 걸면<br>언젠가는 따지 않을까요?', '', k='활동 3'),
     tbl('질 때마다 두 배', ['연속으로 진 횟수', '1번', '2번', '3번', '5번', '10번'], [['이번 판에 건 돈', '1,000', '2,000', '4,000', '16,000', '<em>512,000</em>'], ['그때까지 건 돈', '1,000', '3,000', '7,000', '31,000', '<em>1,023,000</em>']],
-        foot='열한 번째에 이기면 남는 돈은 1,000원입니다.'),
+        foot='열한 번째에 이기면 남는 돈은 1,000원입니다.', rv='col'),
     num('1,000', '원', '을 벌려고 200만 원이 넘는 돈을 겁니다. 돈이 떨어지거나 한도에 걸리면 그때까지 건 돈을 모두 잃습니다.'),
     tbl('한 달이면', ['하루', '한 달', '평균 손실'], [['30판', '900판', '<em>약 150,000원</em>']], k='활동 4', foot='900 × 167원. 받는 돈 750,000원 − 건 돈 900,000원.'),
+    vote('다시 묻습니다.<br>1,000원을 걸어 5,000원을 받는 게임', '할 만하다', '손해다', 'B', '한 판마다 평균 167원씩 잃습니다. 처음 손든 수와 견주어 봅니다.', k='다시 대결'),
     look(['확률로 평균 손익을 구할 수 있다. (T)', '모의실험 결과가 계산값에 가까워짐을 설명할 수 있다. (T)', '«두 배로 걸기»가 통하지 않는 까닭을 수로 말할 수 있다. (T)']),
     helps(),
 ])

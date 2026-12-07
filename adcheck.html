@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>광고 판별기 — STOP 도박예방교육</title>
+<title>사람 대 기계, 광고 판별 대결 — STOP 도박예방교육</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="꾸며 낸 광고 문구 10개를 내가 먼저 판별하고, 낱말 규칙 판별기의 판단과 견주어 보는 수업용 체험 페이지.">
-<meta property="og:title" content="광고 판별기 — STOP 도박예방교육">
-<meta property="og:description" content="내가 먼저 판별하고, 기계의 판별과 견주어 봅니다.">
+<meta name="description" content="꾸며 낸 광고 문구 10개로 낱말 규칙 판별기와 한 판씩 붙어 보는 수업용 체험 페이지.">
+<meta property="og:title" content="사람 대 기계, 광고 판별 대결 — STOP 도박예방교육">
+<meta property="og:description" content="문구 10개로 기계와 한 판씩 붙습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:76px}
+html{scroll-padding-top:160px}
 body{font-family:Pretendard,-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;counter-reset:sec}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--red)}
@@ -24,6 +24,13 @@ main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
 .bar b{font-size:16px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px;display:flex;align-items:center;gap:10px}
 .bar b::before{content:'';flex:none;width:18px;height:18px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
 
+/* 점수판: 사람 대 기계 */
+.vs{position:sticky;top:57px;z-index:4;background:var(--bg);border-bottom:1px solid var(--ink)}
+.vs .in{max-width:1200px;margin:0 auto;padding:8px 32px 10px;display:flex;align-items:baseline;justify-content:center;gap:18px}
+.vs span{font-size:15px;font-weight:800}
+.vs b{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:1.1ch;text-align:center}
+.vs i{font-style:normal;font-size:40px;font-weight:300;color:var(--sub);line-height:1}
+
 /* 단추 */
 .btn{font:inherit;font-size:15px;font-weight:700;height:48px;padding:0 22px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .btn:hover{background:var(--ink);color:var(--bg)}
@@ -34,15 +41,16 @@ main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
 .btn:focus-visible,.w:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 머리 */
-.head{padding:64px 0 0}
+.head{padding:48px 0 0}
 .over{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--red);margin-bottom:16px}
 h1{font-size:44px;font-weight:800;line-height:1.28;letter-spacing:-.025em}
 .lead{color:var(--sub);font-size:17px;margin-top:12px;max-width:680px}
 
 /* 구역: 왼쪽에 번호와 이름, 오른쪽에 내용 */
 section{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;padding-top:88px}
+#s1{padding-top:44px}
 section>*{grid-column:2;min-width:0}
-h2{grid-column:1!important;grid-row:1/span 40;align-self:start;position:sticky;top:84px;font-size:14px;font-weight:800;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:12px}
+h2{grid-column:1!important;grid-row:1/span 40;align-self:start;position:sticky;top:168px;font-size:14px;font-weight:800;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:12px}
 h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;margin-bottom:10px}
 h3{font-size:34px;font-weight:800;line-height:1.3;letter-spacing:-.025em;margin-bottom:10px}
 h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
@@ -51,20 +59,40 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .none{color:var(--sub);font-size:15px;padding:20px 0;border-top:2px solid var(--ink)}
 .say{font-size:17px;font-weight:700;margin-top:20px}
 .say.good{color:var(--ok)}
+.goal{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--red);margin-bottom:6px}
 
-/* 단계 1: 문구 한 개씩 */
+/* 대결: 문구 한 개씩 */
 .q{border-top:2px solid var(--ink);padding-top:16px}
-.qtop{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.qtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .cnt{font-size:20px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .cnt b{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--ink)}
 .fake{font-size:13px;font-weight:700;color:var(--sub)}
-.ad{display:flex;flex-wrap:wrap;gap:6px 14px;margin:28px 0 8px;min-height:140px;align-content:flex-start}
+.think{font-size:14px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.think b{color:var(--ink);font-size:20px;font-weight:900}
+.ad{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0 8px;min-height:120px;align-content:flex-start}
 .w{font:inherit;font-size:clamp(26px,3.6vw,46px);font-weight:800;line-height:1.3;letter-spacing:-.025em;color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;border-radius:0;padding:4px 0 2px;min-height:44px;cursor:pointer;text-align:left}
 .w:hover{border-bottom-color:var(--line)}
 .w[aria-pressed="true"]{border-bottom-color:var(--ink)}
+.w:disabled{cursor:default;color:var(--ink)}
+.w[aria-pressed="false"]:disabled:hover{border-bottom-color:transparent}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;max-width:560px}
 .pick .btn{height:60px;font-size:18px;white-space:normal}
-.qnav{display:flex;gap:8px;margin-top:16px}
+.qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* 한 판 결과: 나, 기계, 정답이 차례로 뒤집혀 나온다 */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:20px;perspective:600px}
+.rc{padding:12px 14px 14px 0}
+.rc+.rc{padding-left:14px;border-left:1px solid var(--line)}
+.rc span{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+.rc b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.rc small{display:block;font-size:13px;color:var(--sub);line-height:1.5;margin-top:2px}
+.rc.x b{color:var(--red)}
+.flip .rc,.flip~.late{animation:flip .45s both}
+.flip .rc:nth-child(2){animation-delay:.7s}
+.flip .rc:nth-child(3){animation-delay:1.4s}
+.flip~.late{animation-delay:1.7s}
+@keyframes flip{from{opacity:0;transform:rotateX(80deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.flip .rc,.flip~.late{animation:none}}
 
 /* 큰 숫자 두 칸 */
 .score{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -129,7 +157,7 @@ ol{padding-left:20px}
 li{margin:6px 0}
 li::marker{color:var(--sub)}
 
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:10px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:10px 16px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:calc(100% - 32px)}
 #toast.on{opacity:1}
 footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(--ink);padding-top:20px}
 
@@ -139,24 +167,35 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
   h2::before{font-size:48px}
 }
 @media(max-width:760px){
+  html{scroll-padding-top:130px}
   body{font-size:15px}
   main{padding:0 20px 72px}
   .bar .top{padding:0 20px}
-  .head{padding-top:36px}
+  .vs .in{padding:6px 20px 8px;gap:12px}
+  .vs b{font-size:44px}
+  .vs i{font-size:28px}
+  .head{padding-top:28px}
   h1{font-size:28px}
   .lead{font-size:15px}
   section{display:block;padding-top:60px}
+  #s1{padding-top:32px}
   h2{position:static;display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
   h2::before{font-size:36px;margin-bottom:0}
   h3{font-size:25px}
   .cnt b{font-size:44px}
-  .ad{min-height:170px;margin-top:20px}
+  .ad{min-height:130px;margin-top:16px}
   .pick .btn{height:56px;font-size:16px;padding:0 8px}
+  .rc{padding:10px 8px 12px 0}
+  .rc+.rc{padding-left:8px}
+  .rc b{font-size:19px}
+  .rc small{font-size:12px}
   .score div{padding:12px 12px 14px 0}
   .score div+div{padding-left:14px}
   .score dd{font-size:20px}
   .score dd b{font-size:68px}
   .sum{font-size:18px}
+  .add{flex-wrap:wrap}
+  .add input{flex:1 1 180px}
   .help{grid-template-columns:1fr;border-bottom:0}
   .help a,.help a+a{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
   .help b{font-size:44px}
@@ -174,7 +213,7 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
   .tw td.t small{margin-left:0}
 }
 @media print{
-  .bar,.qnav,.pick,.add,.row,#toast{display:none!important}
+  .bar,.vs,.qnav,.pick,.add,.row,#toast{display:none!important}
   h2{position:static}
 }
 </style>
@@ -183,31 +222,37 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <div class="bar">
   <div class="top"><b>STOP 도박예방교육</b><a class="btn sm" href="archive.html#sGame">자료 모음</a></div>
 </div>
+<div class="vs" aria-live="polite"><div class="in" id="vs" aria-label="점수판"><span>나</span><b id="vsMe">0</b><i>:</i><b id="vsMc">0</b><span>기계</span></div></div>
 
 <main>
 <div class="head">
   <p class="over">정보 심화 1차시 · S 살펴보기</p>
-  <h1>광고 판별기</h1>
-  <p class="lead">문구 10개를 내가 먼저 판별합니다. 그다음 낱말만 보는 기계의 판별과 견주어 봅니다. 여기 나오는 광고 문구는 모두 수업용으로 꾸며 낸 문구입니다.</p>
+  <h1>사람 대 기계, 광고 판별 대결</h1>
+  <p class="lead">문구 10개로 한 판씩 붙습니다. 내가 먼저 고르면 기계의 판단과 정답이 차례로 나옵니다. 기계는 낱말만 봅니다. 나는 무엇을 봅니까?</p>
 </div>
 
 <section id="s1">
-  <h2>내가 먼저</h2>
+  <h2>대결</h2>
   <h3>도박으로 끌어들이는 문구입니까</h3>
-  <p class="desc">문구를 읽고 고릅니다. 그렇게 본 까닭이 된 낱말이 있으면 눌러서 밑줄을 칩니다.</p>
   <div class="q" id="qbox"></div>
 </section>
 
 <section id="s2">
-  <h2>기계의 판별</h2>
-  <h3>기계는 낱말만 봅니다</h3>
+  <h2>대결 기록</h2>
+  <h3>기계는 어디서 틀렸습니까</h3>
   <div id="p2"></div>
 </section>
 
 <section id="s3">
-  <h2>규칙 고치기</h2>
-  <h3>10개를 다 맞히는 규칙을 찾습니다</h3>
+  <h2>기계 훈련시키기</h2>
+  <h3>도전: 10 / 10 만들기</h3>
   <div id="p3"></div>
+</section>
+
+<section id="sF">
+  <h2>기계 속이기</h2>
+  <h3>멀쩡한 행사가 억울하게 걸립니까</h3>
+  <div id="p5"></div>
 </section>
 
 <section id="s4">
@@ -231,12 +276,12 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <dt>차시</dt><dd>정보 심화 1차시 «가짜 도박 광고 판별하기». STOP 요소 가운데 S(살펴보기)를 다룹니다.</dd>
       <dt>활동지</dt><dd><a href="ws/info.html">활동지 «가짜 도박 광고 판별하기» 열기</a>. 활동지의 판별 기준 쓰기와 짝을 이룹니다.</dd>
       <dt>순서</dt><dd><ol>
-        <li>단계 1은 학생이 각자 폰이나 태블릿으로 합니다. 근거 낱말에 밑줄을 치게 합니다. (10분)</li>
-        <li>단계 2는 큰 화면에 띄워 함께 봅니다. 기계가 5번·7번을 잘못 잡고 8번·10번을 놓친 까닭을 묻습니다. (10분)</li>
-        <li>단계 3은 짝과 함께 규칙을 고칩니다. 10개를 다 맞힌 모둠은 새 문구 3개로 다시 시험합니다. (15분)</li>
-        <li>단계 4의 규칙 문장을 복사해 활동지에 옮기고, «기계가 못 보는 것»을 한 줄로 씁니다. (10분)</li>
+        <li>대결(10분): 학생이 각자 폰이나 태블릿으로 10판을 합니다. 판마다 기계가 왜 맞았고 왜 틀렸는지 한 줄이 나옵니다.</li>
+        <li>대결 기록(5분): 큰 화면에 표를 띄우고 기계가 5번·7번에 속고 8번·10번을 놓친 까닭을 묻습니다. 평균 생각 시간도 견주되, 빠른 것이 좋은 것은 아니라고 짚습니다.</li>
+        <li>기계 훈련시키기(15분): 짝과 함께 10 / 10을 만들고 몇 번 만에 했는지 견줍니다. 달성한 모둠은 새 문구 3개로 다시 시험합니다.</li>
+        <li>기계 속이기와 정리(15분): 멀쩡한 학교 행사 문구로 기계를 속여 보고, 속인 문구를 반에서 나눕니다. 정리의 기록을 복사해 활동지에 옮깁니다.</li>
       </ol></dd>
-      <dt>짚을 것</dt><dd>이 판별기는 생성형 AI가 아니라 낱말 규칙입니다. 서버로 보내는 내용이 없고 입력은 이 기기에만 머뭅니다. 실제 광고나 사이트를 찾아보게 하지 않습니다.</dd>
+      <dt>짚을 것</dt><dd>이 판별기는 생성형 AI가 아니라 낱말 규칙입니다. 서버로 보내는 내용이 없고 입력은 이 화면에만 머뭅니다. «기계 속이기»에는 도박 광고 문구를 쓰지 않게 하고, 실제 광고나 사이트를 찾아보게 하지 않습니다.</dd>
     </dl></div>
   </details>
 </section>
@@ -293,8 +338,12 @@ function ruleText(words,cond){
 <script>
 (function(){
 var N=ADS.length;
-/* 상태: i=지금 문구(N이면 다 끝남), mine=내 판단, marks=밑줄 친 낱말 자리 */
-var S={i:0,mine:new Array(N).fill(null),marks:ADS.map(function(){return [];}),words:DEF_WORDS.slice(),cond:false,test:false};
+/* 상태: i=지금 판(N이면 끝), mine=내 판단, time=생각 시간(초), shown=결과가 다 나온 판,
+   marks=밑줄 자리, edits=규칙 고친 횟수, record=처음 10/10이 된 횟수, fools=기계를 속인 문구 */
+function fresh(){return {i:0,mine:new Array(N).fill(null),time:new Array(N).fill(0),shown:new Array(N).fill(false),marks:ADS.map(function(){return [];}),
+  words:DEF_WORDS.slice(),cond:false,test:false,edits:0,record:null,fools:[],last:null};}
+var S=fresh(),t0=0,tick=null,revealT=null;
+var calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 
 function $(id){return document.getElementById(id);}
 function el(tag,attrs,kids){
@@ -307,60 +356,109 @@ function el(tag,attrs,kids){
   (kids||[]).forEach(function(c){if(c!=null)e.appendChild(typeof c==='string'?document.createTextNode(c):c);});
   return e;
 }
-function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on');},2200);}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on');},2400);}
 function label(v){return v?'유인이다':'아니다';}
 function clean(w){return w.replace(/[.,:!?«»"'·]/g,'');}
-function done(){return S.mine.every(function(v){return v!==null;});}
+function qq(a){return a.map(function(w){return '«'+w+'»';}).join(', ');}
+function done(){return S.i>=N;}
 function nums(a){return a.map(function(n){return n+'번';}).join(', ');}
+function sec(n){return (Math.round(n*10)/10).toFixed(1);}
+function tally(){
+  var me=0,mc=0;
+  for(var i=0;i<N;i++)if(S.shown[i]){if(S.mine[i]===ADS[i].a)me++;if(judge(ADS[i].t,DEF_WORDS,false).v===ADS[i].a)mc++;}
+  return [me,mc];
+}
+function board(){var t=tally();$('vsMe').textContent=t[0];$('vsMc').textContent=t[1];$('vs').setAttribute('aria-label','점수판. 나 '+t[0]+', 기계 '+t[1]);}
+function avgTime(){var s=0;S.time.forEach(function(x){s+=x;});return s/N;}
 
-/* ---------- 단계 1 ---------- */
-function render1(){
-  var box=$('qbox');box.textContent='';
+/* ---------- 대결: 한 판씩 ---------- */
+/* 기계가 왜 맞았고 왜 틀렸는지 한 줄 */
+function machineLine(a,j){
+  if(j.v&&!a.a){
+    /* 받침이 있으면 «이라는», 없으면 «라는» */
+    var last=j.hit[j.hit.length-1],c=last.charCodeAt(last.length-1);
+    var jo=(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28===0)?'라는':'이라는';
+    return '기계가 속았습니다. '+qq(j.hit)+jo+' 낱말만 봤습니다.';
+  }
+  if(!j.v&&a.a)return '기계가 놓쳤습니다. 아는 낱말이 하나도 없었습니다.';
+  if(j.v)return '기계는 '+qq(j.hit)+' 낱말을 보고 잡았습니다.';
+  return '기계는 아는 낱말이 없어서 넘어갔습니다. 이번에는 맞았습니다.';
+}
+function roundLine(meOk,mcOk){
+  if(meOk&&mcOk)return '이번 판은 둘 다 득점입니다.';
+  if(meOk)return '이번 판은 나만 득점입니다.';
+  if(mcOk)return '이번 판은 기계만 득점입니다.';
+  return '이번 판은 둘 다 놓쳤습니다.';
+}
+function render1(justChose){
+  var box=$('qbox');box.textContent='';clearInterval(tick);tick=null;
   if(S.i>=N){
-    box.appendChild(el('div',{class:'qtop'},[el('p',{class:'cnt'},[el('b',{text:String(N)}),' / '+N])]));
-    box.appendChild(el('p',{class:'say',text:'10개를 모두 판별했습니다. 아래에서 기계의 판별과 견주어 봅니다.'}));
+    var t=tally(),me=t[0],mc=t[1];
+    box.appendChild(el('div',{class:'qtop'},[el('p',{class:'cnt'},[el('b',{text:String(N)}),' / '+N]),el('span',{class:'fake',text:'10판 끝'})]));
+    box.appendChild(el('p',{class:'say',style:'font-size:24px',text:'나 '+me+' : '+mc+' 기계. '+(me>mc?'내가 이겼습니다.':me===mc?'비겼습니다.':'이번에는 기계가 앞섰습니다.')}));
+    box.appendChild(el('p',{class:'say',text:'내 생각 시간은 한 판에 평균 '+sec(avgTime())+'초입니다.'}));
+    box.appendChild(el('p',{class:'note',style:'font-size:15px',text:'빨리 고른다고 좋은 것은 아닙니다. 광고는 생각할 틈 없이 누르게 만들려고 합니다. 기계는 0초 만에 골랐고, 네 번 틀렸습니다.'}));
     box.appendChild(el('div',{class:'qnav'},[
-      el('button',{class:'btn sm',type:'button',text:'이전 문구 다시 보기',on:{click:function(){S.i=N-1;render1();}}}),
-      el('button',{class:'btn sm',type:'button',text:'처음부터 다시',on:{click:reset}})
+      el('button',{class:'btn inv',type:'button',text:'기계가 틀린 판 보기',on:{click:function(){$('s2').scrollIntoView({behavior:calm?'auto':'smooth'});}}}),
+      el('button',{class:'btn',type:'button',text:'처음부터 다시',on:{click:reset}})
     ]));
     return;
   }
-  var a=ADS[S.i],i=S.i;
+  var a=ADS[S.i],i=S.i,chosen=S.mine[i]!==null;
   box.appendChild(el('div',{class:'qtop'},[
-    el('p',{class:'cnt','aria-label':(i+1)+'번째 문구, 모두 '+N+'개'},[el('b',{text:String(i+1)}),' / '+N]),
+    el('p',{class:'cnt','aria-label':(i+1)+'번째 판, 모두 '+N+'판'},[el('b',{text:String(i+1)}),' / '+N]),
+    el('span',{class:'think'},['생각 시간 ',el('b',{id:'thinkN',text:chosen?sec(S.time[i]):'0'}),'초']),
     el('span',{class:'fake',text:'수업용으로 꾸며 낸 문구'})
   ]));
   var ad=el('div',{class:'ad'});
   a.t.split(' ').forEach(function(w,k){
     var on=S.marks[i].indexOf(k)>=0;
-    ad.appendChild(el('button',{class:'w',type:'button','aria-pressed':on?'true':'false',text:w,on:{click:function(){
+    ad.appendChild(el('button',{class:'w',type:'button',disabled:chosen,'aria-pressed':on?'true':'false',text:w,on:{click:function(){
       var p=S.marks[i].indexOf(k);
       if(p>=0)S.marks[i].splice(p,1);else S.marks[i].push(k);
       this.setAttribute('aria-pressed',p>=0?'false':'true');
-      if(done())renderRest();
     }}}));
   });
   box.appendChild(ad);
-  box.appendChild(el('p',{class:'note',text:'낱말을 누르면 밑줄이 생깁니다. 다시 누르면 지워집니다.'}));
-  function choose(v){return function(){
-    S.mine[i]=v;S.i=i+1;
-    var was=done();
-    render1();renderRest();
-    if(S.i>=N&&was)$('s2').scrollIntoView({behavior:'smooth'});
-  };}
-  box.appendChild(el('div',{class:'pick'},[
-    el('button',{class:'btn'+(S.mine[i]===true?' inv':''),type:'button',text:'도박 유인이다',on:{click:choose(true)}}),
-    el('button',{class:'btn'+(S.mine[i]===false?' inv':''),type:'button',text:'아니다',on:{click:choose(false)}})
+
+  if(!chosen){
+    t0=performance.now();
+    tick=setInterval(function(){var n=$('thinkN');if(n)n.textContent=String(Math.floor((performance.now()-t0)/1000));},250);
+    box.appendChild(el('p',{class:'note',text:'수상한 낱말을 누르면 밑줄이 생깁니다. 천천히 읽고 고릅니다.'}));
+    var choose=function(v){return function(){
+      S.time[i]=Math.min(999,(performance.now()-t0)/1000);S.mine[i]=v;
+      render1(true);
+    };};
+    box.appendChild(el('div',{class:'pick'},[
+      el('button',{class:'btn',type:'button',text:'도박 유인이다',on:{click:choose(true)}}),
+      el('button',{class:'btn',type:'button',text:'아니다',on:{click:choose(false)}})
+    ]));
+    return;
+  }
+  /* 결과: 나 → 기계 → 정답 차례로 */
+  var j=judge(a.t,DEF_WORDS,false),meOk=S.mine[i]===a.a,mcOk=j.v===a.a;
+  var anim=!!justChose&&!calm;
+  box.appendChild(el('div',{class:'rv'+(anim?' flip':'')},[
+    el('div',{class:'rc'+(meOk?'':' x')},[el('span',{text:'나'}),el('b',{text:label(S.mine[i])}),el('small',{text:sec(S.time[i])+'초 생각함'})]),
+    el('div',{class:'rc'+(mcOk?'':' x')},[el('span',{text:'기계'}),el('b',{text:label(j.v)}),el('small',{text:j.hit.length?qq(j.hit)+' 발견':'아는 낱말 없음'})]),
+    el('div',{class:'rc'},[el('span',{text:'정답'}),el('b',{text:label(a.a)}),el('small',{text:a.why})])
   ]));
-  var nav=el('div',{class:'qnav'});
-  if(i>0)nav.appendChild(el('button',{class:'btn sm',type:'button',text:'이전',on:{click:function(){S.i=i-1;render1();}}}));
-  if(S.mine[i]!==null)nav.appendChild(el('button',{class:'btn sm',type:'button',text:'다음',on:{click:function(){S.i=i+1;render1();}}}));
-  box.appendChild(nav);
+  box.appendChild(el('div',{class:'late'},[
+    el('p',{class:'say',text:roundLine(meOk,mcOk)}),
+    el('p',{class:'say',style:'margin-top:4px;font-weight:600',text:machineLine(a,j)}),
+    el('div',{class:'qnav'},[el('button',{class:'btn inv',type:'button',text:i===N-1?'결과 보기':'다음 판',on:{click:function(){
+      clearTimeout(revealT);S.shown[i]=true;S.i=i+1;board();render1();
+      if(S.i>=N)renderRest();
+    }}})])
+  ]));
+  clearTimeout(revealT);
+  if(S.shown[i])return;
+  if(anim)revealT=setTimeout(function(){S.shown[i]=true;board();},1500);
+  else{S.shown[i]=true;board();}
 }
 function reset(){
-  if(!confirm('내 판별과 고친 규칙을 모두 지우고 처음부터 다시 합니다.'))return;
-  S={i:0,mine:new Array(N).fill(null),marks:ADS.map(function(){return [];}),words:DEF_WORDS.slice(),cond:false,test:false};
-  render1();renderRest();window.scrollTo(0,0);
+  if(!confirm('대결 기록과 고친 규칙을 모두 지우고 처음부터 다시 합니다.'))return;
+  clearTimeout(revealT);S=fresh();board();render1();renderRest();window.scrollTo(0,0);
 }
 function myWords(i){
   var ws=ADS[i].t.split(' ');
@@ -374,7 +472,7 @@ function vCell(v,ans,lab,sub){
   return td;
 }
 function why(j,cond){
-  if(j.v)return j.hit.map(function(w){return '«'+w+'»';}).join(', ')+' 때문에';
+  if(j.v)return qq(j.hit)+' 때문에';
   if(j.hit.length&&cond)return '«'+j.hit[0]+'»은 있으나 돈 낱말이 없음';
   return '규칙 낱말 없음';
 }
@@ -386,7 +484,7 @@ function table(list,words,cond,withMine){
     var t=el('td',{class:'t'},[a.t]);
     if(withMine){var mw=myWords(i);if(mw.length)t.appendChild(el('small',{text:'내가 밑줄 친 낱말: '+mw.join(', ')}));}
     var tr=el('tr',null,[el('td',{class:'n',text:String(i+1)}),t]);
-    if(withMine)tr.appendChild(vCell(S.mine[i],a.a,'내 판단'));
+    if(withMine)tr.appendChild(vCell(S.mine[i],a.a,'내 판단',sec(S.time[i])+'초'));
     tr.appendChild(vCell(j.v,a.a,'기계 판단',why(j,cond)));
     var ans=el('td',{class:'v','data-l':'정답'},[label(a.a)]);ans.appendChild(el('small',{text:a.why}));
     tr.appendChild(ans);
@@ -396,53 +494,65 @@ function table(list,words,cond,withMine){
 }
 function scoreBox(items){
   var dl=el('dl',{class:'score'+(items.length===1?' one':'')});
-  items.forEach(function(it){dl.appendChild(el('div',null,[el('dt',{text:it[0]}),el('dd',null,[el('b',{text:String(it[1])}),' / '+it[2]])]));});
+  items.forEach(function(it){dl.appendChild(el('div',null,[el('dt',{text:it[0]}),el('dd',null,[el('b',{text:String(it[1])}),it[2]])]));});
   return dl;
 }
 
-/* ---------- 단계 2 ---------- */
+/* ---------- 대결 기록 ---------- */
 function render2(){
   var p=$('p2');p.textContent='';
-  if(!done()){p.appendChild(el('p',{class:'none',text:'단계 1에서 문구 10개를 모두 판별하면 열립니다.'}));return;}
-  p.appendChild(el('p',{class:'desc',text:'이 판별기는 문구의 뜻을 읽지 않습니다. 정해 둔 낱말이 있는지만 찾습니다.'}));
-  p.appendChild(el('p',{class:'rule',text:'기본 규칙: 문구에 규칙 낱말('+DEF_WORDS.join(', ')+')이 하나라도 있으면 유인으로 판단합니다.'}));
-  var me=0;ADS.forEach(function(a,i){if(S.mine[i]===a.a)me++;});
-  var mc=scoreOf(ADS,DEF_WORDS,false);
-  var sb=scoreBox([['내가 맞힌 수',me,N],['기계가 맞힌 수',mc,N]]);sb.style.marginTop='28px';
+  if(!done()){p.appendChild(el('p',{class:'none',text:'10판을 모두 마치면 열립니다.'}));return;}
+  p.appendChild(el('p',{class:'desc',text:'기계는 문구의 뜻을 읽지 않았습니다. 정해 둔 낱말이 있는지만 찾았습니다.'}));
+  p.appendChild(el('p',{class:'rule',text:'기계의 규칙: 문구에 규칙 낱말('+DEF_WORDS.join(', ')+')이 하나라도 있으면 유인으로 판단합니다.'}));
+  var t=tally();
+  var sb=scoreBox([['내가 맞힌 수',t[0],' / '+N],['기계가 맞힌 수',t[1],' / '+N]]);sb.style.marginTop='28px';
   p.appendChild(sb);
   var fp=[],fn=[];
   ADS.forEach(function(a,i){var v=judge(a.t,DEF_WORDS,false).v;if(v&&!a.a)fp.push(i+1);if(!v&&a.a)fn.push(i+1);});
   p.appendChild(el('p',{class:'say',text:'기계는 '+nums(fp)+'을 유인으로 잘못 잡았고, '+nums(fn)+'을 놓쳤습니다.'}));
-  p.appendChild(el('p',{class:'note',text:'잘못 잡은 문구에는 «추첨», «이벤트»가 있었습니다. 놓친 문구에는 규칙 낱말이 하나도 없었습니다.'}));
+  p.appendChild(el('p',{class:'note',text:'속은 문구에는 «추첨», «이벤트»가 있었습니다. 놓친 문구에는 규칙 낱말이 하나도 없었습니다. 내 평균 생각 시간은 '+sec(avgTime())+'초입니다.'}));
   p.appendChild(table(ADS,DEF_WORDS,false,true));
   p.appendChild(el('p',{class:'note',text:'빨간 글자는 정답과 다른 칸입니다.'}));
 }
 
-/* ---------- 단계 3 ---------- */
+/* ---------- 기계 훈련시키기 ---------- */
+function edited(){
+  S.edits++;
+  if(S.record===null&&scoreOf(ADS,S.words,S.cond)===N)S.record=S.edits;
+}
 function addWord(w){
   w=clean(String(w).trim()).replace(/\s+/g,' ');
   if(!w){toast('낱말을 입력합니다.');return false;}
   if(w.length>10){toast('낱말은 10자까지 넣을 수 있습니다.');return false;}
   if(S.words.indexOf(w)>=0){toast('이미 있는 낱말입니다.');return false;}
   if(S.words.length>=20){toast('낱말은 20개까지 넣을 수 있습니다.');return false;}
-  S.words.push(w);return true;
+  S.words.push(w);edited();return true;
 }
 function render3(keepFocus){
   var p=$('p3');p.textContent='';
-  if(!done()){p.appendChild(el('p',{class:'none',text:'단계 1을 마치면 열립니다.'}));return;}
-  p.appendChild(el('p',{class:'desc',text:'규칙 낱말을 더하거나 지웁니다. 고칠 때마다 기계가 맞힌 수가 다시 계산됩니다.'}));
+  if(!done()){p.appendChild(el('p',{class:'none',text:'대결을 마치면 열립니다.'}));return;}
+  p.appendChild(el('p',{class:'desc',text:'이번에는 내가 기계의 선생님입니다. 규칙 낱말을 더하거나 지워서 기계가 10개를 다 맞히게 만듭니다. 몇 번 만에 됩니까?'}));
 
-  p.appendChild(el('h4',{text:'규칙 낱말',style:'margin-top:0'}));
+  var sc=scoreOf(ADS,S.words,S.cond),all=sc===N;
+  p.appendChild(el('p',{class:'goal',text:'목표 10 / 10'}));
+  p.appendChild(scoreBox([['지금 기계 점수',sc,' / '+N],['고친 횟수',S.edits,'번']]));
+  var msg;
+  if(all&&S.record!==null)msg=S.record+'번 만에 10 / 10을 만들었습니다. 이제 처음 보는 문구로 시험합니다.';
+  else if(S.record!==null)msg='아까는 '+S.record+'번 만에 10 / 10이었습니다. 지금은 다시 틀리는 문구가 있습니다.';
+  else msg=S.edits?'아직 틀리는 문구가 있습니다. 아래 표의 빨간 칸을 보고 고칩니다.':'지금은 '+sc+' / '+N+'입니다. 낱말을 하나 고쳐 봅니다.';
+  p.appendChild(el('p',{class:'say'+(all?' good':''),text:msg}));
+  if(S.record!==null&&S.record>3)p.appendChild(el('p',{class:'note',text:'3번 만에 만드는 길도 있습니다. [기본 규칙으로 되돌리기]를 누르고 다시 도전해 봅니다.'}));
+
+  p.appendChild(el('h4',{text:'규칙 낱말'}));
   var ws=el('div',{class:'words'});
   if(!S.words.length)ws.appendChild(el('span',{class:'note',text:'낱말이 없습니다. 아래에서 추가합니다.'}));
   S.words.forEach(function(w,k){
-    ws.appendChild(el('span',{class:'chip'},[w,el('button',{type:'button','aria-label':w+' 지우기',text:'지우기',on:{click:function(){S.words.splice(k,1);render3();render4();}}})]));
+    ws.appendChild(el('span',{class:'chip'},[w,el('button',{type:'button','aria-label':w+' 지우기',text:'지우기',on:{click:function(){S.words.splice(k,1);edited();render3();render4();}}})]));
   });
   p.appendChild(ws);
   var inp=el('input',{type:'text',id:'wIn',maxlength:'10',placeholder:'더할 낱말',autocomplete:'off','aria-label':'더할 낱말'});
-  var form=el('form',{class:'add',on:{submit:function(e){e.preventDefault();if(addWord(inp.value)){render3(true);render4();}}}},[inp,el('button',{class:'btn inv',type:'submit',text:'추가'})]);
-  p.appendChild(form);
-  /* 내가 밑줄 친 낱말을 바로 넣어 볼 수 있게 */
+  p.appendChild(el('form',{class:'add',on:{submit:function(e){e.preventDefault();if(addWord(inp.value)){render3(true);render4();}}}},[inp,el('button',{class:'btn inv',type:'submit',text:'추가'})]));
+  /* 대결에서 밑줄 친 낱말을 바로 넣어 볼 수 있게 */
   var mine=[];
   for(var i=0;i<N;i++)myWords(i).forEach(function(w){if(mine.indexOf(w)<0&&S.words.indexOf(w)<0)mine.push(w);});
   if(mine.length){
@@ -454,42 +564,85 @@ function render3(keepFocus){
   p.appendChild(el('h4',{text:'함께 있어야 하는 조건'}));
   var seg=el('div',{class:'seg'});
   [[false,'낱말만 보기'],[true,'돈을 건다는 뜻의 낱말('+MONEY.join('·')+')이 함께 있을 때만']].forEach(function(o){
-    seg.appendChild(el('button',{type:'button','aria-pressed':S.cond===o[0]?'true':'false',text:o[1],on:{click:function(){S.cond=o[0];render3();render4();}}}));
+    seg.appendChild(el('button',{type:'button','aria-pressed':S.cond===o[0]?'true':'false',text:o[1],on:{click:function(){if(S.cond===o[0])return;S.cond=o[0];edited();render3();render4();}}}));
   });
   p.appendChild(seg);
 
   p.appendChild(el('h4',{text:'지금 규칙'}));
   p.appendChild(el('p',{class:'rule',text:ruleText(S.words,S.cond)}));
-  p.appendChild(el('div',{class:'row'},[el('button',{class:'btn sm',type:'button',text:'기본 규칙으로 되돌리기',on:{click:function(){S.words=DEF_WORDS.slice();S.cond=false;render3();render4();}}})]));
-
-  var sc=scoreOf(ADS,S.words,S.cond);
-  var sb=scoreBox([['고친 규칙으로 기계가 맞힌 수',sc,N]]);sb.style.marginTop='32px';
-  p.appendChild(sb);
-  var all=sc===N;
-  p.appendChild(el('p',{class:'say'+(all?' good':''),text:all?'10개를 모두 맞히는 규칙을 찾았습니다. 이제 처음 보는 문구로 시험합니다.':'아직 틀리는 문구가 있습니다. 표에서 빨간 칸을 보고 규칙을 고칩니다.'}));
+  p.appendChild(el('div',{class:'row'},[el('button',{class:'btn sm',type:'button',text:'기본 규칙으로 되돌리기',on:{click:function(){S.words=DEF_WORDS.slice();S.cond=false;S.edits=0;S.record=null;S.test=false;render3();render4();toast('기본 규칙으로 되돌렸습니다. 고친 횟수도 0번부터입니다.');}}})]));
   p.appendChild(table(ADS,S.words,S.cond,false));
 
   p.appendChild(el('h4',{text:'새 문구 3개로 다시 시험'}));
   if(!S.test){
-    p.appendChild(el('p',{class:'desc',style:'margin-bottom:12px',text:'규칙을 만들 때 보지 못한 문구입니다. 10개를 다 맞힌 규칙도 여기서는 틀릴 수 있습니다.'}));
+    p.appendChild(el('p',{class:'desc',style:'margin-bottom:12px',text:'기계가 한 번도 보지 못한 문구입니다. 10 / 10 기계는 여기서도 다 맞힐까요?'}));
     var r=el('div',{class:'row',style:'margin-top:0'},[el('button',{class:'btn inv',type:'button',disabled:!all,text:'새 문구로 시험하기',on:{click:function(){S.test=true;render3();render4();}}})]);
     if(!all)r.appendChild(el('button',{class:'btn',type:'button',text:'지금 규칙으로 그냥 시험하기',on:{click:function(){S.test=true;render3();render4();}}}));
     p.appendChild(r);
-    if(!all)p.appendChild(el('p',{class:'note',text:'10개를 다 맞히면 왼쪽 단추가 열립니다.'}));
+    if(!all)p.appendChild(el('p',{class:'note',text:'10 / 10을 만들면 첫 단추가 열립니다.'}));
   }else{
     var ts=scoreOf(TESTS,S.words,S.cond);
-    p.appendChild(scoreBox([['새 문구에서 기계가 맞힌 수',ts,TESTS.length]]));
-    p.appendChild(el('p',{class:'say',text:ts===TESTS.length?'새 문구 3개도 맞혔습니다. 하지만 낱말을 또 바꾼 광고가 나오면 다시 틀릴 수 있습니다.':'앞의 10개에 맞춘 규칙이 새 문구에서는 틀렸습니다. 광고는 낱말을 계속 바꿉니다.'}));
+    p.appendChild(scoreBox([['새 문구에서 기계가 맞힌 수',ts,' / '+TESTS.length]]));
+    p.appendChild(el('p',{class:'say',text:ts===TESTS.length?'새 문구 3개도 맞혔습니다. 하지만 낱말을 또 바꾼 광고가 나오면 다시 틀릴 수 있습니다.':'10개에 맞춘 기계가 새 문구에서는 틀렸습니다. 광고는 낱말을 계속 바꿉니다.'}));
     p.appendChild(table(TESTS,S.words,S.cond,false));
     p.appendChild(el('p',{class:'note',text:'이 문구도 수업용으로 꾸며 낸 문구입니다. 규칙을 고치면 이 표도 다시 계산됩니다.'}));
   }
   if(keepFocus){var n=$('wIn');if(n)n.focus();}
 }
 
-/* ---------- 단계 4 ---------- */
+/* ---------- 기계 속이기: 멀쩡한 행사 문구로만 ---------- */
+function render5(){
+  var p=$('p5');p.textContent='';
+  if(!done()){p.appendChild(el('p',{class:'none',text:'대결을 마치면 열립니다.'}));return;}
+  p.appendChild(el('p',{class:'desc',text:'도박과 아무 상관 없는 학교 행사 안내 문구를 직접 씁니다. 기계가 이것을 유인이라고 잘못 잡으면 내가 기계를 속인 것입니다. 지금 훈련시킨 규칙으로 판정합니다.'}));
+  p.appendChild(el('p',{class:'rule',style:'font-size:15px',text:'도박 광고 문구는 쓰지 않습니다. 멀쩡한 행사가 억울하게 걸리는 경우를 찾는 활동입니다.'}));
+  var inp=el('input',{type:'text',id:'fIn',maxlength:'40',placeholder:'예: 급식 잔반 없는 반 뽑기',autocomplete:'off','aria-label':'학교 행사 안내 문구'});
+  p.appendChild(el('form',{class:'add',style:'max-width:680px',on:{submit:function(e){
+    e.preventDefault();
+    var t=inp.value.trim().replace(/\s+/g,' ');
+    if(t.length<4){toast('문구를 조금 더 길게 씁니다.');return;}
+    var j=judge(t,S.words,S.cond);
+    S.last={t:t,v:j.v,hit:j.hit,money:S.cond?j.money.filter(function(w){return j.hit.indexOf(w)<0;}):[]};
+    if(j.v&&!S.fools.some(function(f){return f.t===t;}))S.fools.push(S.last);
+    render5();render4();var n=$('fIn');if(n)n.focus();
+  }}},[inp,el('button',{class:'btn inv',type:'submit',text:'기계에게 보여 주기'})]));
+  if(S.last){
+    var L=S.last;
+    p.appendChild(el('div',{class:'rv',style:'grid-template-columns:minmax(0,2fr) minmax(0,1fr)'},[
+      el('div',{class:'rc'},[el('span',{text:'내가 쓴 행사 문구'}),el('b',{style:'font-size:20px',text:L.t})]),
+      el('div',{class:'rc'+(L.v?' x':'')},[el('span',{text:'기계'}),el('b',{text:label(L.v)})])
+    ]));
+    if(L.v){
+      p.appendChild(el('p',{class:'say',text:'기계를 속였습니다. 어떤 낱말 때문일까요?'}));
+      p.appendChild(el('p',{class:'say',style:'margin-top:4px;font-weight:600',text:'걸린 낱말: '+qq(L.hit)+(L.money.length?' (돈 낱말 '+qq(L.money)+'도 함께 있었습니다)':'')+'. 멀쩡한 행사인데 낱말 때문에 가려졌습니다.'}));
+    }else{
+      p.appendChild(el('p',{class:'say',text:'기계가 속지 않았습니다. 다른 낱말로 다시 써 봅니다.'}));
+      p.appendChild(el('p',{class:'note',text:'귀띔: 기계가 아는 낱말은 '+(S.words.length?S.words.join(', ')+'입니다.':'없습니다.')+(S.cond?' 돈 낱말('+MONEY.join('·')+')도 함께 있어야 걸립니다.':'')}));
+    }
+  }
+  p.appendChild(el('h4',{text:'속인 문구 '+S.fools.length+'개'}));
+  if(!S.fools.length){p.appendChild(el('p',{class:'note',style:'margin-top:4px',text:'아직 없습니다. 반에서 누가 가장 많이 찾는지 견주어 봅니다.'}));return;}
+  var tb=el('tbody');
+  S.fools.forEach(function(f,k){
+    tb.appendChild(el('tr',null,[
+      el('td',{class:'n',text:String(k+1)}),
+      el('td',{class:'t',text:f.t}),
+      el('td',{class:'v x','data-l':'걸린 낱말',text:f.hit.join(', ')}),
+      el('td',{class:'v'},[el('button',{class:'btn sm',type:'button',text:'지우기','aria-label':(k+1)+'번 문구 지우기',on:{click:function(){S.fools.splice(k,1);render5();render4();}}})])
+    ]));
+  });
+  p.appendChild(el('div',{class:'tw',style:'margin-top:8px'},[el('table',null,[el('thead',null,[el('tr',null,['번호','내가 쓴 행사 문구','걸린 낱말',''].map(function(h){return el('th',{text:h});}))]),tb])]));
+  p.appendChild(el('p',{class:'note',text:'이 목록은 화면에만 있습니다. 새로 고치면 사라집니다.'}));
+}
+
+/* ---------- 정리 ---------- */
 function summary(){
-  var s=ruleText(S.words,S.cond)+'\n이 규칙은 문구 10개 가운데 '+scoreOf(ADS,S.words,S.cond)+'개를 맞혔습니다.';
+  var t=tally();
+  var s='[사람 대 기계] 나 '+t[0]+' : '+t[1]+' 기계, 내 평균 생각 시간 '+sec(avgTime())+'초\n';
+  s+='[내가 훈련시킨 규칙] '+ruleText(S.words,S.cond)+'\n';
+  s+='이 규칙은 문구 10개 가운데 '+scoreOf(ADS,S.words,S.cond)+'개를 맞혔습니다.'+(S.record!==null?' ('+S.record+'번 만에 10 / 10)':'');
   if(S.test)s+='\n새 문구 3개 가운데 '+scoreOf(TESTS,S.words,S.cond)+'개를 맞혔습니다.';
+  if(S.fools.length)s+='\n[기계를 속인 행사 문구] '+S.fools.map(function(f){return f.t+' → '+f.hit.join(', ');}).join(' / ');
   return s;
 }
 function render4(){
@@ -499,23 +652,23 @@ function render4(){
   sum.appendChild(el('em',{text:'돈을 거는지와 누가 이득을 보는지'}));
   sum.appendChild(document.createTextNode('를 봅니다. 낱말을 바꾼 새 광고는 기계가 놓치고, 멀쩡한 행사는 잘못 가릴 수 있습니다. 마지막 판단은 사람이 합니다.'));
   p.appendChild(sum);
-  if(!done()){p.appendChild(el('p',{class:'note',text:'단계 1을 마치면 내가 만든 규칙이 여기에 문장으로 정리됩니다.'}));return;}
-  p.appendChild(el('h4',{text:'내가 만든 규칙'}));
+  if(!done()){p.appendChild(el('p',{class:'note',text:'대결을 마치면 내 기록과 규칙이 여기에 정리됩니다.'}));return;}
+  p.appendChild(el('h4',{text:'오늘의 기록'}));
   p.appendChild(el('pre',{id:'sumText',text:summary()}));
   p.appendChild(el('div',{class:'row',style:'margin-top:0'},[el('button',{class:'btn inv',type:'button',text:'복사',on:{click:function(){copy(summary());}}})]));
-  p.appendChild(el('p',{class:'note',text:'복사한 문장을 활동지에 옮겨 적습니다.'}));
+  p.appendChild(el('p',{class:'note',text:'복사한 기록을 활동지에 옮겨 적습니다.'}));
 }
 function copy(text){
   function fb(){
     var ta=el('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(ta);ta.select();
     var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-    document.body.removeChild(ta);toast(ok?'복사했습니다.':'복사하지 못했습니다. 문장을 길게 눌러 복사합니다.');
+    document.body.removeChild(ta);toast(ok?'복사했습니다.':'복사하지 못했습니다. 기록을 길게 눌러 복사합니다.');
   }
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){toast('복사했습니다.');},fb);else fb();
 }
-function renderRest(){render2();render3();render4();}
+function renderRest(){render2();render3();render5();render4();}
 
-render1();renderRest();
+board();render1();renderRest();
 })();
 </script>
 </body>
