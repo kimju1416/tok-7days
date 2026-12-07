@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가짜 당첨 인증 가려내기 — STOP 도박예방교육 활동지</title>
+<meta property="og:title" content="가짜 당첨 인증 가려내기 — STOP 도박예방교육 활동지">
+<meta property="og:description" content="중학교 3학년 · 창의적 체험활동 · 인쇄와 PDF 저장">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+/* =========================================================
+   5E 수능 틀(KICE_STANDARD) → CSS 대응
+   용지 A4 · 여백 15mm · 2단(단 간격 8mm, 단 폭 86mm)
+   본문 함초롬바탕 11pt · 자간 −5% · 줄 간격 160% · 양쪽 정렬 · 어절 단위 줄 나눔
+   상자 선 0.3pt · 〈보기〉 제목은 위 선 가운데 · ㄱ.ㄴ.ㄷ. 내어쓰기
+   ========================================================= */
+:root{
+  --serif:"함초롬바탕","HCR Batang","Noto Serif KR","Batang","바탕",serif;
+  --sans:"함초롬돋움","HCR Dotum","Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;
+  --ui:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
+  --fs:11pt;            /* 본문 */
+  --lh:1.6;             /* 줄 간격 160% */
+  --ls:-0.03em;         /* 자간 −5%·장평 95를 화면에서 비슷하게 */
+  --rule:0.3pt;         /* 상자·표 선 */
+  --num-indent:3.06mm;  /* 문항 번호 내어쓰기 */
+  --col-gap:8mm;
+  --ink:#111;
+  --paper:#fff;
+  --muted:#6b6f76;
+  --accent:#1d4ed8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#e9eaee;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:var(--fs);
+  line-height:var(--lh);
+  letter-spacing:var(--ls);
+  word-break:keep-all;         /* 어절 단위 줄 나눔(BREAK_WORD) */
+  overflow-wrap:anywhere;
+  text-align:justify;text-justify:inter-character;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+
+/* ---------- 화면용 도구 막대 (인쇄 안 됨) ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px 16px;background:#1b2434;color:#e8edf5;
+  font-family:var(--ui);font-size:13px;letter-spacing:0;text-align:left;
+}
+.toolbar .title{font-weight:700;margin-right:auto}
+.toolbar button{
+  font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #3b4a63;
+  background:#243049;color:#e8edf5;cursor:pointer
+}
+.toolbar button[aria-pressed="true"]{background:#152137;border-color:#6ba4f8;color:#cfe0ff}
+.toolbar .hint{color:#9fb0cc;font-size:12px}
+
+/* ---------- 종이 ---------- */
+.sheet{
+  width:210mm;height:297mm;margin:16px auto;padding:15mm;
+  background:var(--paper);box-shadow:0 2px 14px rgba(0,0,0,.14);
+  position:relative;display:flex;flex-direction:column
+}
+.sheet + .sheet{margin-top:24px}
+
+/* ---------- 머리 (학습지 제목 줄) ---------- */
+.head{font-family:var(--sans);letter-spacing:0;text-align:left;margin-bottom:4mm}
+.head .meta{display:flex;justify-content:space-between;font-size:9.5pt;color:#333}
+.head h1{
+  font-family:var(--serif);font-size:17pt;font-weight:700;letter-spacing:-0.02em;
+  margin:1.5mm 0 1mm;text-align:center
+}
+.head .sub{text-align:center;font-size:10pt;color:#333;margin:0 0 2.5mm}
+.head .idbox{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:var(--rule) solid var(--ink);font-size:10pt
+}
+.head .idbox div{padding:1.2mm 2mm;border-left:var(--rule) solid var(--ink);min-height:7mm;display:flex;gap:2mm;align-items:center}
+.head .idbox div:first-child{border-left:0}
+.head .idbox b{font-weight:600;color:#333;white-space:nowrap}
+.head .idbox span{flex:1;border-bottom:0}
+.head .rule{border-top:1pt solid var(--ink);margin-top:3mm}   /* 수능 문제지 맨 위 굵은 줄 */
+.head .std{font-size:9pt;color:#444;margin-top:1.5mm}
+.head .std code{font-family:var(--sans);background:#f1f3f6;padding:0 .3em;border-radius:3px}
+
+/* ---------- 본문 2단 ---------- */
+.cols{flex:1 1 auto;min-height:0;column-count:2;column-gap:var(--col-gap);column-rule:0.2pt solid #999;column-fill:auto}
+.head,.answer-key h2,.keytable{flex:none}
+/* 넘침 표시(화면 전용): 내용이 두 단을 넘으면 오른쪽으로 삐져나오고 배지가 뜬다 */
+@media print{.overflow-warn{display:none}}
+.overflow-warn{position:absolute;top:4mm;right:4mm;z-index:2;background:#c0392b;color:#fff;font-family:var(--ui);font-size:12px;letter-spacing:0;padding:4px 10px;border-radius:6px}
+body.one .cols{column-count:1;column-rule:none}
+
+/* ---------- 섹션 제목 ---------- */
+.sec{
+  break-inside:avoid;break-after:avoid;
+  font-family:var(--sans);font-weight:700;font-size:10.5pt;letter-spacing:0;text-align:left;
+  margin:0 0 2.5mm;padding:1.2mm 2.5mm;background:#f1f3f6;border-left:1.2mm solid #1b2434
+}
+.q + .sec, .summary + .sec{margin-top:5mm}
+
+/* ---------- 핵심 정리 상자 (빈칸 채우기) ---------- */
+.summary{
+  break-inside:avoid;border:var(--rule) solid var(--ink);
+  padding:2.2mm 3mm 1.8mm;margin:0 0 3.2mm
+}
+.summary .t{font-family:var(--sans);font-weight:700;font-size:10pt;letter-spacing:0;margin:0 0 1mm}
+.summary ul{margin:0;padding-left:4mm}
+.summary li{margin:0}
+.blank{
+  display:inline-block;min-width:14mm;border-bottom:0.5pt solid var(--ink);
+  text-align:center;color:transparent;cursor:pointer;vertical-align:baseline;padding:0 1mm
+}
+.blank::before{content:"(";color:var(--ink)} .blank::after{content:")";color:var(--ink)}
+body.teacher .blank, .blank.open{color:#c0392b;font-weight:700}
+
+/* ---------- 문항 ---------- */
+.q{break-inside:avoid;margin:0 0 4.6mm;display:grid;grid-template-columns:max-content 1fr;column-gap:1.2mm;align-items:baseline}
+.q > .num{grid-column:1;grid-row:1;font-weight:700;white-space:nowrap}
+.q > :not(.num){grid-column:2}
+.q .pts{white-space:nowrap}             /* 「[3점]」은 앞 낱말과 붙임 */
+.q .neg{text-decoration:underline;text-underline-offset:.12em}   /* 부정형 발문 밑줄 */
+.q .passage{margin:0}
+.q .ask{margin:0}
+.passage + .ask{margin-top:2.0mm}
+
+/* 자료 상자 (설명·조건·대화) : 왼쪽 선=본문 시작선, 안쪽 왼쪽 3.0 / 위 2.2 / 아래 1.8mm */
+.box{
+  break-inside:avoid;border:var(--rule) solid var(--ink);
+  margin:2.8mm 0 3.2mm;padding:2.2mm 2.3mm 1.8mm 3mm
+}
+.box p{margin:0}
+.box .lab{font-family:var(--sans);font-weight:600;letter-spacing:0}
+.box.dialog p{padding-left:10.4mm;text-indent:-10.4mm}   /* 「철수:」 이름표 폭만큼 내어쓰기 */
+.box .caption, .fig .caption{text-align:center;margin-top:1mm;font-size:10pt}
+
+/* 실험 상자 : 〔실험 과정〕〔실험 결과〕, 과정 내어쓰기 */
+.exp{break-inside:avoid;border:var(--rule) solid var(--ink);margin:2.8mm 0 3.2mm;padding:2.2mm 2.3mm 1.8mm 3mm}
+.exp .lab{display:block;font-family:var(--sans);font-weight:600;letter-spacing:0;margin:0 0 .5mm}
+.exp ol{margin:0;padding-left:6mm}
+.exp ol li{margin:0}
+.exp .lab + .lab, .exp ol + .lab, .exp table + .lab{margin-top:1.5mm}
+
+/* 그림·자료 나란히 */
+.row{display:flex;gap:3mm;align-items:flex-start;margin:2mm 0}
+.row > *{flex:1;min-width:0}
+.fig{break-inside:avoid;text-align:center;margin:2mm 0}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig img{max-width:100%;height:auto}
+.fig.side{float:right;width:36%;margin:0 0 1mm 3mm}   /* 글 옆 작은 자료(장치 그림 오른쪽 위 36%) */
+
+/* 표 : 가는 검은 선, 머리칸 돋움체, 값 바탕체, 10pt·130% */
+table.tbl{border-collapse:collapse;margin:1.5mm auto;font-size:10pt;line-height:1.3;text-align:center}
+table.tbl th,table.tbl td{border:var(--rule) solid var(--ink);padding:0.4mm 1.2mm}
+table.tbl th{font-family:var(--sans);font-weight:500;letter-spacing:0;font-size:9.5pt}
+table.tbl td i, .var{font-style:italic}            /* 물리량(변수)만 기울임, 숫자·단위는 바로 */
+table.tbl .foot{font-size:9pt;text-align:left;border:0;padding-top:.5mm}
+
+/* 〈보기〉 상자 : 제목이 위 선 가운데, 안쪽 왼쪽 3.0 / 위 4.0 / 아래 1.8mm, 줄 간격 150% */
+.bogi{
+  break-inside:avoid;position:relative;border:var(--rule) solid var(--ink);
+  margin:3.0mm 0 3.2mm;padding:2.6mm 2.3mm 1.8mm 3mm;line-height:1.5
+}
+.bogi .t{
+  position:absolute;top:-0.75em;left:50%;transform:translateX(-50%);
+  background:var(--paper);padding:0 2mm;font-weight:400;letter-spacing:.35em;white-space:nowrap
+}
+.bogi ul{list-style:none;margin:0;padding:0}
+.bogi li{padding-left:5mm;text-indent:-5mm;margin:0}
+.bogi li .k{display:inline-block;width:5mm;text-indent:0}
+.bogi.inline ul{display:flex;gap:6mm;flex-wrap:wrap}      /* 짧으면 한 줄에 나란히 */
+.bogi.inline li{padding-left:0;text-indent:0}
+
+/* 선지 : 첫 선지는 본문 시작선. 5개 한 줄 / 3+2 / 세로 */
+.choices{list-style:none;margin:3.05mm 0 0;padding:0}
+.choices li{padding-left:5mm;text-indent:-5mm;margin:0}
+.choices li .k{display:inline-block;width:5mm;text-indent:0}
+.choices.row5{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between}
+.choices.row5 li,.choices.row3 li{padding-left:0;text-indent:0;white-space:nowrap}
+.choices.row3{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:4mm}
+.choices.row2{display:grid;grid-template-columns:repeat(2,1fr)}
+.choices.row5 li .k,.choices.row3 li .k,.choices.row2 li .k{width:auto;margin-right:.4em}
+.choices.pair table{border-collapse:collapse;margin:0}
+.choices.pair td{padding:0 2.5mm 0 0;vertical-align:top}
+/* 대응 선지(A·B·C 3값 2열, 열 제목 밑줄, 테두리 없음) */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:0 4mm;margin-top:3.05mm}
+.match .hd{display:grid;grid-template-columns:5mm 1fr 1fr 1fr;text-align:center}
+.match .hd span{text-decoration:underline;text-underline-offset:.15em;font-weight:400}
+.match .hd span:first-child{text-decoration:none}
+.match .ln{display:grid;grid-template-columns:5mm 1fr 1fr 1fr;text-align:center}
+.match .ln span:first-child{text-align:left}
+
+/* 서술형 답란 */
+.answer-area{break-inside:avoid;border:var(--rule) solid var(--ink);margin-top:2.5mm;padding:1.5mm 2mm;min-height:18mm;position:relative}
+.answer-area.lines{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(6.5mm - 0.3pt),#999 calc(6.5mm - 0.3pt),#999 6.5mm);background-origin:content-box}
+.answer-area .lab{position:absolute;top:0.8mm;left:2mm;font-family:var(--sans);font-size:8.5pt;color:var(--muted);letter-spacing:0}
+
+/* 교사용 정답 표시(문항 옆) */
+.ans-inline{display:none;font-family:var(--sans);font-size:9pt;color:#c0392b;letter-spacing:0;margin-left:2mm}
+body.teacher .ans-inline{display:inline}
+
+/* ---------- 정답·해설 쪽 ---------- */
+.answer-key{break-before:page;page-break-before:always}
+body.student .answer-key{display:none}
+.answer-key h2{font-family:var(--sans);font-size:13pt;letter-spacing:0;text-align:left;margin:0 0 3mm;padding-bottom:1.5mm;border-bottom:1pt solid var(--ink)}
+.keytable{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:10pt;letter-spacing:0;text-align:center;margin-bottom:5mm}
+.keytable th,.keytable td{border:var(--rule) solid var(--ink);padding:1mm}
+.keytable th{background:#f1f3f6;font-weight:600}
+.sol{break-inside:avoid;margin:0 0 3mm;display:grid;grid-template-columns:max-content 1fr;column-gap:1.2mm;align-items:baseline}
+.sol > .num{grid-column:1;grid-row:1;font-weight:700;white-space:nowrap}
+.sol > .a{grid-column:2;grid-row:1}
+.sol > p{grid-column:2}
+.sol .a{font-family:var(--sans);font-weight:700;letter-spacing:0;color:#c0392b}
+.sol .why{margin:0}
+.sol .std{font-size:9pt;color:var(--muted);font-family:var(--sans);letter-spacing:0}
+.sol .trap{font-size:9.5pt;color:#444}
+.sol .trap b{font-family:var(--sans);letter-spacing:0;font-weight:600}
+
+/* 바닥 */
+.foot{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;justify-content:space-between;font-family:var(--sans);font-size:8.5pt;color:var(--muted);letter-spacing:0;text-align:left}
+
+/* ---------- 인쇄 ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .toolbar{display:none}
+  .sheet{margin:0;box-shadow:none;width:210mm;height:297mm;overflow:hidden;page-break-after:always}
+  .sheet:last-child{page-break-after:auto}
+  .blank{cursor:default}
+}
+@media screen and (max-width:900px){
+  .sheet{width:auto;height:auto;min-height:0;padding:8mm}
+  .cols{column-count:1}
+}
+
+/* =========================================================
+   [추가 기능] 요청할 때만 쓰는 테마·부품 — references/themes.md, references/exam-mode.md
+   body 요소에 data-theme이 없고 아래 부품 클래스를 쓰지 않으면 지면은 위 기본(평가원) 그대로다.
+   테마는 「문항 바깥」(머리·섹션 제목·핵심 정리·답란·글꼴)만 바꾼다. 문항 안쪽 치수는 건드리지 않는다.
+   ========================================================= */
+
+/* ---------- 공통 부품 (어느 테마에서나) ---------- */
+/* A형/B형 표시 */
+.form-mark{display:inline-block;font-family:var(--sans);font-size:10pt;font-weight:700;letter-spacing:0;line-height:1.5;border:0.8pt solid var(--ink);padding:0 2mm;margin-left:2.5mm;vertical-align:middle}
+/* 서술형 채점 기준표(.sol 안) : .rubric=채점 요소별 배점(합이 문항 배점과 같아야 함) / .rubric-lv=수준별 예시 답안 */
+.sol > table,.sol > div{grid-column:2}
+table.rubric,table.rubric-lv{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:9.5pt;line-height:1.35;letter-spacing:0;text-align:left;margin:1mm 0 1.5mm}
+.rubric th,.rubric td,.rubric-lv th,.rubric-lv td{border:var(--rule) solid var(--ink);padding:.6mm 1.5mm;vertical-align:top}
+.rubric th,.rubric-lv th{background:#f1f3f6;font-weight:600;text-align:center}
+.rubric td.p,.rubric-lv td.p{width:12mm;text-align:center;white-space:nowrap}
+.rubric-lv td.lv{width:10mm;text-align:center;font-weight:600}
+/* 번호 이름표가 긴 해설(「[서술형 1]」)은 .sol.wide, 한 단으로 넓게 쓸 쪽은 .cols.single */
+.sol.wide{display:block}
+.sol.wide > .num{margin-right:1.5mm}
+.sol.wide > .why{margin-top:.8mm}
+.cols.single{column-count:1;column-rule:none}
+/* 해설 속 선지 번호(B형을 만들 때 스크립트가 번호를 다시 맞춘다) */
+.sol .c{font-weight:inherit}
+/* 답란 변형 : 모눈 / 점 */
+.answer-area.grid{background-image:linear-gradient(#c5c8ce 0.25pt,transparent 0.25pt),linear-gradient(90deg,#c5c8ce 0.25pt,transparent 0.25pt);background-size:5mm 5mm;background-origin:border-box}
+.answer-area.dots{background-image:radial-gradient(circle,#8d939c 0.4pt,transparent 0.5pt);background-size:5mm 5mm;background-origin:border-box}
+
+/* ---------- 테마 1: 정기고사 (data-theme="exam") ---------- */
+.exam-head{flex:none;font-family:var(--sans);letter-spacing:0;text-align:left;margin-bottom:4.5mm}
+.exam-head .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:4mm;border-top:1.2pt solid var(--ink);border-bottom:var(--rule) solid var(--ink);padding:2.8mm 0 2.4mm}
+.exam-head .term{font-size:10pt;line-height:1.45}
+.exam-head .term b{display:block;font-size:11.5pt;font-weight:700}
+.exam-head h1{font-family:var(--serif);font-size:22pt;font-weight:700;letter-spacing:.12em;line-height:1.2;margin:0;text-align:center;white-space:nowrap}
+.exam-head h1 .form-mark{letter-spacing:0}
+.exam-head .info{justify-self:end;border-collapse:collapse;font-size:9.5pt;line-height:1.5}
+.exam-head .info th{font-weight:600;text-align:left;padding:0 3mm 0 0;color:#333;white-space:nowrap}
+.exam-head .info td{padding:0;white-space:nowrap}
+.exam-head .idrow{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;font-size:10pt;border-bottom:1.2pt solid var(--ink)}
+.exam-head .idrow div{display:flex;gap:2mm;align-items:center;min-height:8mm;padding:1.2mm 2mm;border-left:var(--rule) solid var(--ink)}
+.exam-head .idrow div:first-child{border-left:0;padding-left:0}
+.exam-head .idrow b{font-weight:600;color:#333;white-space:nowrap}
+.notice{position:relative;border:var(--rule) solid var(--ink);margin:4.2mm 0 0;padding:2.6mm 3mm 1.6mm;font-size:9.5pt;line-height:1.5}
+.notice .t{position:absolute;top:-0.78em;left:3mm;background:var(--paper);padding:0 1.8mm;font-weight:700}
+.notice ol,.notice ul{margin:0;padding-left:4.5mm}
+.notice li{margin:0}
+/* 2쪽부터 맨 위에 두는 작은 머리 */
+.run-head{flex:none;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:9.5pt;letter-spacing:0;text-align:left;border-bottom:1pt solid var(--ink);padding-bottom:1.5mm;margin-bottom:4.5mm}
+.run-head b{font-size:11pt}
+/* 마지막 문항 뒤 */
+.end-mark{break-inside:avoid;margin-top:6mm;font-family:var(--sans);letter-spacing:0;font-size:9.5pt;text-align:left}
+.end-mark b{display:block;text-align:center;font-size:10.5pt;letter-spacing:.3em;margin-bottom:1.8mm}
+.end-mark p{margin:0;border:var(--rule) solid var(--ink);padding:1.4mm 2.5mm;line-height:1.45}
+/* 서술형 답안지(별지) : 학생에게 나눠 주는 쪽. 한 단으로 고정 */
+.essay-sheet .cols{column-count:1;column-rule:none}
+.essay-box{break-inside:avoid;border:0.8pt solid var(--ink);margin:0 0 4mm}
+.essay-box .bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:10pt;letter-spacing:0;text-align:left;border-bottom:var(--rule) solid var(--ink);padding:1mm 2.5mm;background:#f1f3f6}
+.essay-box .bar b{font-weight:700}
+.essay-box .bar .score{display:inline-flex;align-items:center;gap:1.5mm;font-size:9pt}
+.essay-box .bar .score i{display:inline-block;width:14mm;height:6mm;border:var(--rule) solid var(--ink);background:var(--paper)}
+.essay-box .answer-area{border:0;margin:0}
+.essay-box .answer-area.lines{background:linear-gradient(to top,#8f949b 0.6pt,transparent 0.6pt) left top/100% 8mm repeat-y}
+body[data-theme="exam"] .sec{background:none;border-left:0;border-bottom:var(--rule) solid var(--ink);padding:0 0 1mm;margin-bottom:3.2mm}
+
+/* ---------- 테마 2: 모던 학습지 (data-theme="modern") ---------- */
+body[data-theme="modern"],body[data-theme="activity"]{
+  --serif:"Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;
+  --sans:"Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",sans-serif;
+  --ls:-0.012em;--fs:10.5pt;--col-gap:10mm;
+  text-align:left;
+}
+body[data-theme="modern"] .cols,body[data-theme="activity"] .cols{column-rule:0}
+body[data-theme="modern"] .head,body[data-theme="activity"] .head{margin-bottom:5mm}
+body[data-theme="modern"] .head .meta,body[data-theme="activity"] .head .meta{font-size:9pt;color:var(--muted)}
+body[data-theme="modern"] .head h1,body[data-theme="activity"] .head h1{text-align:left;font-size:19pt;font-weight:800;letter-spacing:-0.025em;line-height:1.25;margin:1.2mm 0 .8mm}
+body[data-theme="modern"] .head .sub,body[data-theme="activity"] .head .sub{text-align:left;color:var(--muted);margin-bottom:3mm}
+body[data-theme="modern"] .head .idbox,body[data-theme="activity"] .head .idbox{border:0;border-top:1pt solid var(--ink);border-bottom:var(--rule) solid var(--ink)}
+body[data-theme="modern"] .head .idbox div,body[data-theme="activity"] .head .idbox div{border-left:0;padding-left:0}
+body[data-theme="modern"] .head .rule,body[data-theme="activity"] .head .rule{border-top:0;margin-top:0}
+body[data-theme="modern"] .head .std,body[data-theme="activity"] .head .std{color:var(--muted);margin-top:2mm}
+body[data-theme="modern"] .head .std code,body[data-theme="activity"] .head .std code{background:none;padding:0;font-weight:600;color:var(--ink)}
+body[data-theme="modern"] .sec,body[data-theme="activity"] .sec{background:none;border-left:0;border-bottom:1pt solid var(--ink);padding:0 0 1.2mm;margin-bottom:3.4mm;font-size:11pt;font-weight:800;letter-spacing:-0.01em}
+body[data-theme="modern"] .summary{border:0;background:#f3f4f6;border-radius:1.5mm;padding:3mm 3.5mm 2.6mm;margin-bottom:4mm}
+body[data-theme="modern"] .q{margin-bottom:5.6mm}
+body[data-theme="modern"] .q > .num{font-weight:800}
+body[data-theme="modern"] .box,body[data-theme="modern"] .exp,body[data-theme="modern"] .bogi,body[data-theme="modern"] .answer-area,
+body[data-theme="activity"] .box,body[data-theme="activity"] .exp,body[data-theme="activity"] .bogi,body[data-theme="activity"] .answer-area{border-radius:1.2mm;border-color:#4a4f57}
+body[data-theme="modern"] table.tbl th,body[data-theme="activity"] table.tbl th{background:#f3f4f6;font-weight:600}
+body[data-theme="modern"] .keytable th,body[data-theme="activity"] .keytable th{background:#f3f4f6}
+
+/* ---------- 테마 3: 활동지 (data-theme="activity") — 실기·탐구·생각 쓰기. 1단 권장(body class에 one) ---------- */
+body[data-theme="activity"]{--fs:11pt}
+.goal{break-inside:avoid;font-family:var(--sans);letter-spacing:0;text-align:left;border-left:1mm solid var(--ink);padding:.6mm 0 .6mm 3mm;margin:0 0 5mm}
+.goal .t{display:block;font-size:9pt;font-weight:700;color:var(--muted);margin-bottom:.3mm}
+.goal p{margin:0}
+.task{break-inside:avoid;margin:0 0 5.5mm}
+.task > .th{break-after:avoid;display:flex;align-items:center;gap:2.5mm;font-family:var(--sans);letter-spacing:0;text-align:left;border-bottom:1pt solid var(--ink);padding-bottom:1.3mm;margin-bottom:2.6mm}
+.task > .th .no{flex:none;font-size:9.5pt;font-weight:800;line-height:1.5;background:var(--ink);color:#fff;padding:0 2.4mm;border-radius:1mm;white-space:nowrap}
+.task > .th b{font-size:12pt;font-weight:700}
+.task > .th .time{margin-left:auto;font-size:9pt;color:var(--muted);white-space:nowrap}
+.task > p{margin:0 0 1.8mm}
+.task .q{margin-bottom:4mm}
+table.tbl.fill{width:100%;margin:2mm 0}
+table.tbl.fill td{height:9mm}
+table.tbl.fill td.l,table.tbl.fill th.l{text-align:left}
+table.tbl.check{width:100%;margin:2mm 0}
+table.tbl.check td.l{text-align:left}
+table.tbl.check td.c{width:14mm;font-size:12pt;line-height:1}
+
+/* ---------- 테마 4: 쪽지시험 (data-theme="quiz") — A4 한 장에 A5 두 벌. 가운데를 잘라 나눠 준다 ---------- */
+.sheet.duo{padding:0;display:block}
+.sheet.duo .half{height:148.5mm;padding:10mm 13mm 8mm;display:flex;flex-direction:column;position:relative}
+.sheet.duo .half + .half{border-top:0.6pt dashed #777}
+.head.mini{display:flex;align-items:baseline;gap:3.5mm;border-bottom:1pt solid var(--ink);padding-bottom:1.6mm;margin-bottom:3.4mm}
+.head.mini h1{flex:none;font-size:13pt;margin:0;text-align:left}
+.head.mini .sub{margin:0;font-size:9.5pt;text-align:left}
+.head.mini .who{margin-left:auto;font-size:9.5pt;white-space:nowrap}
+.head.mini .who i{display:inline-block;width:9mm;border-bottom:0.5pt solid var(--ink);font-style:normal}
+.head.mini .who i.w{width:24mm}
+body[data-theme="quiz"]{--fs:10.5pt}
+body[data-theme="quiz"] .q{margin-bottom:3.6mm}
+@media screen and (max-width:900px){
+  .sheet.duo .half{height:auto;padding:8mm}
+  .sheet.duo .half + .half{display:none}
+  .exam-head .top{grid-template-columns:1fr}
+  .exam-head .info{justify-self:start}
+}
+</style>
+</head>
+<body class="student one" data-theme="activity">
+
+<div class="toolbar">
+  <span class="title">가짜 당첨 인증 가려내기 · 활동지</span>
+  <button id="btnStudent" aria-pressed="true">학생용</button>
+  <button id="btnTeacher" aria-pressed="false">교사용(지도 참고)</button>
+  <button id="btnCols" aria-pressed="false">1단</button>
+  <button id="btnPrint">인쇄 / PDF 저장</button>
+  <a href="../archive.html#sWs" style="color:inherit;font-size:13px;margin-left:8px">자료 모음으로</a>
+</div>
+
+<section class="sheet">
+<header class="head">
+<div class="meta"><span>중학교 3학년 · 창의적 체험활동</span><span>S 살펴보기 · T 따져 보기</span></div>
+<h1>가짜 당첨 인증 가려내기</h1>
+<p class="sub">STOP 도박예방교육 › 3학년 표준 프로그램 1회 · 알아보고 따져 보기</p>
+<div class="idbox"><div><b>학년</b><span></span></div><div><b>반</b><span></span></div><div><b>번호</b><span></span></div><div><b>이름</b><span></span></div></div>
+</header>
+<div class="cols">
+<div class="goal"><span class="t">오늘의 목표</span><p>당첨 인증 글에서 확인할 수 없는 것을 찾고, 딴 사람만 눈에 띄는 까닭을 확률로 설명할 수 있다.</p></div>
+<section class="task">
+<div class="th"><span class="no">활동 1 · S</span><b>인증 글 뜯어보기</b><span class="time">15분</span></div>
+<div class="box"><b>수업용으로 꾸며 낸 글</b><br>어제 5만 원으로 시작해서 3시간 만에 120만 원. 인증 사진 올린다. 방법 궁금한 사람은 쪽지 줘. 자리 얼마 안 남았음.</div>
+<table class="tbl fill"><colgroup><col style="width:32%"><col style="width:26%"><col style="width:42%"></colgroup><thead><tr><th>살펴볼 것</th><th>이 글로 확인할 수 있는가</th><th>그렇게 본 까닭</th></tr></thead><tbody><tr><td>정말로 딴 돈인가</td><td></td><td></td></tr><tr><td>잃은 날은 며칠인가</td><td></td><td></td></tr><tr><td>글쓴이가 얻는 것은 무엇인가</td><td></td><td></td></tr><tr><td>AI가 찾았는데 내가 놓친 것</td><td></td><td></td></tr></tbody></table>
+</section>
+
+<section class="task">
+<div class="th"><span class="no">활동 2 · T</span><b>320명의 반반 게임</b><span class="time">15분</span></div>
+<p>320명이 맞힐 확률이 반반인 게임을 다섯 번씩 합니다. 회차마다 <b>그때까지 모두 맞힌 사람</b>이 평균 몇 명인지 쓰시오.</p>
+<table class="tbl fill"><thead><tr><th>시작</th><th>1회 뒤</th><th>2회 뒤</th><th>3회 뒤</th><th>4회 뒤</th><th>5회 뒤</th></tr></thead><tbody><tr><td>320명</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">다섯 번을 모두 맞힌 사람만 인증 글을 올린다면, 글을 보는 사람은 어떤 착각을 하게 되는지 쓰시오.</p><div class="answer-area lines" style="min-height:16mm"></div></article>
+<article class="q" data-no="2" data-type="Q-ESSAY"><span class="num">2.</span><p class="ask">다섯 번을 모두 맞힌 사람이 여섯 번째에도 맞힐 확률을 쓰고, 그 까닭을 쓰시오.</p><div class="answer-area lines" style="min-height:8mm"></div></article>
+</section>
+
+<section class="task">
+<div class="th"><span class="no">돌아보기</span><b>STOP 체크리스트</b></div>
+<table class="tbl check"><thead><tr><th>점검 내용</th><th>잘함</th><th>보통</th><th>노력</th></tr></thead><tbody><tr><td class="l">인증 글에서 확인할 수 없는 것을 짚을 수 있다. (S)</td><td class="c">□</td><td class="c">□</td><td class="c">□</td></tr><tr><td class="l">딴 사람만 눈에 띄는 까닭을 확률로 설명할 수 있다. (T)</td><td class="c">□</td><td class="c">□</td><td class="c">□</td></tr></tbody></table>
+</section>
+</div>
+<footer class="foot"><span>STOP 도박예방교육 · 3학년 1회</span><span>1 / 1</span></footer>
+</section>
+
+<section class="sheet answer-key">
+<h2>지도 참고 — 가짜 당첨 인증 가려내기</h2>
+<div class="cols">
+<div class="sol wide"><span class="num">흐름</span><span class="a">45분</span><p class="why">도입 5분(7일의 톡 속 인증 톡) → 활동 1(15분, 학생이 먼저 판단한 뒤 AI 결과와 견줌) → 활동 2(15분) → 체크리스트(10분).</p></div>
+<div class="sol wide"><span class="num">활동 1</span><span class="a">예시</span><p class="why">정말로 딴 돈인가: 확인할 수 없다. 화면 사진은 쉽게 고칠 수 있고 남의 것을 가져올 수도 있다. 잃은 날: 확인할 수 없다. 딴 날만 올린다. 글쓴이가 얻는 것: 짐작할 수 있다. 쪽지로 끌어들여 가입시키면 추천 수수료를 받는다. «자리 얼마 안 남았음»은 시간 압박이다.</p></div>
+<div class="sol wide"><span class="num">활동 2</span><span class="a">정답</span><p class="why">160명, 80명, 40명, 20명, 10명. 다섯 번을 모두 맞힐 확률은 1/32이므로 320 × 1/32 = 10명.</p></div>
+<div class="sol"><span class="num">1.</span><span class="a">예시 답안</span><p class="why">진 310명은 글을 올리지 않으므로 이긴 10명의 글만 보인다. 보는 사람은 이기는 사람이 많고 이기는 방법이 따로 있다고 착각한다.</p><p class="trap"><b>살펴볼 점</b> ① 지는 쪽이 보이지 않는다는 점 ② 운을 실력이나 비법으로 잘못 본다는 점</p></div>
+<div class="sol"><span class="num">2.</span><span class="a">정답</span><p class="why">1/2. 앞의 결과는 다음 결과에 영향을 주지 않는다. 다섯 번을 맞힌 것은 방법이 있어서가 아니라 320명 가운데 누군가는 그렇게 되기 때문이다.</p></div>
+</div>
+<footer class="foot"><span>교사용 — 학생 배부 시 이 쪽을 제외</span><span></span></footer>
+</section>
+<script>
+(function(){
+  var body=document.body;
+  var bS=document.getElementById('btnStudent'),bT=document.getElementById('btnTeacher'),bC=document.getElementById('btnCols');
+  function mode(m){
+    body.classList.remove('student','teacher');body.classList.add(m);
+    bS.setAttribute('aria-pressed',String(m==='student'));bT.setAttribute('aria-pressed',String(m==='teacher'));
+    try{localStorage.setItem('ws-mode',m)}catch(e){}
+  }
+  bS.onclick=function(){mode('student')};bT.onclick=function(){mode('teacher')};
+  bC.onclick=function(){var one=body.classList.toggle('one');bC.setAttribute('aria-pressed',String(!one));bC.textContent=one?'1단':'2단'};
+  document.getElementById('btnPrint').onclick=function(){window.print()};
+  // 쪽지시험(.sheet.duo[data-clone]) : 위 절반(.half)을 아래에 한 벌 더 복제한다
+  document.querySelectorAll('.sheet.duo[data-clone]').forEach(function(sh){var h=sh.querySelectorAll('.half');if(h.length===1)sh.appendChild(h[0].cloneNode(true))});
+  document.querySelectorAll('.blank').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('open')})});
+  function checkOverflow(){
+    document.querySelectorAll('.overflow-warn').forEach(function(w){w.remove()});
+    document.querySelectorAll('.sheet').forEach(function(sh){
+      if(sh.offsetHeight===0)return;var over=false;
+      sh.querySelectorAll('.cols').forEach(function(c){if(c.scrollWidth>c.clientWidth+4||c.scrollHeight>c.clientHeight+4)over=true});
+      if(over){
+        var w=document.createElement('div');w.className='overflow-warn';w.textContent='이 쪽을 넘칩니다 — 문항을 다음 쪽(.sheet)으로 옮기거나 1단으로';sh.appendChild(w);
+      }
+    });
+  }
+  window.addEventListener('load',checkOverflow);window.addEventListener('resize',checkOverflow);
+  document.querySelectorAll('.toolbar button').forEach(function(b){b.addEventListener('click',function(){setTimeout(checkOverflow,50)})});
+  // 저장된 모드 복원(기본 학생용)
+  try{var m=localStorage.getItem('ws-mode');if(m==='teacher')mode('teacher')}catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -121,6 +121,12 @@ td.e{white-space:nowrap}
 .tag.g{color:var(--ok)}
 .tag.n{color:var(--red)}
 
+.tabs{display:flex;gap:26px;overflow-x:auto;border-bottom:2px solid var(--ink);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:16px;font-weight:700;color:var(--sub);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 10px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.tabp .tw{border-top:0;margin-top:0}
+.kv dd .btn{margin:4px 6px 4px 0}
 /* 상자 */
 .box{border-top:2px solid var(--ink);padding-top:16px}
 .box h4{margin-top:0;margin-bottom:8px}
@@ -232,10 +238,12 @@ footer{margin-top:96px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <a href="#sGame">게임</a>
     <a href="#sTopic">STOP 요소</a>
     <a href="#sTask">운영 과제</a>
+    <a href="#sWs">차시별 수업</a>
     <a href="#sDept">부서별 역할</a>
     <a href="#sMap">분류표</a>
     <a href="#sLesson">교과별 수업안</a>
     <a href="#sRun">운영 방법</a>
+    <a href="#sIdea">활동 아이디어</a>
     <a href="#sAi">AI 접목</a>
     <a href="#sPlan">만들 자료</a>
     <a href="#sRec">기록·평가</a>
@@ -315,23 +323,23 @@ footer{margin-top:96px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <div class="tw"><table>
     <thead><tr><th>학년·회차</th><th>주제</th><th>요소</th><th>쓸 자료</th><th>상태</th></tr></thead>
     <tbody>
-      <tr><td class="k">1학년 1회</td><td>게임 속 뽑기와 도박 구별하기</td><td>S·T</td><td>맞는 자료가 아직 없습니다. 확률 실험실 1번을 도입으로 쓸 수 있습니다.</td><td><span class="tag n">자료 없음</span></td></tr>
-      <tr><td class="k">1학년 2회</td><td>권유하는 친구 거절하기</td><td>O·P</td><td>7일의 톡 첫날 링크 장면, 국어 수업안의 «거절하는 한 줄»</td><td><span class="tag g">사용 가능</span></td></tr>
-      <tr><td class="k">2학년 1회</td><td>도박 사이트 가입 유인 따져 보기</td><td>S·T</td><td>딱 한 판만과 운영자 화면</td><td><span class="tag g">사용 가능</span></td></tr>
-      <tr><td class="k">2학년 2회</td><td>돈거래·계좌 대여 권유 대처하기</td><td>O·P</td><td>7일의 톡의 대리입금, 통장 부탁 장면과 사회 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
-      <tr><td class="k">3학년 1회</td><td>가짜 당첨 인증 가려내기</td><td>S·T</td><td>맞는 자료가 아직 없습니다. 7일의 톡 속 인증 톡을 예시로 쓸 수 있습니다.</td><td><span class="tag n">자료 없음</span></td></tr>
-      <tr><td class="k">3학년 2회</td><td>도박 문제로 힘든 친구 돕기</td><td>O·P</td><td>7일의 톡에서 링크를 거절한 뒤 이어지는 친구 길(결말 5~7), 도덕 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
+      <tr><td class="k">1학년 1회</td><td>게임 속 뽑기와 도박 구별하기</td><td>S·T</td><td><a href="ws/g1-1.html">활동지</a>, 확률 실험실 1번을 도입으로. 직접 돌려 보는 체험 자료는 아직 없습니다.</td><td><span class="tag g">활동지 있음</span></td></tr>
+      <tr><td class="k">1학년 2회</td><td>권유하는 친구 거절하기</td><td>O·P</td><td><a href="ws/g1-2.html">활동지</a>, 7일의 톡 첫날 링크 장면, 국어 수업안의 «거절하는 한 줄»</td><td><span class="tag g">사용 가능</span></td></tr>
+      <tr><td class="k">2학년 1회</td><td>도박 사이트 가입 유인 따져 보기</td><td>S·T</td><td><a href="ws/g2-1.html">활동지</a>, 딱 한 판만과 운영자 화면</td><td><span class="tag g">사용 가능</span></td></tr>
+      <tr><td class="k">2학년 2회</td><td>돈거래·계좌 대여 권유 대처하기</td><td>O·P</td><td><a href="ws/g2-2.html">활동지</a>, 7일의 톡의 대리입금, 통장 부탁 장면과 사회 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
+      <tr><td class="k">3학년 1회</td><td>가짜 당첨 인증 가려내기</td><td>S·T</td><td><a href="ws/g3-1.html">활동지</a>, 7일의 톡 속 인증 톡을 예시로. 체험 자료는 아직 없습니다.</td><td><span class="tag g">활동지 있음</span></td></tr>
+      <tr><td class="k">3학년 2회</td><td>도박 문제로 힘든 친구 돕기</td><td>O·P</td><td><a href="ws/g3-2.html">활동지</a>, 7일의 톡에서 링크를 거절한 뒤 이어지는 친구 길(결말 5~7), 도덕 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
     </tbody>
   </table></div>
   <div class="tw"><table>
     <thead><tr><th>심화 교과</th><th>차시</th><th>계획서의 활동</th><th>요소</th><th>쓸 자료</th><th>상태</th></tr></thead>
     <tbody>
-      <tr><td class="k">정보</td><td>1</td><td>가짜 도박 광고를 먼저 판별한 뒤 AI 결과와 비교</td><td>S</td><td>딱 한 판만의 광고·가입 화면을 판별 대상으로 쓸 수 있습니다. 판별용 자료는 따로 없습니다.</td><td><span class="tag n">일부</span></td></tr>
-      <tr><td class="k">수학</td><td>1</td><td>AI 모의실험으로 베팅한 손실 확인</td><td>T</td><td>확률 실험실, 수학 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
-      <tr><td class="k">음악</td><td>2</td><td>거절 문장을 가사로 AI 캠페인송 만들기</td><td>O·P</td><td>음악 수업안. 만드는 순서 안내 자료는 따로 없습니다.</td><td><span class="tag n">일부</span></td></tr>
+      <tr><td class="k">정보</td><td>1</td><td>가짜 도박 광고를 먼저 판별한 뒤 AI 결과와 비교</td><td>S</td><td><a href="ws/info.html">활동지</a>(꾸며 낸 문구 넷), 딱 한 판만의 광고·가입 화면</td><td><span class="tag g">활동지 있음</span></td></tr>
+      <tr><td class="k">수학</td><td>1</td><td>AI 모의실험으로 베팅한 손실 확인</td><td>T</td><td><a href="ws/math.html">활동지</a>, 확률 실험실, 수학 수업안</td><td><span class="tag g">사용 가능</span></td></tr>
+      <tr><td class="k">음악</td><td>2</td><td>거절 문장을 가사로 AI 캠페인송 만들기</td><td>O·P</td><td><a href="ws/music1.html">활동지 1</a>, <a href="ws/music2.html">활동지 2</a>, 음악 수업안</td><td><span class="tag g">활동지 있음</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note">수업 꾸러미는 표준 6차시와 심화 4차시, 모두 10차시입니다. 차시마다 쓰는 STOP 체크리스트는 아직 만들지 않았습니다.</p>
+  <p class="note">수업 꾸러미는 표준 6차시와 심화 4차시, 모두 10차시입니다. 차시마다 쓰는 STOP 체크리스트는 활동지 끝의 «돌아보기»에 넣었습니다. 차시별 흐름은 <a href="#sWs">차시별 수업</a>에 있습니다.</p>
 
   <h4>과제 2. 교과·창체 연계 STOP 프로그램 적용</h4>
   <div class="tw"><table>
@@ -360,6 +368,52 @@ footer{margin-top:96px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">성과 나눔</td><td>학년말 발표회에서 웹툰, 캠페인송, 거절 문장 발표</td><td>수업에서 나온 학생 작품</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<section id="sWs">
+  <h2>차시별 수업</h2>
+  <h3>열 차시, 차시마다 활동지 한 장</h3>
+  <p class="desc">계획서의 수업 꾸러미 10차시를 STOP 수업 모형에 맞춰 풀었습니다. 1회 수업은 «알아보고 따져 보기»(S·T), 2회 수업은 «멈추고 함께하기»(O·P)입니다. 활동지는 열어서 «인쇄 / PDF 저장»을 누르면 학생용 한 장이 나오고, «교사용»을 누르면 지도 참고 쪽이 함께 나옵니다.</p>
+
+  <h4>창체 · 학년별 표준 프로그램 (연 2회, 회당 1차시)</h4>
+  <details>
+    <summary><b>1학년 1회<small>게임 속 뽑기와 도박 구별하기</small></b><span>S·T · 45분</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>게임 속 뽑기와 도박의 닮은 점을 찾고, «계속하면 나온다»는 생각이 왜 틀린지 설명한다.</dd><dt>흐름</dt><dd><ul><li>도입 5분: 내가 해 본 뽑기 이야기. 쓴 돈은 묻지 않습니다.</li><li>S 10분: 도박의 세 조건(돈을 건다, 우연으로 정해진다, 얻거나 잃는다)에 뽑기, 돈 내기, 무료 경품 추첨을 맞춰 봅니다.</li><li>T 20분: 확률 1% 뽑기를 100명이 뽑으면 몇 명이 빈손일지 먼저 예상하고, 교사 화면의 AI 모의실험 결과와 견줍니다.</li><li>정리 10분: 체크리스트, 도움 받는 곳 안내.</li></ul></dd><dt>짚을 것</dt><dd>100번을 뽑아도 100명 가운데 약 37명은 얻지 못합니다(0.99를 100번 곱한 값). 아이템을 돈으로 바꾸어 거래하기 시작하면 도박과의 경계가 흐려진다는 점까지 갑니다.</dd><dt>평가</dt><dd>체크리스트 자기 평가, 2번 서술(모의실험 결과를 근거로 반박하기).</dd><dt>함께 쓸 자료</dt><dd><a href="math.html">확률 실험실</a> 1번</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/g1-1.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>1학년 2회<small>권유하는 친구 거절하기</small></b><span>O·P · 45분</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>권하는 말이 노리는 마음을 알아차리고, 나의 거절 문장을 세 단계로 말한다.</dd><dt>흐름</dt><dd><ul><li>도입 5분: 7일의 톡 첫날, 친구가 링크를 보내는 장면.</li><li>O 10분: «돈은 내가 대 줄게», «너만 안 해», «같이 안 논다»가 각각 어떤 마음을 건드리는지 씁니다.</li><li>O 15분: 싫다고 말하기 → 까닭 말하기 → 다른 것 제안하기 순서로 문장을 쓰고 짝과 역할극. 권하는 역은 교사나 AI 대화 상대가 맡아도 됩니다.</li><li>P 15분: 이미 돈을 잃은 친구에게 해 줄 한마디와 함께 찾아갈 곳을 씁니다.</li></ul></dd><dt>짚을 것</dt><dd>권하는 말은 도박의 재미가 아니라 관계를 건드립니다. 까닭을 길게 대면 설득당하기 쉬우니 짧게 되풀이하는 연습을 시킵니다.</dd><dt>평가</dt><dd>역할극 관찰(눈, 목소리, 되풀이에도 흔들리지 않는가). 내용보다 태도를 봅니다.</dd><dt>함께 쓸 자료</dt><dd><a href="index.html">7일의 톡</a>, <a href="#sAi">AI 접목</a>의 거절 연습 요청문</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/g1-2.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>2학년 1회<small>도박 사이트 가입 유인 따져 보기</small></b><span>S·T · 45분</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>광고가 가입을 끌어내려고 쓰는 장치를 찾고, 손실 계산표로 «공짜 돈»의 값을 따진다.</dd><dt>흐름</dt><dd><ul><li>도입 5분: 딱 한 판만의 가입 화면을 봅니다.</li><li>S 15분: 꾸며 낸 광고에서 공짜 돈, 시간 압박, 친구 끌어들이기를 먼저 찾고, AI가 찾은 것과 견주어 놓친 것을 적습니다(광고 해부 활동지).</li><li>T 15분: 건 돈의 90%만 돌려주는 게임에 1,000원씩 10판, 100판, 500판을 걸 때의 평균 손실을 채웁니다(손실 계산표).</li><li>정리 10분: 운영자 화면으로 확인하고 체크리스트.</li></ul></dd><dt>짚을 것</dt><dd>가입 때 받은 3만 포인트는 평균 300판이면 사라집니다. 공짜 돈이 아니라 300판을 하게 만드는 미끼입니다.</dd><dt>평가</dt><dd>체크리스트, 1번 서술(300판 계산과 해석).</dd><dt>함께 쓸 자료</dt><dd><a href="https://kimju1416.github.io/ttak-hanpan/">딱 한 판만</a>과 운영자 화면</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/g2-1.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>2학년 2회<small>돈거래·계좌 대여 권유 대처하기</small></b><span>O·P · 45분</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>돈을 빌려주겠다거나 통장을 빌려 달라는 부탁이 어떤 일로 이어지는지 알고, 거절하고 도움을 청한다.</dd><dt>흐름</dt><dd><ul><li>도입 5분: 7일의 톡의 대리입금, 통장 부탁 장면.</li><li>O 15분: 통장 빌려주기, 일주일에 5만 원을 8만 원으로 갚기, 대신 송금하기. 부탁마다 들어주면 생길 일을 씁니다.</li><li>O 15분: 세 단계 거절 문장을 쓰고 짝과 역할극.</li><li>P 10분: 이미 들어준 친구가 지금 해야 할 일을 차례대로 씁니다.</li></ul></dd><dt>짚을 것</dt><dd>통장과 카드를 빌려주는 일은 전자금융거래법으로 금지돼 있습니다. 일주일에 5만 원이 8만 원이 되면 한 주 이자가 60%이고, 법이 정한 한도는 한 해 20%입니다. 이미 일이 벌어졌다면 어른에게 알리기, 대화와 입금 내역 남기기, 1332나 112가 순서입니다.</dd><dt>평가</dt><dd>역할극 관찰, 1번 서술(알리기가 첫째인지, 더 빌려서 갚기를 쓰지 않았는지).</dd><dt>함께 쓸 자료</dt><dd><a href="index.html">7일의 톡</a>, 사회 수업안</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/g2-2.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>3학년 1회<small>가짜 당첨 인증 가려내기</small></b><span>S·T · 45분</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>인증 글에서 확인할 수 없는 것을 찾고, 딴 사람만 눈에 띄는 까닭을 확률로 설명한다.</dd><dt>흐름</dt><dd><ul><li>도입 5분: 7일의 톡 속 인증 톡.</li><li>S 15분: 꾸며 낸 인증 글을 놓고 정말 딴 돈인지, 잃은 날은 며칠인지, 글쓴이가 얻는 것은 무엇인지 따집니다. 그다음 AI 결과와 견줍니다.</li><li>T 15분: 320명이 반반 게임을 다섯 번 하면 모두 맞힌 사람이 평균 10명 남습니다. 이 10명만 글을 올릴 때 생기는 착각을 씁니다.</li><li>정리 10분: 체크리스트.</li></ul></dd><dt>짚을 것</dt><dd>진 310명은 글을 올리지 않습니다. 다섯 번을 맞힌 사람도 여섯 번째에 맞힐 확률은 여전히 2분의 1입니다.</dd><dt>평가</dt><dd>체크리스트, 1번 서술(보이지 않는 쪽을 짚었는가).</dd><dt>함께 쓸 자료</dt><dd><a href="math.html">확률 실험실</a> 2번, 5번</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/g3-1.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>3학년 2회<small>도박 문제로 힘든 친구 돕기</small></b><span>O·P · 45분</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>도움이 되는 말과 해가 되는 말을 가려 쓰고, 함께 도움 받는 길을 안내한다.</dd><dt>흐름</dt><dd><ul><li>도입 5분: 7일의 톡에서 링크를 거절한 뒤 이어지는 친구 길.</li><li>O 15분: «내가 빌려줄게», «비밀로 해 줄게», «같이 선생님께 가 보자», «네 잘못이잖아»를 ○ ×로 가리고 까닭을 씁니다.</li><li>P 10분: 담임·상담 선생님, 1336, 1388, 1332가 각각 무엇을 도와주는지 찾아 씁니다.</li><li>P 15분: 첫 한마디를 쓰고 STOP 카드 앞뒤를 꾸밉니다.</li></ul></dd><dt>짚을 것</dt><dd>돈을 빌려주는 것은 돕는 일이 아닙니다. 비밀을 지키는 것보다 안전이 먼저입니다. 특정 학생을 떠올리게 하는 이야기는 하지 않습니다.</dd><dt>평가</dt><dd>STOP 카드(탓하지 않는 한마디와 연락할 곳이 있는가). 그림 솜씨는 보지 않습니다.</dd><dt>함께 쓸 자료</dt><dd><a href="index.html">7일의 톡</a>, 도덕 수업안. 잘된 카드는 인쇄해 «STOP 카드»로 나눕니다.</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/g3-2.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+
+  <h4>교과 심화 (정보 1, 수학 1, 음악 2차시)</h4>
+  <details>
+    <summary><b>정보<small>가짜 도박 광고 판별하기</small></b><span>S · 1차시</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>도박 유인 광고를 먼저 판별한 뒤 AI의 판별과 견주고, 판별 근거를 조건으로 나타낸다.</dd><dt>흐름</dt><dd><ul><li>15분: 꾸며 낸 문구 넷을 ○ ×로 가리고 근거 낱말을 씁니다. 학생이 다 적은 뒤에 AI 판단을 보여 줍니다.</li><li>15분: 근거를 «만약 ~이면 ~이다» 규칙으로 바꾸고, 내 판단과 AI 판단이 갈린 까닭을 씁니다.</li><li>10분: AI 판별을 그대로 믿으면 안 되는 까닭을 나눕니다.</li></ul></dd><dt>짚을 것</dt><dd>«추첨»이라는 낱말이 있어도 건 것이 없으면 도박이 아닙니다. AI가 낱말만 보고 잘못 가리는지 살피게 합니다. 실제 사이트 이름이나 주소는 보여 주지 않습니다.</dd><dt>평가</dt><dd>판별 규칙 두 개와 2번 서술(놓치는 경우와 잘못 가리는 경우).</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/info.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>수학<small>모의실험으로 베팅 손실 확인하기</small></b><span>T · 1차시</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>확률로 평균 손익을 구하고, 모의실험 결과와 견주어 «오래 할수록 잃는다»를 수로 설명한다.</dd><dt>흐름</dt><dd><ul><li>15분: 1,000원을 걸고 주사위 6이 나오면 5,000원을 받는 게임. 600판의 손익을 식으로 구합니다(−100,000원).</li><li>15분: 60판, 600판, 6,000판의 손익을 예상하고 모의실험 결과와 견줍니다. 한 판당 손익이 약 −167원에 가까워집니다.</li><li>10분: 지면 두 배로 걸기(열 번 지면 건 돈 합계 1,023,000원)와 한 달 손실 계산.</li></ul></dd><dt>짚을 것</dt><dd>[9수04-06] 확률과 이어집니다. 판 수가 적으면 딸 때도 있다는 점을 숨기지 않고, 그래서 더 위험하다는 쪽으로 풉니다. 돈, 칩, 간식을 걸지 않습니다.</dd><dt>평가</dt><dd>1번 서술(가까워지는 값과 확률 설명), 2번 서술(남는 돈이 1,000원뿐임).</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/math.html">활동지 열기 →</a></dd></dl></div>
+  </details>
+  <details>
+    <summary><b>음악<small>거절 문장을 가사로, AI 캠페인송 만들기</small></b><span>O·P · 2차시</span></summary>
+    <div class="in"><dl class="kv"><dt>목표</dt><dd>거절 문장을 따라 부르기 쉬운 가사로 다듬고, AI에게 줄 요청문을 짜서 캠페인송을 완성한다.</dd><dt>1차시</dt><dd><ul><li>거절 문장 모으기 10분, 네 줄 후렴 만들기 15분(글자 수 맞추기, 되풀이), 1절 쓰기 15분.</li></ul></dd><dt>2차시</dt><dd><ul><li>요청문 짜기 10분(갈래, 빠르기, 분위기, 후렴), 듣고 고치기 15분(두 번), 다른 모둠 곡 듣기와 쓸 곳 정하기 15분.</li></ul></dd><dt>짚을 것</dt><dd>AI 음악 도구는 교사 계정으로 시연합니다. 요청문에 가수 이름이나 기존 곡 제목을 넣지 않고, 학생 목소리와 개인 정보를 올리지 않습니다. 겁주는 가사보다 내가 할 행동이 드러나는 가사를 고릅니다.</dd><dt>평가</dt><dd>후렴 가사, 고친 요청문(음악 요소로 고쳤는가), 곡을 쓸 계획.</dd><dt>활동지</dt><dd><a class="btn inv sm" href="ws/music1.html">1차시 활동지 →</a> <a class="btn inv sm" href="ws/music2.html">2차시 활동지 →</a></dd></dl></div>
+  </details>
 </section>
 
 <section id="sDept">
@@ -607,6 +661,29 @@ footer{margin-top:96px;font-size:13px;color:var(--sub);border-top:1px solid var(
   </div>
 </section>
 
+<section id="sIdea">
+  <h2>활동 아이디어</h2>
+  <h3>포스터, 현수막, 학생 활동 고를 거리</h3>
+  <p class="desc">정해진 것이 아니라 부서 협의 때 고를 거리로 넓게 모았습니다. 문구는 그대로 써도 되고 학생 공모의 예시로 써도 됩니다.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="tp">포스터 12</button>
+    <button role="tab" aria-selected="false" data-tab="tb">현수막 11</button>
+    <button role="tab" aria-selected="false" data-tab="ta">학생 활동 18</button>
+    <button role="tab" aria-selected="false" data-tab="ts">공간·행사·가정 10</button>
+  </div>
+  <div class="tabp" id="tp"><div class="tw"><table><thead><tr><th>문구·주제</th><th>구성</th><th>요소</th></tr></thead><tbody><tr><td class="k">딱 한 판은 없다</td><td>큰 글자 한 줄. 아래에 한 판이 열 판, 백 판으로 늘어나는 숫자를 줄지어 놓습니다.</td><td>T</td></tr><tr><td class="k">공짜 포인트의 값은 300판</td><td>2학년 손실 계산표를 그대로 포스터로 옮깁니다. 3만 포인트가 사라지는 판 수를 가운데에 둡니다.</td><td>T</td></tr><tr><td class="k">광고 해부 포스터</td><td>꾸며 낸 도박 광고를 크게 싣고 유인 장치마다 빨간 펜으로 표시와 풀이를 답니다.</td><td>S</td></tr><tr><td class="k">인증 글 10개 뒤의 310명</td><td>점 320개 가운데 10개만 칠합니다. 올라오는 글은 칠한 점뿐이라는 한 줄을 붙입니다.</td><td>S·T</td></tr><tr><td class="k">100번 뽑아도 37명은 빈손</td><td>점 100개 가운데 37개를 비워 둡니다. 1학년 수업의 모의실험 결과를 씁니다.</td><td>T</td></tr><tr><td class="k">나의 거절 문장</td><td>학생 공모 문장을 손글씨 그대로 싣습니다. 달마다 문장을 바꿉니다.</td><td>O</td></tr><tr><td class="k">통장은 빌려주는 물건이 아니다</td><td>통장, 카드, 계좌 번호 그림과 한 줄. 빌려준 사람도 책임진다는 점만 적습니다.</td><td>O</td></tr><tr><td class="k">빌려주는 건 돕는 게 아니다</td><td>친구가 힘들 때 건넬 말 세 가지를 나란히 놓고 맞는 것에 표시합니다.</td><td>O·P</td></tr><tr><td class="k">말하면 끝낼 수 있다</td><td>화장실 문 안쪽에 붙이는 작은 포스터. 1336과 1388, 학교 상담실 위치만 넣습니다.</td><td>P</td></tr><tr><td class="k">STOP 네 글자 연작</td><td>글자 하나에 포스터 한 장. 계단 층마다 한 장씩 붙여 오르내리며 읽게 합니다.</td><td>S·T·O·P</td></tr><tr><td class="k">운영자가 웃는 까닭</td><td>게임 화면 뒤에서 판 수를 세고 있는 운영자 쪽에서 본 그림. 오래 할수록 누가 버는지 묻습니다.</td><td>S·T</td></tr><tr><td class="k">반별 포스터 한 장</td><td>반마다 한 요소를 맡아 한 장씩 만들고 복도에 학년 순서로 붙입니다.</td><td>S·T·O·P</td></tr></tbody></table></div></div>
+  <div class="tabp" id="tb" hidden><div class="tw"><table><thead><tr><th>문구</th><th>거는 곳</th><th>요소</th></tr></thead><tbody><tr><td class="k">멈출 줄 아는 우리 학교, STOP</td><td>교문. 학교 이름을 넣어 한 줄로.</td><td></td></tr><tr><td class="k">살펴보고, 따져 보고, 멈추고, 함께</td><td>STOP 수업 주간(6월, 11월) 알림. 날짜와 함께 겁니다.</td><td>S·T·O·P</td></tr><tr><td class="k">권하면 거절하고, 힘들면 말하기</td><td>본관 앞. 학생이 할 행동 두 가지만 담습니다.</td><td>O·P</td></tr><tr><td class="k">한 판이 궁금할 땐 계산부터</td><td>수학실 앞이나 축제 확률 부스.</td><td>T</td></tr><tr><td class="k">돈은 안 걸고 계산만 겁니다</td><td>축제 확률 부스 걸개.</td><td>T</td></tr><tr><td class="k">내기는 점수로만</td><td>체육관, 점심 스포츠 리그 경기장.</td><td>O</td></tr><tr><td class="k">오늘의 거절 문장</td><td>급식실 줄 서는 곳. 문장 칸을 갈아 끼울 수 있게 만들어 주마다 바꿉니다.</td><td>O</td></tr><tr><td class="k">도움을 청하는 건 고자질이 아닙니다</td><td>상담실 가는 복도. 1336, 1388을 함께 적습니다.</td><td>P</td></tr><tr><td class="k">공짜라는 말에는 값이 있다</td><td>정보실, 컴퓨터실 앞.</td><td>S</td></tr><tr><td class="k">학생 공모 문장 현수막</td><td>거절 문장 공모에서 뽑힌 문장을 지은 학생의 학년과 함께 겁니다. 이름을 넣을지는 본인에게 묻습니다.</td><td>O</td></tr><tr><td class="k">우리 집 STOP 대화, 오늘 저녁부터</td><td>학부모 총회, 학부모 연수 날 교문.</td><td>P</td></tr></tbody></table></div></div>
+  <div class="tabp" id="ta" hidden><div class="tw"><table><thead><tr><th>활동</th><th>하는 방법</th><th>요소</th></tr></thead><tbody><tr><td class="k">거절 문장 공모</td><td>한 줄 거절 문장을 모아 뽑힌 문장을 STOP 카드와 포스터로 만듭니다.</td><td>O</td></tr><tr><td class="k">광고 해부전</td><td>도박 광고 속 유인 장치를 표시한 작품을 복도에 전시합니다. 관람객이 장치를 하나 더 찾아 붙임쪽지를 답니다.</td><td>S</td></tr><tr><td class="k">확률 부스</td><td>수학 동아리가 축제 때 계속하면 지는 게임을 운영합니다. 건 것 없이 기록만 남기고, 기록판에 반 전체 손익을 쌓습니다.</td><td>T</td></tr><tr><td class="k">캠페인송 점심 방송</td><td>음악 시간에 만든 곡을 수업 주간 점심에 틉니다. 후렴 가사는 급식실 앞에 붙입니다.</td><td>O·P</td></tr><tr><td class="k">STOP 웹툰 4컷 이어 그리기</td><td>앞 모둠이 그린 권유 장면을 받아 다음 모둠이 거절 장면을 잇습니다.</td><td>O·P</td></tr><tr><td class="k">거절 15초 영상</td><td>거절 문장 하나를 15초 영상으로 찍어 학교 방송에서 틉니다. 얼굴 대신 손, 휴대전화 화면, 뒷모습으로 찍어도 됩니다.</td><td>O</td></tr><tr><td class="k">결말 토론</td><td>반 전체가 7일의 톡을 한 뒤 «어디서 멈출 수 있었나»를 두고 토론합니다.</td><td>O·P</td></tr><tr><td class="k">손실 그림표 만들기</td><td>수학에서 구한 손실을 미술 시간에 그림표 한 장으로 옮깁니다.</td><td>T</td></tr><tr><td class="k">인증 글 확인단</td><td>3학년이 꾸며 낸 인증 글을 놓고 확인할 수 없는 것을 찾아 발표합니다.</td><td>S</td></tr><tr><td class="k">거절 역할극 발표</td><td>학급에서 먼저 하고 학년 발표로 잇습니다. 권하는 역은 교사나 AI 대화 상대가 맡습니다.</td><td>O</td></tr><tr><td class="k">선배 수업</td><td>3학년이 1학년 교실에 가서 뽑기 확률 실험을 10분 동안 보여 줍니다.</td><td>T·P</td></tr><tr><td class="k">STOP 지킴이 등굣길 활동</td><td>학급당 한 명, 달마다 한 번. 그달의 거절 문장 카드를 나눠 줍니다.</td><td>O·P</td></tr><tr><td class="k">학급 STOP 약속</td><td>반마다 약속 세 가지를 정해 교실 문에 붙이고 학기 말에 돌아봅니다.</td><td>O·P</td></tr><tr><td class="k">들어 주는 연습</td><td>또래 상담 동아리가 «탓하지 않고 듣기»를 짝 활동으로 연습합니다.</td><td>P</td></tr><tr><td class="k">STOP 여가</td><td>점심 스포츠 리그, 음악 버스킹, 보드게임 동아리. 심심한 시간을 채울 거리를 학생이 정합니다.</td><td>O·P</td></tr><tr><td class="k">한 해 뒤의 나에게</td><td>수업 뒤에 쓴 편지를 모아 두었다가 다음 해 수업 주간에 돌려줍니다.</td><td>O</td></tr><tr><td class="k">신고하는 길 알아보기</td><td>불법 도박 광고를 보았을 때 어디에 어떻게 알리는지 모둠이 찾아 안내문을 만듭니다.</td><td>S·P</td></tr><tr><td class="k">운영자 되어 보기</td><td>딱 한 판만의 운영자 화면을 보고 «내가 운영자라면 어떤 미끼를 쓸까»를 쓴 뒤, 그 미끼를 알아보는 법으로 뒤집습니다.</td><td>S</td></tr></tbody></table></div></div>
+  <div class="tabp" id="ts" hidden><div class="tw"><table><thead><tr><th>아이디어</th><th>내용</th><th>요소</th></tr></thead><tbody><tr><td class="k">계단 STOP</td><td>층마다 글자 하나와 그 요소의 한 줄.</td><td>S·T·O·P</td></tr><tr><td class="k">복도 멈춤선</td><td>바닥에 선을 긋고 «여기서 한 번 멈추고 따져 보기»를 적습니다.</td><td>O</td></tr><tr><td class="k">사물함 붙임 딱지</td><td>거절 문장 공모 문장을 작은 딱지로 만들어 나눕니다.</td><td>O</td></tr><tr><td class="k">도서관 책 전시</td><td>돈, 확률, 광고 읽기와 이어지는 책을 수업 주간에 모아 놓습니다.</td><td>S·T</td></tr><tr><td class="k">누리집 STOP 코너</td><td>이 자료 모음과 학생 작품을 올립니다.</td><td>P</td></tr><tr><td class="k">STOP 5분 방송</td><td>달마다 한 번 조회 때 거절 문장과 웹툰 한 편을 함께 봅니다.</td><td>O</td></tr><tr><td class="k">학년말 발표회</td><td>웹툰, 캠페인송, 거절 문장, 포스터를 한자리에 놓습니다.</td><td>S·T·O·P</td></tr><tr><td class="k">가족 STOP 대화 카드</td><td>집에서 꺼낼 질문 카드. 가정통신문에 학부모 편 주소를 함께 싣습니다.</td><td>P</td></tr><tr><td class="k">학부모 체험</td><td>학부모 연수 때 딱 한 판만과 학부모 편을 직접 해 봅니다.</td><td>P</td></tr><tr><td class="k">이웃 학교 나눔</td><td>인근 중학교와 초등학교 6학년에 활동지와 게임 주소를 나눕니다.</td><td>P</td></tr></tbody></table></div></div>
+  <div class="box" style="margin-top:32px"><h4>만들 때 지킬 것</h4><ul>
+    <li>겁을 주거나 낙인을 찍는 말을 쓰지 않습니다. 학생이 할 행동과 도움 받는 길을 적습니다.</li>
+    <li>실제 도박 사이트 이름, 주소, 하는 방법이 드러나는 그림과 글을 싣지 않습니다. 광고 예시는 꾸며 낸 것만 씁니다.</li>
+    <li>숫자는 수업에서 직접 계산한 값이나 출처를 확인한 값만 씁니다.</li>
+    <li>학생 작품에 이름과 얼굴을 넣을 때는 본인과 보호자에게 먼저 묻습니다.</li>
+    <li>AI로 그림이나 곡을 만들었으면 그 사실을 작품 옆에 적습니다.</li>
+  </ul></div>
+</section>
+
 <section id="sAi">
   <h2>AI 접목</h2>
   <h3>수업에서 AI를 쓰는 자리</h3>
@@ -656,8 +733,8 @@ footer{margin-top:96px;font-size:13px;color:var(--sub);border-top:1px solid var(
       <tr><td class="k">인증샷, 진짜일까</td><td>당첨·수익 인증 화면만으로는 진짜인지 알 수 없다는 것을 보여 줍니다.</td><td>3학년 1회</td><td>S·T</td></tr>
       <tr><td class="k">가짜 도박 광고 판별</td><td>학생이 먼저 판별하고 AI 결과와 견주는 판별 자료 묶음.</td><td>정보 심화</td><td>S</td></tr>
       <tr><td class="k">거절 톡 연습장</td><td>권유 톡이 유형별로 오고 답장을 고르거나 직접 씁니다. 답장에 따라 상대가 더 조르거나 물러납니다.</td><td>1학년 2회, AI 거절 연습</td><td>O</td></tr>
-      <tr><td class="k">캠페인송 만들기 안내</td><td>거절 문장을 가사로 다듬어 AI로 곡을 만드는 순서와 유의점.</td><td>음악 심화</td><td>O·P</td></tr>
-      <tr><td class="k">STOP 체크리스트, 역량 검사</td><td>차시별 자기 평가지와 요소별 5문항씩 20문항 검사지.</td><td>수업 평가, 검증</td><td>S·T·O·P</td></tr>
+      <tr><td class="k">캠페인송 만들기 안내</td><td>활동지 두 장으로 순서를 잡았습니다. 남은 것은 완성곡 예시와 방송용 안내입니다.</td><td>음악 심화</td><td>O·P</td></tr>
+      <tr><td class="k">STOP 체크리스트, 역량 검사</td><td>차시별 자기 평가는 활동지에 넣었습니다. 남은 것은 요소별 5문항씩 20문항 검사지입니다.</td><td>수업 평가, 검증</td><td>S·T·O·P</td></tr>
       <tr><td class="k">가족 STOP 대화 카드</td><td>집에서 꺼낼 질문을 담은 인쇄용 카드.</td><td>학부모 협력</td><td>P</td></tr>
       <tr><td class="k">운영자의 하루</td><td>학생이 운영자 자리에서 승률과 미끼를 정하고 가상 이용자 100명이 얼마를 잃는지 봅니다.</td><td>덧붙임</td><td>S·T</td></tr>
       <tr><td class="k">용돈 한 달</td><td>돈이 비는 일을 만났을 때 고른 길에 따라 한 달 뒤 장부가 달라집니다.</td><td>덧붙임</td><td>O·P</td></tr>
@@ -781,6 +858,7 @@ document.addEventListener('click',function(e){
   if(a){var d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();go(d);history.replaceState(null,'',a.getAttribute('href'))}}
 });
 render();
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-selected',String(x===b))});[].forEach.call(document.querySelectorAll('.tabp'),function(p){p.hidden=p.id!==b.dataset.tab})});
 [].forEach.call(document.querySelectorAll('.tw table'),function(t){
   var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent});
   [].forEach.call(t.querySelectorAll('tbody tr'),function(r){
