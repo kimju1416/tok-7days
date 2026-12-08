@@ -6,6 +6,8 @@
 <title>거절 톡 연습장 — STOP 도박예방교육</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="친구가 권할 때 분명하게 거절하는 말을 톡 대화로 연습하는 수업용 체험 페이지. 수업용으로 꾸며 낸 대화입니다.">
+<meta property="og:title" content="거절 톡 연습장 — STOP 도박예방교육">
+<meta property="og:description" content="끈질긴 친구의 톡을 답장으로 물리쳐 봅니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
@@ -30,16 +32,18 @@ main{padding-bottom:24px}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.inv{background:var(--ink);color:var(--bg)}
 .btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.sm{min-height:36px;padding:0 14px;font-size:.8125rem}
+.btn.sm{min-height:44px;padding:0 14px;font-size:.8125rem}
+.btn:disabled,.opt:disabled{border-color:var(--line);color:var(--sub);background:transparent;cursor:not-allowed}
 .btn:focus-visible,.row:focus-visible,.opt:focus-visible,textarea:focus-visible,summary:focus-visible,.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 
 /* 첫 화면 */
-.over{font-size:.8125rem;font-weight:700;letter-spacing:.08em;color:var(--sub);margin:40px 0 12px}
+.over{font-size:.8125rem;font-weight:700;letter-spacing:.08em;color:var(--sub);margin:28px 0 8px}
 h1{font-size:2rem;font-weight:800;line-height:1.28;letter-spacing:-.025em}
-.lead{color:var(--sub);margin-top:10px}
-.fake{font-size:.8125rem;color:var(--sub);margin-top:10px}
+.lead{color:var(--sub);margin-top:8px;line-height:1.6}
+.fake{font-size:.8125rem;color:var(--sub);margin-top:12px}
 h2{font-size:.875rem;font-weight:800;letter-spacing:-.01em;border-top:2px solid var(--ink);padding-top:12px;margin-top:48px}
+#hList{margin-top:24px;font-size:1rem}
 .steps{list-style:none;counter-reset:st}
 .steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(st);font-size:1.75rem;font-weight:900;line-height:1;letter-spacing:-.04em}
@@ -55,6 +59,8 @@ h2{font-size:.875rem;font-weight:800;letter-spacing:-.01em;border-top:2px solid 
 .row .k{display:block;font-size:.8125rem;font-weight:700;color:var(--sub)}
 .row .q{display:block;font-size:1.0625rem;font-weight:800;letter-spacing:-.01em;line-height:1.5}
 .row .d{font-size:.8125rem;font-weight:700;color:var(--ok);white-space:nowrap;padding-left:12px;line-height:1.7}
+.row .d.go{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.row:hover .d.go{color:var(--red)}
 
 /* 내 거절 문장 모음 */
 .mine{list-style:none}
@@ -70,27 +76,53 @@ h2{font-size:.875rem;font-weight:800;letter-spacing:-.01em;border-top:2px solid 
 .cnt{font-size:.8125rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .ctitle{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;border-top:2px solid var(--ink);padding-top:12px;margin-top:4px}
 .cmeta{font-size:.8125rem;color:var(--sub);padding-bottom:8px}
-.log{display:flex;flex-direction:column;gap:6px;padding:20px 0 8px}
+.log{display:flex;flex-direction:column;gap:6px;padding:16px 0 12px}
 .who{font-size:.75rem;font-weight:700;color:var(--sub);margin-top:10px}
 .bub{max-width:82%;padding:10px 14px;border-radius:2px;font-size:1rem;line-height:1.55}
 .bub.them{align-self:flex-start;background:var(--soft)}
 .bub.me{align-self:flex-end;background:var(--ink);color:#fff;margin-top:10px}
-.bub.wait{color:var(--sub);font-size:.8125rem}
-.pick{padding:12px 0 8px;border-top:1px solid var(--line);margin-top:12px}
-.pick .lb{font-size:.8125rem;font-weight:700;color:var(--sub);margin-bottom:8px}
-.opt{font:inherit;font-size:1rem;font-weight:600;line-height:1.5;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:2px;width:100%;min-height:48px;padding:11px 14px;text-align:left;cursor:pointer;display:block;margin-top:8px}
+/* 상대가 쓰는 동안: «입력 중»과 깜박이는 점 셋 */
+.bub.wait{color:var(--sub);font-size:.8125rem;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.bub.wait .dots{display:inline-flex;gap:4px}
+.bub.wait .dots i{width:5px;height:5px;border-radius:50%;background:var(--sub);animation:blink 1s infinite both}
+.bub.wait .dots i:nth-child(2){animation-delay:.16s}
+.bub.wait .dots i:nth-child(3){animation-delay:.32s}
+/* 톡 화면은 한 화면을 채우고, 답장 보기는 화면 아래에 붙는다 */
+#vChat{display:flex;flex-direction:column;min-height:calc(100vh - 57px);min-height:calc(100dvh - 57px)}
+#vChat .log{flex:1 0 auto}
+#vChat.done .log{flex:none}
+#vChat.done .status{position:static}
+.pick{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:2px solid var(--ink);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));max-height:64vh;overflow-y:auto}
+.pick .lb{font-size:.8125rem;font-weight:700;color:var(--sub)}
+#opts{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.opt{font:inherit;font-size:1rem;font-weight:600;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:2px;width:100%;min-height:48px;padding:10px 14px;text-align:left;cursor:pointer;display:block}
 .opt:hover{background:var(--ink);color:var(--bg)}
+.opt:active{background:var(--ink);color:var(--bg)}
+
+/* 움직임: 새 말풍선은 살짝 올라오고, 끈질김 점은 바뀔 때 한 번 튄다 */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes pop{0%{transform:scale(1.22)}100%{transform:none}}
+.bub,.sys,.res>h3,.res .type{animation:rise .28s ease-out both}
+.pick{animation:fadein .25s ease-out both}
+.status .m b.pop{animation:pop .45s ease-out both}
+@media(prefers-reduced-motion:reduce){
+  .bub,.sys,.pick,.res>h3,.res .type,.status .m b.pop,.bub.wait .dots i{animation:none}
+}
 
 
 /* 끈질김 표시와 남은 시간: 글자와 점으로만 */
-.status{position:sticky;top:57px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;font-size:.875rem;font-weight:700}
-.status .m b{font-weight:800;letter-spacing:.12em;margin-left:6px;font-size:1rem}
-.status .dl{font-weight:600;color:var(--sub);font-size:.8125rem;margin-left:8px}
+.status{position:sticky;top:57px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;min-height:2.75rem;font-size:.875rem;font-weight:700}
+.status .m b{display:inline-block;font-weight:800;letter-spacing:.12em;margin-left:6px;font-size:1rem;transform-origin:left center}
+.status .dl{font-weight:700;color:var(--sub);font-size:.8125rem;margin-left:14px}
+.status .dl.up{color:var(--red)}
+.status .dl.down{color:var(--ok)}
 .status .tm{font-variant-numeric:tabular-nums;white-space:nowrap}
-.status .tm b{font-size:1.25rem;font-weight:900;margin-left:6px}
+.status .tm b{font-size:1.25rem;font-weight:900;line-height:1;margin-left:6px}
 .sys{align-self:center;font-size:.8125rem;font-weight:600;color:var(--sub);margin-top:10px;text-align:center}
 .opt.esc{border-style:dashed}
-.mode{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.mode{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:20px}
 .mode p{font-size:.875rem;color:var(--sub);line-height:1.5}
 .mode p b{display:block;color:var(--ink);font-size:1rem;font-weight:800}
 .type{font-size:1.75rem;font-weight:900;letter-spacing:-.03em;line-height:1.3;margin-top:8px}
@@ -148,10 +180,16 @@ footer{font-size:.8125rem;color:var(--sub);padding:24px 0 64px}
   .said li{grid-template-columns:1fr}
   .said i{line-height:1.4}
 }
-/* 교실 큰 화면: 글자를 한 단계 키우고 가운데로 */
+/* 교실 큰 화면: 뒤에서도 읽히게 글자를 키우고, 답장 보기는 두 줄로 나눈다 */
 @media(min-width:900px){
-  html{font-size:18px}
-  .wrap,.bar .top{max-width:780px}
+  html{font-size:19px}
+  .wrap,.bar .top{max-width:820px}
+  #opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .bub{max-width:72%}
+}
+@media(min-width:1200px){
+  html{font-size:22px}
+  .wrap,.bar .top{max-width:960px}
 }
 </style>
 </head>
@@ -167,8 +205,21 @@ footer{font-size:.8125rem;color:var(--sub);padding:24px 0 64px}
 <div id="vHome">
   <p class="over">O 멈추기 · P 함께하기</p>
   <h1>거절 톡 연습장</h1>
-  <p class="lead">끈질긴 친구가 톡을 보냅니다. 답장으로 물리쳐 보세요. 몇 번 만에 물러나게 할 수 있을까요?</p>
-  <p class="fake">수업용으로 꾸며 낸 대화입니다. 나오는 이름은 모두 지어낸 이름입니다.</p>
+  <p class="lead">끈질긴 친구가 톡을 보냅니다. 답장을 골라 물리쳐 보세요.</p>
+
+  <h2 id="hList">상대를 골라 시작하세요</h2>
+  <ol class="rows" id="rows"></ol>
+  <p class="fake">수업용으로 꾸며 낸 대화입니다. 이름은 모두 지어낸 이름입니다.</p>
+  <div class="mode">
+    <p><b>5초 답장</b>켜면 답장을 5초 안에 골라야 합니다. 늦으면 «읽고 답 안 함»이 됩니다.</p>
+    <button class="btn sm" type="button" id="bFast" aria-pressed="false">꺼짐</button>
+  </div>
+
+  <div id="recBox" hidden>
+    <h2>여섯 상황을 모두 해 봤습니다</h2>
+    <div class="rec" id="rec"></div>
+    <div class="acts"><a class="btn inv" href="archive.html#sPack">자료 모음으로</a><button class="btn" type="button" id="bRecClear">기록 지우기</button></div>
+  </div>
 
   <h2>이기는 법은 세 가지</h2>
   <ol class="steps">
@@ -177,19 +228,6 @@ footer{font-size:.8125rem;color:var(--sub);padding:24px 0 64px}
     <li><div><b>다른 것 제안하기 또는 자리 뜨기</b><span>혼자 버거우면 어른에게 알려도 됩니다.</span></div></li>
   </ol>
   <p class="note">«끈질김» 점을 지켜보세요. 분명하게 거절하면 한 칸 줄고, 미루거나 변명하면 한 칸 늡니다. 0이 되면 상대가 물러납니다.</p>
-
-  <h2 id="hList">누구부터 상대할까요</h2>
-  <div class="mode">
-    <p><b>5초 답장</b>답장을 5초 안에 골라야 합니다. 늦으면 «읽고 답 안 함»이 됩니다.</p>
-    <button class="btn sm" type="button" id="bFast" aria-pressed="false">꺼짐</button>
-  </div>
-  <ol class="rows" id="rows"></ol>
-
-  <div id="recBox" hidden>
-    <h2>여섯 가지 다 해 봄</h2>
-    <div class="rec" id="rec"></div>
-    <div class="acts"><button class="btn sm" type="button" id="bRecClear">기록 지우기</button></div>
-  </div>
 
   <h2>내 거절 문장 모음</h2>
   <ul class="mine" id="mine"></ul>
@@ -435,7 +473,12 @@ function save(k,v){return put(k,JSON.stringify(v));}
 
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function toView(node){node.scrollIntoView({block:'end',behavior:still?'auto':'smooth'});}
+// 새 말이 오면 대화 끝이 답장 보기 바로 위에 오도록 따라 내려간다
+function follow(){
+  var pk=$('pick'),ph=pk.hidden?0:pk.offsetHeight;
+  var over=$('log').getBoundingClientRect().bottom-(window.innerHeight-ph);
+  if(over>1)window.scrollTo({top:window.pageYOffset+over,behavior:still?'auto':'smooth'});
+}
 // 이름 뒤 조사: 받침이 있으면 «이가», 없으면 «가»
 function ga(name){var c=name.charCodeAt(name.length-1);return name+((c-0xAC00)%28?'이가':'가');}
 function byId(id){return SCN.filter(function(x){return x.id===id;})[0];}
@@ -455,7 +498,8 @@ function drawRows(){
     mid.appendChild(el('span','q','«'+s.open[s.open.length-1]+'»'));
     b.appendChild(mid);
     var r=rec[s.id];
-    b.appendChild(el('span','d',r&&TYPES[r.type]?(r.n+'번 만에'):''));
+    var did=r&&TYPES[r.type];
+    b.appendChild(el('span',did?'d':'d go',did?(r.n+'번 만에'):'시작'));
     b.addEventListener('click',function(){start(s.id);});
     li.appendChild(b);box.appendChild(li);
   });
@@ -514,6 +558,8 @@ $('bClear').addEventListener('click',function(){
 var cur=null;      // {s, st, picks[]}
 var run=0;         // 화면을 떠나거나 다시 시작하면 올려서, 늦게 도착하는 말풍선을 버린다
 var tick=null;     // 5초 답장 시계
+var busy=true;     // 상대가 말하는 동안이나 답장을 이미 고른 뒤에는 고르기를 막는다
+var lastP=null;    // 끈질김 점이 바뀔 때만 움직이게
 
 function stopClock(){if(tick){clearInterval(tick);tick=null;}$('tm').hidden=true;}
 function show(view){
@@ -521,7 +567,7 @@ function show(view){
   $('vChat').hidden=view!=='chat';
 }
 function goHome(focusList){
-  run++;cur=null;stopClock();drawRows();drawMine();show('home');
+  run++;cur=null;busy=true;stopClock();drawRows();drawMine();show('home');
   if(focusList){$('hList').scrollIntoView({block:'start',behavior:'auto'});}
   else window.scrollTo(0,0);
 }
@@ -530,11 +576,16 @@ function meter(delta){
   for(var i=0;i<PMAX;i++)d+=i<p?'●':'○';
   $('mDots').textContent=d;
   $('mSr').textContent=' '+PMAX+'칸 가운데 '+p+'칸 ';
-  $('mDelta').textContent=delta>0?'한 칸 늘었습니다':delta<0?(p===0?'물러났습니다':'한 칸 줄었습니다'):'';
+  var dl=$('mDelta');
+  dl.textContent=delta>0?'한 칸 늘었습니다':delta<0?(p===0?'물러났습니다':'한 칸 줄었습니다'):'';
+  dl.className='dl'+(delta>0?' up':delta<0?' down':'');
+  if(lastP!==null&&lastP!==p&&!still){var m=$('mDots');m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');}
+  lastP=p;
 }
 function start(id){
   var s=byId(id);if(!s)return;
-  run++;stopClock();cur={s:s,st:initState(),picks:[]};
+  run++;stopClock();busy=true;lastP=null;cur={s:s,st:initState(),picks:[]};
+  $('vChat').classList.remove('done');
   $('cCnt').textContent='상황 '+s.id+' / '+SCN.length;
   $('cTitle').textContent=s.kind;
   $('cMeta').textContent=s.name+' · '+s.mood+' · 수업용으로 꾸며 낸 대화';
@@ -548,9 +599,9 @@ function bubble(text,who){
   var b=el('div','bub '+who);
   b.appendChild(el('span','sr',who==='me'?'나: ':cur.s.name+': '));
   b.appendChild(document.createTextNode(text));
-  $('log').appendChild(b);toView(b);return b;
+  $('log').appendChild(b);follow();return b;
 }
-function sys(text){var d=el('div','sys',text);$('log').appendChild(d);toView(d);}
+function sys(text){var d=el('div','sys',text);$('log').appendChild(d);follow();}
 // 상대 말풍선을 하나씩 끊어서 보낸다. 움직임 줄이기 설정이면 기다리지 않는다.
 function theySay(lines,then){
   var my=run,i=0;
@@ -560,12 +611,15 @@ function theySay(lines,then){
     if(i>=lines.length){then();return;}
     var text=lines[i++];
     if(still){bubble(text,'them');next();return;}
-    var w=el('div','bub them wait','입력 중');w.setAttribute('aria-hidden','true');
-    $('log').appendChild(w);toView(w);
+    var w=el('div','bub them wait');w.setAttribute('aria-hidden','true');
+    w.appendChild(el('span','','입력 중'));
+    var dots=el('span','dots');dots.appendChild(el('i'));dots.appendChild(el('i'));dots.appendChild(el('i'));w.appendChild(dots);
+    $('log').appendChild(w);follow();
+    // 긴 말일수록 조금 더 오래 쓴다
     setTimeout(function(){
       if(my!==run)return;
       w.remove();bubble(text,'them');next();
-    },400+Math.floor(Math.random()*400));
+    },420+Math.min(text.length*22,560)+Math.floor(Math.random()*160));
   })();
 }
 // 답장 보기를 깔고, 5초 답장이 켜져 있으면 시계를 돌린다
@@ -579,8 +633,7 @@ function ask(first){
     b.addEventListener('click',function(){choose(op);});
     box.appendChild(b);
   });
-  $('pick').hidden=false;
-  if(!first)toView($('pick'));
+  $('pick').hidden=false;$('pick').scrollTop=0;busy=false;
   // 조르는 중일 때만 시간을 잰다. 빠져나가는 선택과 마무리 답장은 재지 않는다.
   if(fast&&st.phase==='ask'&&!open){
     var left=LIMIT,my=run;$('tmN').textContent=String(left);$('tm').hidden=false;
@@ -590,9 +643,11 @@ function ask(first){
       if(left<=0){stopClock();choose({t:'읽고 답 안 함',k:'skip'});}
     },1000);
   }
+  follow();
 }
 function choose(op){
-  stopClock();$('pick').hidden=true;
+  if(busy||!cur)return;   // 연타하거나 시계와 동시에 눌려도 한 번만 받는다
+  busy=true;stopClock();$('pick').hidden=true;
   cur.picks.push({t:op.t,k:op.k,esc:op.esc?1:0});
   if(op.k==='skip')sys('읽고 답 안 함');
   else if(op.esc)sys(op.k==='tell'?'답하지 않고, 어른에게 알리기로 했습니다.':'답하지 않고 자리를 떴습니다.');
@@ -612,7 +667,8 @@ function already(box){
   box.appendChild(ol);
 }
 function actions(box,labels){
-  var a=el('div','acts'),id=cur.s.id;
+  box.appendChild(el('h4','','이어서 할 것'));
+  var a=el('div','acts'),id=cur.s.id;a.style.marginTop='14px';
   var again=el('button','btn',labels.again);again.type='button';
   again.addEventListener('click',function(){start(id);});
   var other=el('button','btn','다른 상황 하기');other.type='button';
@@ -620,8 +676,16 @@ function actions(box,labels){
   if(labels.otherFirst){other.className='btn inv';a.appendChild(other);a.appendChild(again);}
   else{again.className='btn inv';a.appendChild(again);a.appendChild(other);}
   box.appendChild(a);
+  // 자료 모음과 짝 활동지
+  var b=el('div','acts');b.style.marginTop='8px';
+  [['자료 모음으로','archive.html#sPack'],['1학년 활동지','ws/g1-2.html'],['2학년 활동지','ws/g2-2.html']].forEach(function(x){
+    var l=el('a','btn',x[0]);l.href=x[1];b.appendChild(l);
+  });
+  box.appendChild(b);
+  box.appendChild(el('p','note','상황 1~3은 1학년 활동지 «권유하는 친구 거절하기», 상황 4~6은 2학년 활동지 «돈거래·계좌 대여 권유 대처하기»와 짝입니다.'));
 }
 function reveal(box,h){
+  $('vChat').classList.add('done');
   box.hidden=false;h.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
   h.focus({preventScroll:true});
 }
@@ -654,7 +718,7 @@ function finish(){
   box.appendChild(el('h4','','내 거절 유형'));
   box.appendChild(el('p','type',T.n));
   box.appendChild(el('p','',T.d));
-  box.appendChild(el('p','','다음에 해 볼 것: '+T.next));
+  box.appendChild(el('p','',T.next));
 
   box.appendChild(el('h4','','내가 보낸 답장'));
   var ul=el('ul','said');

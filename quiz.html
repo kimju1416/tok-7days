@@ -12,14 +12,19 @@
 :root{--bg:#FCFBF8;--ink:#141414;--sub:#6E6A63;--line:#DCD8CF;--soft:#F3F0E9;--red:#D9381E;--ok:#1D7A4D}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.5}
-.bar{display:flex;align-items:center;gap:10px;padding:16px 32px;border-bottom:1px solid var(--ink);font-weight:800;font-size:17px}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 32px;border-bottom:1px solid var(--ink);font-weight:800;font-size:17px}
 .bar i{width:18px;height:18px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
 .bar a{margin-left:auto}
 .btn{font:inherit;font-size:16px;font-weight:700;height:52px;padding:0 24px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.btn:hover{background:var(--ink);color:var(--bg)}
 .btn.inv{background:var(--ink);color:var(--bg)}
-.btn.inv:hover{background:var(--red);border-color:var(--red)}
-.btn.sm{height:38px;padding:0 14px;font-size:14px}
+/* 손가락으로 누른 뒤 색이 남지 않게, 마우스가 있을 때만 */
+@media(hover:hover){
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn.inv:hover{background:var(--red);border-color:var(--red)}
+  .ox button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+}
+.btn:active{background:var(--ink);color:var(--bg)}
+.btn.sm{height:44px;padding:0 16px;font-size:15px}
 .btn.on{background:var(--ink);color:var(--bg)}
 main{max-width:1200px;margin:0 auto;padding:48px 32px 96px}
 .over{font-size:15px;font-weight:800;color:var(--red)}
@@ -29,29 +34,30 @@ h2{font-size:15px;font-weight:800;border-top:2px solid var(--ink);padding-top:14
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .how{font-size:17px;padding-left:22px}
 .how li{margin:8px 0}
-.start{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.start{margin-top:28px;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
 .start .btn{height:64px;font-size:20px;padding:0 36px}
-.best{font-size:15px;color:var(--sub)}
+.best{font-size:15px;color:var(--sub);font-weight:600}
+.xp{display:none}
 /* 문제 화면 */
-#play{display:none;min-height:calc(100vh - 56px);flex-direction:column;max-width:1320px;margin:0 auto;padding:28px 32px 32px}
+#play{display:none;min-height:calc(100vh - 58px);flex-direction:column;max-width:1320px;margin:0 auto;padding:20px 32px 24px}
 .top{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-weight:800}
 .top .no{font-size:30px;font-variant-numeric:tabular-nums}
 .top .no small{font-size:16px;color:var(--sub);margin-left:4px}
 .top .tag{font-size:15px;color:var(--sub)}
 .top .live{margin-left:auto;font-size:16px}
 .top .live b{font-size:30px;font-variant-numeric:tabular-nums;margin-left:6px}
-.qz{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+.qz{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 0}
 #qt{font-size:clamp(30px,5.2vw,68px);line-height:1.22;font-weight:800;letter-spacing:-.04em;max-width:1100px}
 #cd{font-size:clamp(72px,13vw,170px);font-weight:900;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;margin-top:20px;min-height:1em}
 #cd.end{color:var(--red)}
 #ans{display:none;margin-top:8px}
-#ans .mk{font-size:clamp(90px,16vw,210px);font-weight:900;line-height:.95;letter-spacing:-.06em}
+#ans .mk{font-size:clamp(80px,11vw,150px);font-weight:900;line-height:.95;letter-spacing:-.06em}
 #ans .mk.x{color:var(--red)}
 #ans p{font-size:clamp(20px,2.6vw,34px);font-weight:600;line-height:1.4;max-width:1000px;margin-top:14px}
 #ans .me{font-size:clamp(18px,2vw,26px);font-weight:800;margin-top:14px}
 .ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ox button{font:inherit;height:clamp(76px,13vh,130px);font-size:clamp(44px,7vw,84px);font-weight:900;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}
-.ox button:hover,.ox button.pick{background:var(--ink);color:var(--bg)}
+.ox button{font:inherit;height:clamp(72px,11vh,120px);font-size:clamp(44px,7vw,84px);font-weight:900;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}
+.ox button.pick,.ox button:active{background:var(--ink);color:var(--bg)}
 .ox button:disabled{opacity:.35;cursor:default}
 .ctl{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
 .ctl label{font-size:15px;font-weight:700;margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -62,7 +68,7 @@ h2{font-size:15px;font-weight:800;border-top:2px solid var(--ink);padding-top:14
 .big{font-size:clamp(80px,14vw,180px);font-weight:900;letter-spacing:-.06em;line-height:1}
 .big small{font-size:.3em;letter-spacing:-.02em;margin-left:8px}
 table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:16px;margin-top:8px}
-th{text-align:left;font-size:13px;color:var(--sub);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+th{text-align:left;font-size:13px;color:var(--sub);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td.m{font-weight:900;font-size:20px;white-space:nowrap}
 td.m.x{color:var(--red)}
@@ -76,7 +82,37 @@ summary{cursor:pointer;padding:16px 0;font-weight:800;list-style:none}
 summary::-webkit-details-marker{display:none}
 details ul{padding:0 0 18px 20px;font-size:15px}
 details li{margin:6px 0}
-@media(max-width:640px){.bar{padding:14px 20px}main{padding:32px 20px 72px}h1{font-size:44px}#play{padding:18px 20px 24px}.help{grid-template-columns:1fr;gap:20px}.ctl label{margin-left:0;width:100%}td:nth-child(4){display:none}th:nth-child(4){display:none}}
+@media(max-width:640px){.bar{padding:6px 20px}main{padding:32px 20px 72px}h1{font-size:44px}#play{padding:18px 20px 24px}.help{grid-template-columns:1fr;gap:20px}.ctl label{margin-left:0;width:100%}td:nth-child(4){display:none}th:nth-child(4){display:none}.xp{display:block;color:var(--sub);font-size:14px;margin-top:4px}.start .btn{flex:1 1 100%}}
+/* 정답과 문제가 뜨는 순간: 짧게 떠오른다 */
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .35s ease-out both}
+/* 교실 큰 화면 */
+@media(min-width:1200px){
+  .lead{font-size:24px;max-width:800px}
+  h2{font-size:17px}
+  .btn.sm{height:48px;font-size:17px;padding:0 18px}
+  .how{font-size:21px}
+  .best{font-size:17px}
+  .top .no,.top .live b{font-size:38px}
+  .top .tag,.top .live{font-size:20px}
+  .hint{font-size:15px}
+  .ctl label{font-size:18px}
+  .ctl .btn{height:60px;font-size:19px;padding:0 28px}
+  .ctl input{height:60px;width:110px;font-size:24px}
+  table{font-size:20px}
+  th{font-size:15px}
+  td.m{font-size:26px}
+  .help b{font-size:60px}
+  .help span{font-size:17px}
+  details ul{font-size:17px}
+}
+/* 낮은 화면(프로젝터 1280×720 등): 정답과 풀이가 한 화면에 들어오게 */
+@media(min-width:900px) and (max-height:760px){
+  #qt{font-size:clamp(28px,4.4vw,56px)}
+  #ans .mk{font-size:110px}
+  #ans p{font-size:26px;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -86,6 +122,7 @@ details li{margin:6px 0}
   <p class="over">S 살펴보기 · T 따져 보기 · O 멈추기 · P 함께하기</p>
   <h1>STOP OX<br>서바이벌</h1>
   <p class="lead">모두 일어섭니다. 맞으면 서 있고, 틀리면 앉습니다. 열 문제 뒤에 몇 명이 서 있을까요.</p>
+  <div class="start"><button class="btn inv" id="go">시작</button><span class="best" id="sel"></span><span class="best" id="best"></span></div>
 
   <h2>문제 고르기</h2>
   <div class="row" id="sets"></div>
@@ -105,7 +142,6 @@ details li{margin:6px 0}
     <li>O나 X를 누르면 바로 정답이 열립니다.</li>
     <li>틀려도 끝까지 풉니다. 연달아 맞힌 가장 긴 기록이 남습니다.</li>
   </ol>
-  <div class="start"><button class="btn inv" id="go">시작</button><span class="best" id="best"></span></div>
 
   <details>
     <summary>수업에서 쓰는 법</summary>
@@ -140,7 +176,7 @@ details li{margin:6px 0}
   <p class="lead" id="el" style="margin-top:14px"></p>
   <h2>문제와 풀이</h2>
   <table><thead><tr><th>번호</th><th>문제</th><th>정답</th><th>풀이</th><th id="th5"></th></tr></thead><tbody id="tb"></tbody></table>
-  <div class="start"><button class="btn inv" id="again">한 번 더</button><button class="btn" id="homeb">처음으로</button></div>
+  <div class="start"><button class="btn inv" id="again">다시 하기</button><button class="btn" id="homeb">처음으로</button><a class="btn" href="archive.html#sPack">자료 모음으로</a></div>
   <h2>혼자 해결하지 않아도 됩니다</h2>
   <div class="help">
     <div><b>1336</b><span>한국도박문제예방치유원 · 매일 오전 9시~밤 10시</span></div>
@@ -178,11 +214,31 @@ var Q=[
 var SETS=[['전체 섞기 10문제',-1],['1학년',1],['2학년',2],['3학년',3],['스물네 문제 모두',9]];
 var EN={S:'S 살펴보기',T:'T 따져 보기',O:'O 멈추기',P:'P 함께하기'};
 var set=-1,mode='class',L=[],i=0,open=false,pick=null,tm=null,left=0,rec=[],streak=0,bestRun=0,right=0;
+var lockT=0; /* 정답이 열린 직후 잠깐은 «다음»을 받지 않는다 (연달아 눌러 풀이를 건너뛰지 않게) */
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 var $=function(id){return document.getElementById(id)};
+/* 결과 글자를 짧게 띄운다 */
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+/* 숫자가 올라가다 멈춘다. 동작 줄이기 설정이면 바로 적는다. */
+function countUp(el,to,ms){
+  if(el._t){clearInterval(el._t);el._t=0}
+  if(reduce||!(to>0)){el.textContent=to;return}
+  var t0=Date.now();el.textContent=0;
+  el._t=setInterval(function(){
+    var p=Math.min(1,(Date.now()-t0)/ms);
+    el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+    if(p>=1){clearInterval(el._t);el._t=0}
+  },30);
+}
+/* 시작 단추 옆에 지금 고른 것을 적는다 */
+function showSel(){
+  var s='';SETS.forEach(function(x){if(x[1]===set)s=x[0]});
+  $('sel').textContent=s+' · '+(mode==='class'?'반 전체가 함께':'혼자 풀기')+' · 아래에서 바꿀 수 있습니다';
+}
 function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 $('sets').innerHTML=SETS.map(function(s){return'<button class="btn sm'+(s[1]===set?' on':'')+'" data-s="'+s[1]+'">'+s[0]+'</button>'}).join('');
-$('sets').onclick=function(e){var b=e.target.closest('button');if(!b)return;set=+b.dataset.s;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)})};
-$('modes').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});$('howClass').hidden=mode!=='class';$('howSolo').hidden=mode!=='solo';showBest()};
+$('sets').onclick=function(e){var b=e.target.closest('button');if(!b)return;set=+b.dataset.s;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});showSel()};
+$('modes').onclick=function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});$('howClass').hidden=mode!=='class';$('howSolo').hidden=mode!=='solo';showBest();showSel()};
 function showBest(){var b=0;try{b=+localStorage.getItem('stop-ox-best')||0}catch(e){}$('best').textContent=mode==='solo'&&b?'내 기록: 연달아 '+b+'문제':''}
 function view(v){$('home').style.display=v==='home'?'':'none';$('play').style.display=v==='play'?'flex':'none';$('end').style.display=v==='end'?'block':'none';scrollTo(0,0)}
 function start(){
@@ -195,7 +251,7 @@ function start(){
 function ask(){
   var x=L[i];open=false;pick=null;clearInterval(tm);
   $('no').textContent=i+1;$('of').textContent='/ '+L.length;$('tg').textContent=EN[x.e];
-  $('qt').textContent=x.q;$('ans').style.display='none';$('cd').style.display='';$('cd').className='';
+  $('qt').textContent=x.q;pop($('qt'));$('ans').style.display='none';$('cd').style.display='';$('cd').className='';
   $('bo').className='';$('bx').className='';$('bo').disabled=$('bx').disabled=false;
   $('next').textContent='정답 공개';$('next').style.display=mode==='solo'?'none':'';
   $('live').innerHTML=mode==='solo'?'연달아 <b>'+streak+'</b>':(rec.length&&rec[rec.length-1].n!==''?'서 있는 사람 <b>'+rec[rec.length-1].n+'</b>':'');
@@ -207,17 +263,18 @@ function choose(v){
   if(mode==='solo')reveal();
 }
 function reveal(){
-  var x=L[i];open=true;clearInterval(tm);$('cd').style.display='none';
+  var x=L[i];open=true;lockT=Date.now()+450;clearInterval(tm);$('cd').style.display='none';
   $('mk').textContent=x.a?'O':'X';$('mk').className='mk'+(x.a?'':' x');$('ex').textContent=x.x;
   var ok=pick===x.a;
   if(mode==='solo'){if(ok){streak++;right++;bestRun=Math.max(bestRun,streak)}else streak=0;$('me').textContent=ok?'맞혔습니다. 연달아 '+streak+'문제':'틀렸습니다. 다시 1부터 셉니다.';$('live').innerHTML='연달아 <b>'+streak+'</b>'}
   else $('me').textContent=pick===null?'':(ok?'화면에서 고른 답: 맞음':'화면에서 고른 답: 틀림');
-  $('ans').style.display='block';$('bo').disabled=$('bx').disabled=true;
+  $('ans').style.display='block';pop($('ans'));$('bo').disabled=$('bx').disabled=true;
   $('next').style.display='';$('next').textContent=i===L.length-1?'결과 보기':'다음 문제';
   if(mode==='class')$('alive').focus();
 }
 function next(){
   if(!open){reveal();return}
+  if(Date.now()<lockT)return;
   rec.push({q:L[i],n:mode==='class'?$('alive').value:'',ok:pick===L[i].a});$('alive').value='';
   if(i===L.length-1){finish();return}i++;ask();
 }
@@ -225,17 +282,18 @@ function finish(){
   clearInterval(tm);
   if(mode==='solo'){
     var b=0;try{b=+localStorage.getItem('stop-ox-best')||0;if(bestRun>b)localStorage.setItem('stop-ox-best',bestRun)}catch(e){}
-    $('eo').textContent='혼자 풀기 결과';$('eb').innerHTML=right+'<small>/ '+rec.length+'</small>';
+    $('eo').textContent='혼자 풀기 결과';$('eb').innerHTML='<span id="ebn">0</span><small>/ '+rec.length+'</small>';countUp($('ebn'),right,800);
     $('el').textContent='연달아 가장 길게 맞힌 것은 '+bestRun+'문제입니다.'+(bestRun>b&&b?' 내 기록을 넘었습니다.':'')+' 틀린 문제의 풀이를 한 번 소리 내어 읽어 봅니다.';
     $('th5').textContent='나';
   }else{
     var last='';rec.forEach(function(r){if(r.n!=='')last=r.n});
     $('eo').textContent='반 전체 결과';
-    $('eb').innerHTML=last!==''?last+'<small>명이 끝까지 서 있었습니다</small>':rec.length+'<small>문제를 풀었습니다</small>';
+    $('eb').innerHTML='<span id="ebn">0</span><small>'+(last!==''?'명이 끝까지 서 있었습니다':'문제를 풀었습니다')+'</small>';
+    countUp($('ebn'),last!==''?Math.max(0,Math.floor(+last)||0):rec.length,800);
     $('el').textContent='가장 많이 앉은 문제가 우리 반이 가장 헷갈리는 내용입니다. 그 문제의 풀이를 다 같이 읽어 봅니다.';
     $('th5').textContent='서 있는 사람';
   }
-  $('tb').innerHTML=rec.map(function(r,k){return'<tr><td class="n">'+(k+1)+'</td><td>'+r.q.q+'</td><td class="m'+(r.q.a?'':' x')+'">'+(r.q.a?'O':'X')+'</td><td>'+r.q.x+'</td><td class="n">'+(mode==='solo'?(r.ok?'맞음':'틀림'):(r.n!==''?r.n+'명':''))+'</td></tr>'}).join('');
+  $('tb').innerHTML=rec.map(function(r,k){return'<tr><td class="n">'+(k+1)+'</td><td>'+r.q.q+'<span class="xp">'+r.q.x+'</span></td><td class="m'+(r.q.a?'':' x')+'">'+(r.q.a?'O':'X')+'</td><td>'+r.q.x+'</td><td class="n">'+(mode==='solo'?(r.ok?'맞음':'틀림'):(r.n!==''?r.n+'명':''))+'</td></tr>'}).join('');
   view('end');
 }
 $('go').onclick=start;$('again').onclick=start;$('homeb').onclick=function(){view('home');showBest()};
@@ -248,7 +306,9 @@ addEventListener('keydown',function(e){
   if(k==='o'||k==='ㅐ')choose(1);else if(k==='x'||k==='ㅌ')choose(0);
   else if(k===' '||k==='enter'){e.preventDefault();if(mode==='solo'&&!open)return;next()}
 });
-showBest();
+/* 폰 폭이면 «혼자 풀기»를 먼저 골라 둔다 */
+if(window.innerWidth<700)$('modes').querySelector('[data-m="solo"]').click();
+showBest();showSel();
 </script>
 </body>
 </html>

@@ -29,12 +29,12 @@ main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.inv{background:var(--ink);color:var(--bg)}
 .btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn.sm{height:44px;padding:0 14px;font-size:13px}
 .btn:disabled{border-color:var(--line);color:var(--sub);background:transparent;cursor:not-allowed}
 .btn:focus-visible,input:focus-visible,summary:focus-visible,.fl button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 머리 */
-.head{padding:64px 0 0}
+.head{padding:48px 0 0}
 .over{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--red);margin-bottom:16px}
 h1{font-size:44px;font-weight:800;line-height:1.28;letter-spacing:-.025em}
 .lead{color:var(--sub);font-size:17px;margin-top:12px;max-width:680px}
@@ -59,9 +59,13 @@ h4+.desc{margin-bottom:14px}
 .ln label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
 .ln label b{color:var(--ink);font-weight:800;margin-right:8px}
 input[type=text]{font:inherit;font-size:18px;font-weight:600;width:100%;height:52px;border:1px solid var(--ink);border-radius:2px;background:#fff;padding:0 14px;color:var(--ink)}
-input[type=text]::placeholder{color:#A8A39A;font-weight:400}
+input[type=text]::placeholder{color:#857F76;font-weight:400}
 .num{text-align:right;font-size:13px;font-weight:700;color:var(--sub);line-height:1;white-space:nowrap;padding-bottom:6px}
-.num b{font-size:52px;font-weight:900;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:3px}
+.num b{display:inline-block;transform-origin:right bottom;font-size:52px;font-weight:900;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:3px}
+/* 움직임: 글자 수가 바뀌면 숫자가 한 번 튀고, 도전 조건을 채우면 ○가 튄다 */
+@keyframes tick{0%{transform:scale(1.28)}100%{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.num b.pop{animation:tick .3s ease-out both}
 .num b.zero{color:var(--line)}
 .msgs{margin-top:14px}
 .msgs p{font-size:15px;font-weight:700;padding:3px 0}
@@ -71,17 +75,19 @@ input[type=text]::placeholder{color:#A8A39A;font-weight:400}
 /* 도전: 채운 조건을 글자로 */
 .quest{border-top:2px solid var(--ink);margin-top:8px}
 .quest li{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
-.quest li b{font-size:22px;font-weight:900;color:var(--sub);line-height:1.2}
+.quest li b{display:inline-block;transform-origin:left center;font-size:22px;font-weight:900;color:var(--sub);line-height:1.2}
+.quest li.pop b{animation:tick .5s ease-out both}
 .quest li.on b{color:var(--ok)}
 .quest li strong{font-size:17px;font-weight:800;display:block}
 .quest li span{font-size:13px;color:var(--sub)}
-.win{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:16px;color:var(--ok)}
+.win{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:16px;color:var(--ok);animation:rise .4s ease-out both}
 
 /* 박자 맞춰 읽기 */
 .beat{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 18px;margin-top:14px}
 .bn{display:flex;align-items:baseline;gap:22px}
-.bn i{font-style:normal;font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--line);font-variant-numeric:tabular-nums}
-.bn i.on{color:var(--ink)}
+.bn i{display:inline-block;font-style:normal;font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--line);font-variant-numeric:tabular-nums}
+.bn i.on{color:var(--ink);animation:tick .18s ease-out both}
+@media(prefers-reduced-motion:reduce){.num b.pop,.quest li.pop b,.win,.bn i.on{animation:none}}
 .bn span{font-size:14px;font-weight:700;color:var(--sub);margin-left:auto;text-align:right}
 .bl{padding:0;margin-top:12px}
 .bl li{list-style:none;font-size:clamp(20px,2.6vw,32px);font-weight:500;color:var(--sub);line-height:1.5;margin:0;letter-spacing:-.02em}
@@ -146,6 +152,41 @@ li::marker{color:var(--sub)}
 footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(--ink);padding-top:20px}
 #print{display:none}
 
+/* 교실 큰 화면: 뒤에서도 읽히게 가사 칸과 글자 수, 박자 줄을 키운다 */
+@media(min-width:1100px){
+  body{font-size:18px}
+  .lead{font-size:20px;max-width:760px}
+  .desc{font-size:19px;max-width:760px}
+  .note{font-size:15px}
+  .btn{font-size:17px;height:52px}
+  .btn.sm{font-size:15px;height:44px}
+  .ln{grid-template-columns:minmax(0,1fr) 112px}
+  .ln label{font-size:16px}
+  input[type=text]{font-size:26px;height:68px;padding:0 18px}
+  .num{font-size:16px}
+  .num b{font-size:68px}
+  .msgs p{font-size:19px}
+  .quest li{grid-template-columns:72px minmax(0,1fr)}
+  .quest li b{font-size:26px}
+  .quest li strong{font-size:21px}
+  .quest li span{font-size:16px}
+  .win{font-size:28px}
+  .bn i{font-size:72px}
+  .bn span{font-size:17px}
+  .bl li{font-size:40px}
+  .bl li.empty{font-size:18px}
+  .ref{font-size:19px}
+  .ref b,.ref small{font-size:15px}
+  .fl button{font-size:17px;height:48px}
+  .fl button small{font-size:14px}
+  .op{grid-template-columns:112px minmax(0,1fr)}
+  .op>b{font-size:18px}
+  .op input[type=text]{font-size:20px;height:52px;max-width:520px}
+  pre{font-size:19px}
+  .guard{font-size:17px;max-width:760px}
+  .help span{font-size:15px}
+  details .in{font-size:17px}
+}
 @media(max-width:1000px){
   h1{font-size:36px}
   section{grid-template-columns:140px minmax(0,1fr);column-gap:32px}
@@ -155,7 +196,7 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
   body{font-size:15px}
   main{padding:0 20px 72px}
   .bar .top{padding:0 20px}
-  .head{padding-top:36px}
+  .head{padding-top:28px}
   h1{font-size:28px}
   .lead{font-size:15px}
   section{display:block;padding-top:60px}
@@ -200,8 +241,8 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <div class="head">
   <p class="over">음악 심화 2차시 · O 멈추기 · P 함께하기</p>
   <h1>캠페인송 가사 다듬기</h1>
-  <p class="lead">거절하는 말을 노래로 만듭니다. 쓰고, 박자에 맞춰 소리 내어 읽고, 입에 붙을 때까지 고칩니다. 쓴 내용은 이 기기에만 저장됩니다.</p>
-  <div class="hbtn"><button class="btn inv sm" type="button" data-big>크게 보기</button><button class="btn sm" type="button" id="btnPrint">인쇄</button><button class="btn sm" type="button" id="btnClear">모두 지우기</button></div>
+  <p class="lead">거절하는 말을 노래로 만듭니다. 쓰고, 박자에 맞춰 읽고, 입에 붙을 때까지 고칩니다.</p>
+  <div class="hbtn"><button class="btn inv" type="button" id="btnStart">쓰기 시작</button><button class="btn" type="button" data-big>크게 보기</button></div>
 </div>
 
 <section id="s1">
@@ -217,7 +258,7 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <p class="desc">모은 문장에서 낱말을 골라 네 줄을 씁니다. 오른쪽 숫자는 띄어쓰기와 문장부호를 뺀 한글 글자 수입니다.</p>
   <div class="ref" id="ref" hidden></div>
   <div class="lines" id="chorus"></div>
-  <div class="row"><button class="btn" type="button" id="btnDraft">초안 받아 보기</button><button class="btn sm" type="button" id="btnEx" style="height:48px">예시 넣기</button></div>
+  <div class="row"><button class="btn" type="button" id="btnDraft">초안 받아 보기</button><button class="btn" type="button" id="btnEx">예시 넣기</button></div>
   <p class="note" id="draftNote">첫 줄이 안 떠오르면 [초안 받아 보기]를 누릅니다. 받은 초안은 반드시 내 말로 고칩니다. 그대로 두면 내 노래가 아닙니다.</p>
 
   <h4>글자 수 맞추기 도전</h4>
@@ -268,6 +309,10 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <h4>요청문</h4>
   <pre id="prompt"></pre>
   <div class="row" style="margin-top:0"><button class="btn inv" type="button" id="btnCopy">요청문 복사</button><button class="btn" type="button" id="btnPrint2">인쇄</button></div>
+
+  <h4>이어서 할 것</h4>
+  <div class="row" style="margin-top:8px"><a class="btn inv" href="ws/music1.html">활동지 열기</a><a class="btn" href="archive.html#sPack">자료 모음으로</a><button class="btn" type="button" id="btnClear">모두 지우고 다시 하기</button></div>
+  <p class="note">쓴 내용은 이 기기에만 저장됩니다. 함께 쓰는 기기는 수업 끝에 [모두 지우고 다시 하기]를 누릅니다.</p>
 </section>
 
 <section id="s6">
@@ -290,12 +335,12 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
         <li>1절을 쓰고 «살펴보기» 안내에 따라 겁주는 말을 내가 할 행동으로 바꿉니다. [크게 보기]로 띄워 모둠별로 발표합니다.</li>
         <li>2차시: 요청문을 만들어 복사합니다. 음악 도구는 교사 계정으로 큰 화면에서 시연합니다. 완성한 가사는 [인쇄]로 뽑아 활동지에 붙입니다.</li>
       </ol></dd>
-      <dt>짚을 것</dt><dd>쓴 내용은 서버로 가지 않고 이 기기의 브라우저에만 남습니다. 함께 쓰는 기기는 수업 끝에 [모두 지우기]를 누릅니다. 똑딱 소리는 [시작]을 눌렀을 때만 납니다. 요청문에 가수 이름이나 노래 제목을 넣지 않게 합니다.</dd>
+      <dt>짚을 것</dt><dd>쓴 내용은 서버로 가지 않고 이 기기의 브라우저에만 남습니다. 함께 쓰는 기기는 수업 끝에 [모두 지우고 다시 하기]를 누릅니다. 똑딱 소리는 [시작]을 눌렀을 때만 납니다. 요청문에 가수 이름이나 노래 제목을 넣지 않게 합니다.</dd>
     </dl></div>
   </details>
 </section>
 
-<footer>쓴 내용은 이 기기에만 저장됩니다. [모두 지우기]를 누르면 사라집니다.</footer>
+<footer>쓴 내용은 이 기기에만 저장됩니다. [모두 지우고 다시 하기]를 누르면 사라집니다.</footer>
 </main>
 
 <!-- 크게 보기 -->
@@ -412,8 +457,15 @@ function msg(host,items){
   host.textContent='';
   items.forEach(function(it){host.appendChild(el('p',{class:it[0],text:it[1]}));});
 }
+var calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var prevQ=null; /* 도전 조건이 막 채워졌을 때만 움직이게 */
 function setCount(key){
-  S[key].forEach(function(s,i){var n=countSyl(s),b=$(key+i+'n');b.textContent=String(n);b.className=n?'':'zero';});
+  S[key].forEach(function(s,i){
+    var n=countSyl(s),b=$(key+i+'n'),old=b.textContent;
+    b.textContent=String(n);b.className=n?'':'zero';
+    /* 숫자가 바뀐 줄만 한 번 튄다 */
+    if(!calm&&old!==String(n)){void b.offsetWidth;b.classList.add('pop');}
+  });
 }
 
 function update(){
@@ -435,8 +487,14 @@ function update(){
     [Q.even,'줄 길이가 고릅니다',Q.full?'지금 글자 수 '+cn.join(', ')+'. 가장 긴 줄과 짧은 줄의 차이 '+spread(S.c)+'자 (2자까지)':'네 줄을 모두 쓰면 견줍니다. 차이가 2자 이하면 됩니다.'],
     [!!Q.rep,'되풀이 성공',Q.rep==='same'?'1줄과 3줄이 같습니다.':Q.rep?'1줄과 3줄이 «'+Q.rep+'»로 시작합니다.':'1줄과 3줄의 첫머리를 같은 말로 시작해 봅니다.']
   ];
-  rows.forEach(function(r){qh.appendChild(el('li',{class:r[0]?'on':''},[el('b',{text:r[0]?'○':'아직'}),el('div',null,[el('strong',{text:r[1]}),el('span',{text:r[2]})])]));});
+  var nowQ=[!!Q.even,!!Q.rep];
+  rows.forEach(function(r,k){
+    var fresh=!calm&&prevQ&&r[0]&&!prevQ[k];
+    qh.appendChild(el('li',{class:(r[0]?'on':'')+(fresh?' pop':'')},[el('b',{text:r[0]?'○':'아직'}),el('div',null,[el('strong',{text:r[1]}),el('span',{text:r[2]})])]));
+  });
+  prevQ=nowQ;
   $('win').hidden=!(Q.even&&Q.rep);
+  $('btnStart').textContent=S.r.concat(S.c,S.v).some(function(x){return x.trim();})?'이어서 쓰기':'쓰기 시작';
   var cm=[];
   if(spread(S.c)>=3)cm.push(['warn','줄 길이가 많이 다릅니다. 비슷하게 맞추면 부르기 쉽습니다.']);
   if(Q.rep==='same')cm.push(['good','되풀이가 있습니다.']);
@@ -610,10 +668,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBig();}
 $('btnClear').addEventListener('click',function(){
   if(!confirm('쓴 내용을 모두 지웁니다. 되돌릴 수 없습니다.'))return;
   stopBeat(true);S=blank();clearTimeout(saveT);try{localStorage.removeItem(KEY);}catch(e){}
-  fillInputs();update();toast('모두 지웠습니다.');
+  fillInputs();update();window.scrollTo(0,0);toast('모두 지웠습니다. 처음부터 다시 씁니다.');
 });
 $('btnCopy').addEventListener('click',function(){copy(buildPrompt(S));});
-$('btnPrint').addEventListener('click',doPrint);
+/* 첫 단추: 첫 입력칸으로 데려간다 */
+$('btnStart').addEventListener('click',function(){
+  $('s1').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});
+  $('r0').focus({preventScroll:true});
+});
 $('btnPrint2').addEventListener('click',doPrint);
 window.addEventListener('beforeprint',fillPrint);
 })();

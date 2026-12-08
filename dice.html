@@ -28,10 +28,14 @@ main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
 
 /* 단추 */
 .btn{font:inherit;font-size:16px;font-weight:700;height:52px;padding:0 24px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.btn:hover{background:var(--ink);color:var(--bg)}
 .btn.inv{background:var(--ink);color:var(--bg)}
-.btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.sm{height:36px;padding:0 14px;font-size:13px}
+/* 손가락으로 누른 뒤 색이 남지 않게, 마우스가 있을 때만 */
+@media(hover:hover){
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
+}
+.btn:active{background:var(--ink);color:var(--bg)}
+.btn.sm{height:44px;padding:0 16px;font-size:14px}
 .btn:disabled{opacity:.35;cursor:default;pointer-events:none}
 .btn[aria-pressed="true"]:disabled{opacity:1}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -196,7 +200,7 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
   .cells{grid-template-columns:repeat(auto-fill,22px);gap:5px}
   .cells i{width:22px;height:22px}
   .btn{height:56px;font-size:18px}
-  .btn.sm{height:36px;font-size:13px}
+  .btn.sm{height:44px;font-size:15px}
   .seg button{height:56px;font-size:18px}
   .case{font-size:52px}
   .conds li strong{font-size:23px}
@@ -264,6 +268,31 @@ footer{margin-top:40px;font-size:13px;color:var(--sub);border-top:1px solid var(
   .stack td:empty{display:none}
   td.big{font-size:20px}
 }
+/* 결과가 뜨는 순간: 짧게 떠오른다 */
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .35s ease-out both}
+@keyframes cell{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.cells i{animation:cell .18s ease-out both}
+.tens .w b,.tens .l b{animation:pop .3s ease-out both}
+.go{margin-top:28px}
+/* 끝난 자리 */
+.endnav{border-top:2px solid var(--ink);margin-top:72px;padding-top:16px}
+.endnav p{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+/* 교실 큰 화면: 작은 이름표 글자도 뒤에서 읽히게 */
+@media(min-width:1200px){
+  .endnav p{font-size:26px}
+  .over{font-size:16px}
+  h2{font-size:17px}
+  .sim,.ticks{font-size:15px}
+  .note,.help span,.ask label,.ask .lb,.rule b{font-size:16px}
+  .nums dt,.facts dt,.judge .no,.msg,.none{font-size:17px}
+  .nums small,.facts small{font-size:19px}
+}
+@media(max-width:760px){
+  .endnav{margin-top:56px}
+  .endnav p{font-size:19px}
+  .endnav .row .btn,.go .btn{flex:1 1 100%}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.bar,.btn,.seg{display:none!important}h2{position:static}}
 
@@ -325,11 +354,12 @@ td.red{color:var(--red)}
 <div class="hero">
   <p class="over">수학 심화 · 모의실험으로 베팅 손실 확인하기</p>
   <h1>주사위 손익 실험</h1>
-  <p class="lead">가끔은 땁니다. 그래서 할 만해 보입니다. 오래 하면 어떻게 되는지, 내 예상과 견주어 봅니다.</p>
+  <p class="lead">가끔은 땁니다. 그래서 할 만해 보입니다. 오래 하면 어떻게 될까요?</p>
   <div class="rule">
     <b>수업용 게임 규칙</b>
-    <p>한 판에 <strong>1,000원</strong>을 걸고 주사위를 한 번 던진다. <strong>6</strong>이 나오면 건 돈을 포함해 <strong>5,000원</strong>을 받고, 다른 눈이면 건 돈을 잃는다.</p>
+    <p>한 판에 <strong>1,000원</strong>을 걸고 주사위를 한 번 던집니다. <strong>6</strong>이 나오면 건 돈을 포함해 <strong>5,000원</strong>을 받고, 다른 눈이면 건 돈을 잃습니다.</p>
   </div>
+  <div class="row go"><a class="btn inv" href="#s1">실험 시작</a></div>
   <p class="sim">수업용 모의실험, 실제 돈이 아닙니다.</p>
 </div>
 
@@ -337,7 +367,7 @@ td.red{color:var(--red)}
 <section id="s1">
   <h2>예상 대결</h2>
   <h3>60판을 하면 딸까요, 잃을까요</h3>
-  <p class="desc">먼저 하나를 고릅니다. 그다음 60판을 10번 연달아 해 봅니다.</p>
+  <p class="desc">먼저 예상을 고르고, 60판을 10번 연달아 해 봅니다.</p>
   <div class="ask">
     <div class="seg" id="pSeg" role="group" aria-label="60판 예상">
       <button type="button" data-s="1" aria-pressed="false">딴다</button>
@@ -461,7 +491,7 @@ td.red{color:var(--red)}
   </div>
 
   <h4>도전: 0원이 될 때까지 몇 회일까요</h4>
-  <p class="desc">반반 게임입니다. 이기면 건 돈의 두 배를 받습니다. 가진 돈 100만 원으로 시작해 번 돈을 이어 갑니다. 1,000원을 딸 때까지 두 배로 거는 것이 한 회입니다. 두 배로 걸 돈이 모자라면 남은 돈을 모두 겁니다. 0원이 되면 끝납니다.</p>
+  <p class="desc">반반 게임이고, 이기면 건 돈의 두 배를 받습니다. 100만 원으로 시작해 번 돈을 이어 갑니다. 1,000원을 딸 때까지 두 배로 거는 것이 한 회입니다. 걸 돈이 모자라면 남은 돈을 모두 걸고, 0원이 되면 끝납니다.</p>
   <div class="ask">
     <div>
       <label for="uGuess">몇 회 버틸까요, 내 예상</label>
@@ -506,6 +536,15 @@ td.red{color:var(--red)}
     <p class="none" id="mNone">아직 해 보지 않았습니다.</p>
   </div>
   <p class="key">1,000원을 벌려고 100만 원을 겁니다.</p>
+
+  <div class="endnav">
+    <p>실험을 마쳤으면</p>
+    <div class="row">
+      <button class="btn" id="eReset" type="button">다시 하기</button>
+      <a class="btn" href="ws/math.html">활동지 열기</a>
+      <a class="btn inv" href="archive.html#sPack">자료 모음으로</a>
+    </div>
+  </div>
 </section>
 
 <!-- 도움 받는 곳 -->
@@ -556,6 +595,8 @@ var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: red
 
 function $(id){return document.getElementById(id)}
 function txt(el,s){el.textContent=s}
+/* 결과 문장을 짧게 띄운다 */
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 /* 세 자리마다 쉼표, 음수는 − 기호 */
 function num(n){
   n=Math.round(n);
@@ -708,7 +749,7 @@ $('pRun').addEventListener('click',function(){
   ten.busy=true;$('pRun').disabled=true;
   for(i=0;i<10;i++){boxes[i].className='';boxes[i].children[1].textContent='·';boxes[i].children[2].textContent=''}
   txt($('pSay'),'60판씩 던지는 중입니다.');txt($('pSay2'),'');
-  play(10,1800,function(upto){
+  play(10,1200,function(upto){
     for(;shown<upto;shown++){
       var p=res[shown],bx=boxes[shown];
       sum+=p;
@@ -724,6 +765,7 @@ $('pRun').addEventListener('click',function(){
       :'이번 10번은 한 번도 따지 못했습니다. 다시 해 보면 딸 때도 나옵니다.');
     var hit=ten.pick===1?w:l;
     txt($('pSay2'),'«'+(ten.pick===1?'딴다':'잃는다')+'» 예상은 10번 가운데 '+hit+'번 맞았습니다. 10번을 모두 더하면 '+signed(sum)+'원입니다.');
+    pop($('pSay'));pop($('pSay2'));
     ten.busy=false;$('pRun').disabled=false;
     txt($('pRun'),'60판을 10번 다시 해 보기');
   });
@@ -768,7 +810,7 @@ function bigRun(n){
       }
       if(ten.wins>0&&c.profit<0)s+=' 60판에서는 10번 가운데 '+ten.wins+'번 땄는데, 판 수가 늘자 이렇게 됩니다.';
     }
-    txt($('rSay'),s);
+    txt($('rSay'),s);pop($('rSay'));
     row($('rLog'),[
       ['k','',big.round+'회'],
       ['n','판 수',num(n)+'판'],
@@ -839,6 +881,7 @@ function stopEnd(kind){
     s2='가장 많을 때 멈췄습니다. 더 했다면 한 판에 평균 167원씩 줄어듭니다.';
   }
   txt($('sSay'),s);txt($('sSay2'),s2);
+  pop($('sSay'));pop($('sSay2'));
   row($('sLog'),[
     ['k','',stop.round+'회'],
     ['','결과',result],
@@ -928,7 +971,7 @@ $('uRun').addEventListener('click',function(){
   ru.busy=true;$('uRun').disabled=true;
   txt($('uSay'),'한 회에 1,000원씩 늘어납니다.');txt($('uSay2'),'');
   var STEPS=150, pk=BANK;
-  play(STEPS,2200,function(k){
+  play(STEPS,1200,function(k){
     var at=k>=STEPS?n:Math.floor(n*k/STEPS);
     ru.upto=at;
     for(var j=0;j<=at;j+=stride)if(h[j]>pk)pk=h[j];
@@ -958,6 +1001,7 @@ $('uRun').addEventListener('click',function(){
       ['n','마지막 잔액',num(res.end)+'원']
     ]);
     $('uNone').hidden=true;
+    pop($('uSay'));pop($('uSay2'));
     ru.busy=false;$('uRun').disabled=false;
     txt($('uRun'),'다시 해 보기');
   });
@@ -984,7 +1028,7 @@ $('mRun').addEventListener('click',function(){
   mBusy=true;$('mRun').disabled=true;
   txt($('mSay'),'');
   var done=0,w=0,b=0,t=0;
-  play(ROUNDS,600,function(k){
+  play(ROUNDS,900,function(k){
     /* k회까지의 결과를 차례로 더해 보여 준다 */
     for(;done<k;done++){var v=res.net[done];t+=v;if(v>0){w++}else{b++}}
     txt($('mW'),num(w));txt($('mB'),num(b));txt($('mT'),signed(t));
@@ -1000,8 +1044,15 @@ $('mRun').addEventListener('click',function(){
       ['n big','전체 손익',signed(res.total)+'원']
     ]);
     $('mNone').hidden=true;
+    pop($('mSay'));
     mBusy=false;$('mRun').disabled=false;
   });
+});
+
+/* 다시 하기: 기록까지 모두 비우고 맨 위에서 새로 시작 */
+$('eReset').addEventListener('click',function(){
+  try{history.scrollRestoration='manual'}catch(e){}
+  window.scrollTo(0,0);location.reload();
 });
 
 function drawAll(){bigDraw();stopDraw();ruinDraw()}

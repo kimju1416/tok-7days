@@ -28,7 +28,11 @@ main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
 .vs{position:sticky;top:57px;z-index:4;background:var(--bg);border-bottom:1px solid var(--ink)}
 .vs .in{max-width:1200px;margin:0 auto;padding:8px 32px 10px;display:flex;align-items:baseline;justify-content:center;gap:18px}
 .vs span{font-size:15px;font-weight:800}
-.vs b{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:1.1ch;text-align:center}
+.vs b{display:inline-block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:1.1ch;text-align:center}
+/* 점수가 바뀌는 순간: 숫자가 한 번 커졌다가 돌아온다 */
+@keyframes pop{0%{transform:scale(1.3);color:var(--red)}55%{color:var(--red)}100%{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vs b.pop{animation:pop .6s ease-out both}
 .vs i{font-style:normal;font-size:40px;font-weight:300;color:var(--sub);line-height:1}
 
 /* 단추 */
@@ -36,7 +40,7 @@ main{max-width:1200px;margin:0 auto;padding:0 32px 96px}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.inv{background:var(--ink);color:var(--bg)}
 .btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn.sm{height:44px;padding:0 14px;font-size:13px}
 .btn:disabled{border-color:var(--line);color:var(--sub);background:transparent;cursor:not-allowed}
 .btn:focus-visible,.w:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -59,6 +63,8 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .none{color:var(--sub);font-size:15px;padding:20px 0;border-top:2px solid var(--ink)}
 .say{font-size:17px;font-weight:700;margin-top:20px}
 .say.good{color:var(--ok)}
+.say.big{font-size:24px;line-height:1.5}
+.note.mid{font-size:15px}
 .goal{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--red);margin-bottom:6px}
 
 /* 대결: 문구 한 개씩 */
@@ -70,13 +76,14 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .think{font-size:14px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .think b{color:var(--ink);font-size:20px;font-weight:900}
 .ad{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0 8px;min-height:120px;align-content:flex-start}
+.ad.in,.say.big{animation:rise .3s ease-out both}
 .w{font:inherit;font-size:clamp(26px,3.6vw,46px);font-weight:800;line-height:1.3;letter-spacing:-.025em;color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;border-radius:0;padding:4px 0 2px;min-height:44px;cursor:pointer;text-align:left}
 .w:hover{border-bottom-color:var(--line)}
 .w[aria-pressed="true"]{border-bottom-color:var(--ink)}
 .w:disabled{cursor:default;color:var(--ink)}
 .w[aria-pressed="false"]:disabled:hover{border-bottom-color:transparent}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;max-width:560px}
-.pick .btn{height:60px;font-size:18px;white-space:normal}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;max-width:560px}
+.pick .btn{height:60px;font-size:18px;font-weight:800;border-width:2px;white-space:normal}
 .qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 
 /* 한 판 결과: 나, 기계, 정답이 차례로 뒤집혀 나온다 */
@@ -87,12 +94,12 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .rc b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
 .rc small{display:block;font-size:13px;color:var(--sub);line-height:1.5;margin-top:2px}
 .rc.x b{color:var(--red)}
-.flip .rc,.flip~.late{animation:flip .45s both}
-.flip .rc:nth-child(2){animation-delay:.7s}
-.flip .rc:nth-child(3){animation-delay:1.4s}
-.flip~.late{animation-delay:1.7s}
+.flip .rc,.flip~.late{animation:flip .4s ease-out both}
+.flip .rc:nth-child(2){animation-delay:.5s}
+.flip .rc:nth-child(3){animation-delay:1s}
+.flip~.late{animation-delay:1.35s}
 @keyframes flip{from{opacity:0;transform:rotateX(80deg)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.flip .rc,.flip~.late{animation:none}}
+@media(prefers-reduced-motion:reduce){.flip .rc,.flip~.late,.vs b.pop,.score dd b.pop,.ad.in,.say.big{animation:none}}
 
 /* 큰 숫자 두 칸 */
 .score{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -101,7 +108,8 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .score div+div{padding-left:24px;border-left:1px solid var(--line)}
 .score dt{font-size:13px;font-weight:700;color:var(--sub)}
 .score dd{font-size:28px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px}
-.score dd b{font-size:96px;font-weight:900;letter-spacing:-.05em;color:var(--ink);line-height:.9}
+.score dd b{display:inline-block;transform-origin:left bottom;font-size:96px;font-weight:900;letter-spacing:-.05em;color:var(--ink);line-height:.9}
+.score dd b.pop{animation:pop .6s ease-out both}
 
 /* 표: 상자 없이 굵은 윗줄과 실선 */
 .tw{border-top:2px solid var(--ink);margin-top:28px}
@@ -117,8 +125,9 @@ td.x{color:var(--red);font-weight:800}
 
 /* 규칙 고치기 */
 .rule{background:var(--soft);padding:16px 18px;font-size:17px;font-weight:700;line-height:1.6;border-radius:2px}
+.rule.mini{font-size:15px}
 .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:2px;height:44px;font-weight:800;font-size:16px;padding-left:14px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:2px;height:46px;font-weight:800;font-size:16px;padding-left:14px}
 .chip button{font:inherit;font-size:12px;font-weight:700;color:var(--sub);background:none;border:0;border-left:1px solid var(--line);height:100%;padding:0 12px;margin-left:12px;cursor:pointer}
 .chip button:hover{color:var(--red)}
 .add{display:flex;gap:8px;margin-top:12px;max-width:420px}
@@ -161,6 +170,45 @@ li::marker{color:var(--sub)}
 #toast.on{opacity:1}
 footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(--ink);padding-top:20px}
 
+/* 교실 큰 화면: 뒤에서도 읽히게 판정과 단추, 표 글자를 키운다 */
+@media(min-width:1100px){
+  body{font-size:18px}
+  .head{padding-top:28px}
+  #s1{padding-top:28px}
+  .over{margin-bottom:10px}
+  .lead{font-size:20px;max-width:none}
+  .desc{font-size:19px;max-width:760px}
+  .note{font-size:15px}
+  .note.mid{font-size:18px}
+  .say{font-size:22px}
+  .say.big{font-size:32px}
+  .vs span{font-size:20px}
+  .btn{font-size:17px;height:52px}
+  .btn.sm{font-size:15px;height:44px}
+  .think{font-size:17px}
+  .think b{font-size:26px}
+  .fake{font-size:15px}
+  .pick{max-width:720px}
+  .pick .btn{height:76px;font-size:24px}
+  .rc{padding:14px 18px 18px 0}
+  .rc+.rc{padding-left:18px}
+  .rc span{font-size:15px}
+  .rc b{font-size:38px}
+  .rc small{font-size:17px}
+  table{font-size:17px}
+  th{font-size:14px}
+  td.t{font-size:19px}
+  td small{font-size:14px}
+  .rule{font-size:20px}
+  .rule.mini{font-size:18px}
+  .seg button{font-size:17px}
+  .chip{font-size:18px;height:50px}
+  .add input{font-size:18px;height:52px}
+  .sum{font-size:26px;max-width:900px}
+  pre{font-size:18px}
+  .help span{font-size:15px}
+  details .in{font-size:17px}
+}
 @media(max-width:1000px){
   h1{font-size:36px}
   section{grid-template-columns:140px minmax(0,1fr);column-gap:32px}
@@ -228,7 +276,7 @@ footer{margin-top:72px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <div class="head">
   <p class="over">정보 심화 1차시 · S 살펴보기</p>
   <h1>사람 대 기계, 광고 판별 대결</h1>
-  <p class="lead">문구 10개로 한 판씩 붙습니다. 내가 먼저 고르면 기계의 판단과 정답이 차례로 나옵니다. 기계는 낱말만 봅니다. 나는 무엇을 봅니까?</p>
+  <p class="lead">문구를 읽고 두 단추 가운데 하나를 누르면 기계의 판단과 정답이 차례로 나옵니다. 모두 10판입니다.</p>
 </div>
 
 <section id="s1">
@@ -342,7 +390,7 @@ var N=ADS.length;
    marks=밑줄 자리, edits=규칙 고친 횟수, record=처음 10/10이 된 횟수, fools=기계를 속인 문구 */
 function fresh(){return {i:0,mine:new Array(N).fill(null),time:new Array(N).fill(0),shown:new Array(N).fill(false),marks:ADS.map(function(){return [];}),
   words:DEF_WORDS.slice(),cond:false,test:false,edits:0,record:null,fools:[],last:null};}
-var S=fresh(),t0=0,tick=null,revealT=null;
+var S=fresh(),t0=0,tick=null,revealT=null,lastSc=null;
 var calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 
 function $(id){return document.getElementById(id);}
@@ -368,7 +416,13 @@ function tally(){
   for(var i=0;i<N;i++)if(S.shown[i]){if(S.mine[i]===ADS[i].a)me++;if(judge(ADS[i].t,DEF_WORDS,false).v===ADS[i].a)mc++;}
   return [me,mc];
 }
-function board(){var t=tally();$('vsMe').textContent=t[0];$('vsMc').textContent=t[1];$('vs').setAttribute('aria-label','점수판. 나 '+t[0]+', 기계 '+t[1]);}
+/* 숫자가 바뀐 칸만 한 번 튄다 */
+function bump(n,v){
+  var old=n.textContent;n.textContent=String(v);
+  if(calm||old===String(v))return;
+  n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
+}
+function board(){var t=tally();bump($('vsMe'),t[0]);bump($('vsMc'),t[1]);$('vs').setAttribute('aria-label','점수판. 나 '+t[0]+', 기계 '+t[1]);}
 function avgTime(){var s=0;S.time.forEach(function(x){s+=x;});return s/N;}
 
 /* ---------- 대결: 한 판씩 ---------- */
@@ -395,9 +449,9 @@ function render1(justChose){
   if(S.i>=N){
     var t=tally(),me=t[0],mc=t[1];
     box.appendChild(el('div',{class:'qtop'},[el('p',{class:'cnt'},[el('b',{text:String(N)}),' / '+N]),el('span',{class:'fake',text:'10판 끝'})]));
-    box.appendChild(el('p',{class:'say',style:'font-size:24px',text:'나 '+me+' : '+mc+' 기계. '+(me>mc?'내가 이겼습니다.':me===mc?'비겼습니다.':'이번에는 기계가 앞섰습니다.')}));
+    box.appendChild(el('p',{class:'say big',text:'나 '+me+' : '+mc+' 기계. '+(me>mc?'내가 이겼습니다.':me===mc?'비겼습니다.':'이번에는 기계가 앞섰습니다.')}));
     box.appendChild(el('p',{class:'say',text:'내 생각 시간은 한 판에 평균 '+sec(avgTime())+'초입니다.'}));
-    box.appendChild(el('p',{class:'note',style:'font-size:15px',text:'빨리 고른다고 좋은 것은 아닙니다. 광고는 생각할 틈 없이 누르게 만들려고 합니다. 기계는 0초 만에 골랐고, 네 번 틀렸습니다.'}));
+    box.appendChild(el('p',{class:'note mid',text:'빨리 고른다고 좋은 것은 아닙니다. 광고는 생각할 틈 없이 누르게 만들려고 합니다. 기계는 0초 만에 골랐고, 네 번 틀렸습니다.'}));
     box.appendChild(el('div',{class:'qnav'},[
       el('button',{class:'btn inv',type:'button',text:'기계가 틀린 판 보기',on:{click:function(){$('s2').scrollIntoView({behavior:calm?'auto':'smooth'});}}}),
       el('button',{class:'btn',type:'button',text:'처음부터 다시',on:{click:reset}})
@@ -410,7 +464,7 @@ function render1(justChose){
     el('span',{class:'think'},['생각 시간 ',el('b',{id:'thinkN',text:chosen?sec(S.time[i]):'0'}),'초']),
     el('span',{class:'fake',text:'수업용으로 꾸며 낸 문구'})
   ]));
-  var ad=el('div',{class:'ad'});
+  var ad=el('div',{class:'ad'+(chosen||calm?'':' in')});
   a.t.split(' ').forEach(function(w,k){
     var on=S.marks[i].indexOf(k)>=0;
     ad.appendChild(el('button',{class:'w',type:'button',disabled:chosen,'aria-pressed':on?'true':'false',text:w,on:{click:function(){
@@ -424,7 +478,6 @@ function render1(justChose){
   if(!chosen){
     t0=performance.now();
     tick=setInterval(function(){var n=$('thinkN');if(n)n.textContent=String(Math.floor((performance.now()-t0)/1000));},250);
-    box.appendChild(el('p',{class:'note',text:'수상한 낱말을 누르면 밑줄이 생깁니다. 천천히 읽고 고릅니다.'}));
     var choose=function(v){return function(){
       S.time[i]=Math.min(999,(performance.now()-t0)/1000);S.mine[i]=v;
       render1(true);
@@ -433,11 +486,19 @@ function render1(justChose){
       el('button',{class:'btn',type:'button',text:'도박 유인이다',on:{click:choose(true)}}),
       el('button',{class:'btn',type:'button',text:'아니다',on:{click:choose(false)}})
     ]));
+    box.appendChild(el('p',{class:'note',text:'수상한 낱말을 누르면 밑줄이 생깁니다. 천천히 읽고 고릅니다.'}));
     return;
   }
   /* 결과: 나 → 기계 → 정답 차례로 */
   var j=judge(a.t,DEF_WORDS,false),meOk=S.mine[i]===a.a,mcOk=j.v===a.a;
   var anim=!!justChose&&!calm;
+  /* 판정이 다 나오기 전에는 넘어가지 못하게 한다 */
+  var nextB=el('button',{class:'btn inv',type:'button',disabled:anim,text:i===N-1?'결과 보기':'다음 판',on:{click:function(){
+    clearTimeout(revealT);S.shown[i]=true;S.i=i+1;board();render1();
+    if(S.i>=N)renderRest();
+    /* 다음 문구의 머리가 위 띠에 가리지 않게 */
+    $('qbox').scrollIntoView({block:'nearest',behavior:'auto'});
+  }}});
   box.appendChild(el('div',{class:'rv'+(anim?' flip':'')},[
     el('div',{class:'rc'+(meOk?'':' x')},[el('span',{text:'나'}),el('b',{text:label(S.mine[i])}),el('small',{text:sec(S.time[i])+'초 생각함'})]),
     el('div',{class:'rc'+(mcOk?'':' x')},[el('span',{text:'기계'}),el('b',{text:label(j.v)}),el('small',{text:j.hit.length?qq(j.hit)+' 발견':'아는 낱말 없음'})]),
@@ -446,19 +507,18 @@ function render1(justChose){
   box.appendChild(el('div',{class:'late'},[
     el('p',{class:'say',text:roundLine(meOk,mcOk)}),
     el('p',{class:'say',style:'margin-top:4px;font-weight:600',text:machineLine(a,j)}),
-    el('div',{class:'qnav'},[el('button',{class:'btn inv',type:'button',text:i===N-1?'결과 보기':'다음 판',on:{click:function(){
-      clearTimeout(revealT);S.shown[i]=true;S.i=i+1;board();render1();
-      if(S.i>=N)renderRest();
-    }}})])
+    el('div',{class:'qnav'},[nextB])
   ]));
+  /* 작은 화면에서도 판정과 [다음 판]이 화면 안에 들어오게 */
+  if(justChose)box.lastChild.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
   clearTimeout(revealT);
   if(S.shown[i])return;
-  if(anim)revealT=setTimeout(function(){S.shown[i]=true;board();},1500);
+  if(anim)revealT=setTimeout(function(){S.shown[i]=true;board();nextB.disabled=false;},1200);
   else{S.shown[i]=true;board();}
 }
 function reset(){
   if(!confirm('대결 기록과 고친 규칙을 모두 지우고 처음부터 다시 합니다.'))return;
-  clearTimeout(revealT);S=fresh();board();render1();renderRest();window.scrollTo(0,0);
+  clearTimeout(revealT);S=fresh();lastSc=null;board();render1();renderRest();window.scrollTo(0,0);
 }
 function myWords(i){
   var ws=ADS[i].t.split(' ');
@@ -535,7 +595,10 @@ function render3(keepFocus){
 
   var sc=scoreOf(ADS,S.words,S.cond),all=sc===N;
   p.appendChild(el('p',{class:'goal',text:'목표 10 / 10'}));
-  p.appendChild(scoreBox([['지금 기계 점수',sc,' / '+N],['고친 횟수',S.edits,'번']]));
+  var sb3=scoreBox([['지금 기계 점수',sc,' / '+N],['고친 횟수',S.edits,'번']]);
+  if(!calm&&lastSc!==null&&lastSc!==sc)sb3.querySelector('dd b').classList.add('pop');
+  lastSc=sc;
+  p.appendChild(sb3);
   var msg;
   if(all&&S.record!==null)msg=S.record+'번 만에 10 / 10을 만들었습니다. 이제 처음 보는 문구로 시험합니다.';
   else if(S.record!==null)msg='아까는 '+S.record+'번 만에 10 / 10이었습니다. 지금은 다시 틀리는 문구가 있습니다.';
@@ -595,7 +658,7 @@ function render5(){
   var p=$('p5');p.textContent='';
   if(!done()){p.appendChild(el('p',{class:'none',text:'대결을 마치면 열립니다.'}));return;}
   p.appendChild(el('p',{class:'desc',text:'도박과 아무 상관 없는 학교 행사 안내 문구를 직접 씁니다. 기계가 이것을 유인이라고 잘못 잡으면 내가 기계를 속인 것입니다. 지금 훈련시킨 규칙으로 판정합니다.'}));
-  p.appendChild(el('p',{class:'rule',style:'font-size:15px',text:'도박 광고 문구는 쓰지 않습니다. 멀쩡한 행사가 억울하게 걸리는 경우를 찾는 활동입니다.'}));
+  p.appendChild(el('p',{class:'rule mini',text:'도박 광고 문구는 쓰지 않습니다. 멀쩡한 행사가 억울하게 걸리는 경우를 찾는 활동입니다.'}));
   var inp=el('input',{type:'text',id:'fIn',maxlength:'40',placeholder:'예: 급식 잔반 없는 반 뽑기',autocomplete:'off','aria-label':'학교 행사 안내 문구'});
   p.appendChild(el('form',{class:'add',style:'max-width:680px',on:{submit:function(e){
     e.preventDefault();
@@ -657,6 +720,13 @@ function render4(){
   p.appendChild(el('pre',{id:'sumText',text:summary()}));
   p.appendChild(el('div',{class:'row',style:'margin-top:0'},[el('button',{class:'btn inv',type:'button',text:'복사',on:{click:function(){copy(summary());}}})]));
   p.appendChild(el('p',{class:'note',text:'복사한 기록을 활동지에 옮겨 적습니다.'}));
+  /* 끝난 자리: 활동지, 자료 모음, 다시 하기 */
+  p.appendChild(el('h4',{text:'이어서 할 것'}));
+  p.appendChild(el('div',{class:'row',style:'margin-top:8px'},[
+    el('a',{class:'btn inv',href:'ws/info.html',text:'활동지 열기'}),
+    el('a',{class:'btn',href:'archive.html#sPack',text:'자료 모음으로'}),
+    el('button',{class:'btn',type:'button',text:'처음부터 다시',on:{click:reset}})
+  ]));
 }
 function copy(text){
   function fb(){

@@ -44,7 +44,9 @@ th{text-align:left;font-size:20px;color:var(--sub);font-weight:700;padding:12px 
 td{padding:17px 16px 17px 0;border-bottom:1px solid var(--line);line-height:1.35;vertical-align:top}
 td:first-child{font-weight:800}
 td em{font-style:normal;color:var(--red);font-weight:800}
-.act .tm{position:absolute;right:88px;bottom:66px;font-size:120px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.act .tm{position:absolute;right:88px;bottom:66px;font:inherit;font-size:120px;font-weight:900;letter-spacing:-.05em;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;text-align:right;font-variant-numeric:tabular-nums}
+.act .tm em{display:block;font-style:normal;font-size:18px;font-weight:700;letter-spacing:0;color:var(--sub);margin-top:8px}
+.act .tm.run{color:var(--red)}.act .tm.end{color:var(--red)}
 .act .tm small{font-size:40px;margin-left:4px}
 .act ol{counter-reset:n;list-style:none;max-width:860px}
 .act ol li{counter-increment:n;font-size:32px;line-height:1.4;padding:14px 0 14px 56px;position:relative;border-top:1px solid var(--line)}
@@ -66,7 +68,40 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 .go{display:inline-flex;align-items:center;height:60px;padding:0 28px;background:var(--ink);color:var(--bg);font-size:26px;font-weight:700;text-decoration:none;border-radius:2px;margin-top:30px;align-self:flex-start}
 .go:hover{background:var(--red)}
 .foot{margin-top:auto;font-size:22px;color:var(--sub)}
-.hid{visibility:hidden}.hid.shown{visibility:visible}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.s.on>*:not(.hd):not(.pg){animation:in .32s ease-out both}
+.hid{visibility:hidden}.hid.shown{visibility:visible;animation:in .3s ease-out both}
+@media(prefers-reduced-motion:reduce){.s.on>*,.hid.shown{animation:none!important}}
+.cover.ph{padding-right:520px}
+.cover .photo{position:absolute;right:88px;top:96px;bottom:72px;width:380px;margin:0}
+.cover .photo img{width:100%;height:calc(100% - 30px);object-fit:cover;display:block}
+.cover .photo figcaption{font-size:15px;color:var(--sub);margin-top:8px}
+.cover.ph h1{font-size:74px}
+.talk{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.talk .bb{background:var(--soft);font-size:40px;line-height:1.35;font-weight:700;letter-spacing:-.03em;padding:20px 30px;border-radius:4px 26px 26px 26px;max-width:960px}
+.talk .bb small{display:block;font-size:22px;font-weight:600;color:var(--sub);margin-top:6px}
+.talk.me{align-items:flex-end}
+.talk.me .bb{background:var(--ink);color:var(--bg);border-radius:26px 4px 26px 26px}
+.talk.me .bb small{color:#BDB8AE}
+.talk .nm{font-size:20px;font-weight:700;color:var(--sub);margin-bottom:-8px}
+.dg{display:grid;gap:7px;align-content:start}
+.dg i{aspect-ratio:1;border-radius:50%;border:2px solid var(--ink)}
+.dg i.f{background:var(--ink)}.dg i.r{background:var(--red);border-color:var(--red)}
+.dots{flex-direction:row!important;gap:64px;align-items:center}
+.dots .tx{flex:1;min-width:0}
+.dots .tx h2{margin-bottom:18px}
+.dots .tx p{font-size:30px;line-height:1.45}
+.dots .tx .lg{font-size:22px;color:var(--sub);margin-top:22px;display:flex;gap:26px;flex-wrap:wrap}
+.dots .tx .lg span{display:inline-flex;align-items:center;gap:8px}
+.dots .tx .lg i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.bars .br{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:20px;padding:13px 0;border-top:1px solid var(--line)}
+.bars .br:first-of-type{border-top:2px solid var(--ink)}
+.bars .br b{font-size:28px;font-weight:800}
+.bars .br div{display:flex;align-items:center;gap:16px}
+.bars .br u{display:block;height:38px;background:var(--ink);min-width:3px}
+.bars .br.x u{background:var(--red)}
+.bars .br span{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .br.x span{color:var(--red)}
 .nw{position:relative}.qm{position:absolute;left:0;top:0;font-size:230px;line-height:.95;font-weight:900;color:var(--line)}.qm small{display:block;font-size:26px;font-weight:700;color:var(--sub);margin-top:26px;letter-spacing:-.02em}.hid.shown+.qm{display:none}
 .ask{font-size:34px;font-weight:700;margin-bottom:22px}
 .vote .ab{display:grid;grid-template-columns:1fr 1fr;gap:56px}
@@ -82,25 +117,26 @@ td em{font-style:normal;color:var(--red);font-weight:800}
 #bar #cnt{font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
 @media(max-width:640px){#bar .t,#bar .x{display:none}#bar{justify-content:center}}
 :fullscreen #bar{display:none}:fullscreen #fit{bottom:0}
-@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}.hid{visibility:visible!important}.qm{display:none!important}}
+@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto;background:#fff}#bar{display:none}#fit{position:static;display:block}#stage{transform:none!important;height:auto;overflow:visible}.s{display:flex!important;position:relative;height:720px;break-after:page}.hid{visibility:visible!important}.qm{display:none!important}.s.on>*,.hid.shown{animation:none!important}.act .tm em{display:none}}
 </style>
 </head>
 <body>
 <div id="fit"><div id="stage">
-<section class="s cover"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">2학년 표준 프로그램 1회 · 알아보고 따져 보기</p><h1>도박 사이트<br>가입 유인 따져 보기</h1><p class="sub">공짜 포인트의 값은 얼마일까요</p><div class="stop"><div class="a"><b>S</b>살펴보기</div><div class="a"><b>T</b>따져 보기</div><div class=""><b>O</b>멈추기</div><div class=""><b>P</b>함께하기</div></div></section>
+<section class="s cover ph"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">2학년 표준 프로그램 1회 · 알아보고 따져 보기</p><h1>도박 사이트<br>가입 유인 따져 보기</h1><p class="sub">공짜 포인트의 값은 얼마일까요</p><div class="stop"><div class="a"><b>S</b>살펴보기</div><div class="a"><b>T</b>따져 보기</div><div class=""><b>O</b>멈추기</div><div class=""><b>P</b>함께하기</div></div><figure class="photo"><img src="../img/e-hide.jpg" alt=""><figcaption>AI로 재현한 사진입니다.</figcaption></figure></section>
 <section class="s q"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">생각 열기</p><p class="big">«가입만 하면 3만 포인트»<br>정말 공짜일까요?</p><p class="sub">공짜로 주는 쪽은 무엇을 얻을지 생각해 봅니다.</p></section>
 <section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><h2>오늘 할 일</h2><ul><li><b>S 살펴보기</b> 광고가 쓰는 유인 장치 찾기</li><li><b>T 따져 보기</b> 손실 계산표로 «공짜 돈»의 값 구하기</li></ul></section>
 <section class="s vote"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">예상 대결</p><h2>공짜 3만 포인트.<br>주는 쪽은 손해일까요</h2><div class="ab"><div><b>A</b>손해다.<br>그냥 주는 돈이니까</div><div><b>B</b>이득이다.<br>받은 사람이 더 쓰게 되니까</div></div><p class="hand">하나, 둘, 셋에 손을 듭니다. 몇 명씩인지 칠판에 적어 둡니다.</p><p class="ans">답은 수업 끝에 다시 묻습니다.</p></section>
 <section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">S 살펴보기</p><h2>광고 해부</h2><div class="box"><b>수업용으로 꾸며 낸 광고</b>신규 가입 즉시 3만 포인트! 첫 충전 금액 100% 추가 지급. 오늘 자정 마감, 선착순 50명. 친구를 추천하면 1만 포인트 더. 환전 3분.</div><p class="sub">이 광고가 사람을 끌어들이려고 쓴 장치는 몇 가지일까요?</p></section>
-<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">활동 1 · S</p><h2>광고 해부</h2><ol><li>장치마다 광고 속 문구 찾아 쓰기</li><li>광고가 말하지 않는 것 쓰기</li><li>선생님 화면의 AI 결과와 견주어 놓친 것 쓰기</li></ol><a class="go" href="https://kimju1416.github.io/ttak-hanpan/" target="_blank" rel="noopener">딱 한 판만 열기 →</a><div class="tm">15<small>분</small></div></section>
+<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">활동 1 · S</p><h2>광고 해부</h2><ol><li>장치마다 광고 속 문구 찾아 쓰기</li><li>광고가 말하지 않는 것 쓰기</li><li>선생님 화면의 AI 결과와 견주어 놓친 것 쓰기</li></ol><a class="go" href="https://kimju1416.github.io/ttak-hanpan/" target="_blank" rel="noopener">딱 한 판만 열기 →</a><button class="tm" data-m="15" type="button"><span>15<small>분</small></span><em>누르면 시간을 잽니다</em></button></section>
 <section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><h2>유인 장치 넷</h2><table><thead><tr><th>장치</th><th>광고 속 문구</th><th>말하지 않는 것</th></tr></thead><tbody><tr><td>공짜 돈</td><td>3만 포인트, 100% 추가 지급</td><td>일정 금액 이상 걸어야 찾을 수 있다는 조건</td></tr><tr><td>시간 압박</td><td>오늘 자정, 선착순 50명</td><td>따져 볼 시간을 주지 않으려는 것</td></tr><tr><td>친구 끌어들이기</td><td>추천하면 1만 포인트</td><td>추천한 사람도 모집책이 됨</td></tr><tr><td>믿게 하기</td><td>환전 3분</td><td>실제로는 찾지 못하게 막는 경우</td></tr></tbody></table></section>
 <section class="s q"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">T 따져 보기</p><p class="big">건 돈의 90%만 돌려주는 게임.<br>1,000원씩 100판을 하면<br>얼마를 잃을까요?</p><p class="sub">«평균적으로»라는 말에 주의합니다.</p></section>
-<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">활동 2 · T</p><h2>손실 계산표</h2><ol><li>10판, 100판, 500판의 건 돈 합계 쓰기</li><li>평균적으로 돌려받는 돈과 손실 쓰기</li><li>1번: 3만 포인트는 몇 판 만에 사라질까</li></ol><div class="tm">15<small>분</small></div></section>
+<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">활동 2 · T</p><h2>손실 계산표</h2><ol><li>10판, 100판, 500판의 건 돈 합계 쓰기</li><li>평균적으로 돌려받는 돈과 손실 쓰기</li><li>1번: 3만 포인트는 몇 판 만에 사라질까</li></ol><button class="tm" data-m="15" type="button"><span>15<small>분</small></span><em>누르면 시간을 잽니다</em></button></section>
 <section class="s tb"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><h2>손실 계산표</h2><table><thead><tr><th>판 수</th><th>건 돈 합계</th><th>돌려받는 돈</th><th>평균 손실</th></tr></thead><tbody><tr><td>10판</td><td class="hid" data-g="1">10,000원</td><td class="hid" data-g="1">9,000원</td><td class="hid" data-g="1">1,000원</td></tr><tr><td>100판</td><td class="hid" data-g="2">100,000원</td><td class="hid" data-g="2">90,000원</td><td class="hid" data-g="2"><em>10,000원</em></td></tr><tr><td>500판</td><td class="hid" data-g="3">500,000원</td><td class="hid" data-g="3">450,000원</td><td class="hid" data-g="3"><em>50,000원</em></td></tr></tbody></table><p class="foot">한 판마다 평균 100원씩 사라집니다. 판 수가 늘수록 손실도 그만큼 늘어납니다.</p></section>
+<section class="s bars"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">평균 손실</p><h2>판 수가 늘면 손실도 늘어납니다</h2><div class="br"><b>10판</b><div><u style="width:1.6%"></u><span>−1,000원</span></div></div><div class="br"><b>100판</b><div><u style="width:15.6%"></u><span>−10,000원</span></div></div><div class="br x"><b>500판</b><div><u style="width:78.0%"></u><span>−50,000원</span></div></div><p class="foot">한 판마다 평균 100원. 운영자에게는 판 수가 곧 수입입니다.</p></section>
 <section class="s num"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">30,000 ÷ 100</p><p class="ask">3만 포인트는 몇 판을 버틸까요?</p><div class="nw"><div class="hid"><div class="n">300<small>판</small></div><p class="c">3만 포인트는 평균 300판이면 사라집니다. 공짜 돈이 아니라 300판을 하게 만드는 미끼입니다.</p></div><div class="qm">?<small>예상을 말한 다음 화면을 누릅니다</small></div></div></section>
 <section class="s vote"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">다시 대결</p><h2>다시 묻습니다.<br>공짜 3만 포인트, 주는 쪽은</h2><div class="ab"><div><b>A</b>손해다</div><div><b>B</b>이득이다</div></div><p class="hand">하나, 둘, 셋에 손을 듭니다. 몇 명씩인지 칠판에 적어 둡니다.</p><p class="ans hid"><em>B</em>300판을 하는 동안 제 돈을 충전하게 됩니다. 처음 손든 수와 견주어 봅니다.</p></section>
 <section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><h2>운영자 쪽에서 보면</h2><ul><li>판 수가 늘수록 운영자가 법니다.</li><li>그래서 광고는 <b>더 오래, 더 여럿이</b> 하게 만듭니다.</li><li>«공짜»라는 말을 보면 <b>숨은 조건</b>부터 찾습니다.</li></ul></section>
-<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">시간이 남으면 · 마무리 놀이</p><h2>STOP OX 서바이벌</h2><ol><li>모두 일어섭니다</li><li>맞으면 서 있고, 틀리면 앉습니다</li><li>끝까지 서 있는 사람은 몇 명일까요</li></ol><a class="go" href="../quiz.html" target="_blank" rel="noopener">OX 서바이벌 열기 →</a><div class="tm">5<small>분</small></div></section>
+<section class="s act"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">시간이 남으면 · 마무리 놀이</p><h2>STOP OX 서바이벌</h2><ol><li>모두 일어섭니다</li><li>맞으면 서 있고, 틀리면 앉습니다</li><li>끝까지 서 있는 사람은 몇 명일까요</li></ol><a class="go" href="../quiz.html" target="_blank" rel="noopener">OX 서바이벌 열기 →</a><button class="tm" data-m="5" type="button"><span>5<small>분</small></span><em>누르면 시간을 잽니다</em></button></section>
 <section class="s pt"><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">돌아보기</p><h2>오늘 수업 돌아보기</h2><ul><li>광고 속 유인 장치를 세 가지 이상 찾을 수 있다. (S)</li><li>판 수가 늘수록 손실이 커짐을 계산으로 보일 수 있다. (T)</li><li><small>활동지 끝의 STOP 체크리스트에 표시합니다.</small></li></ul></section>
 <section class="s "><div class="hd"><i></i>STOP 도박예방교육 · 2학년 1회</div><p class="k">P 함께하기</p><h2>혼자 해결하지 않아도 됩니다</h2><div class="help"><div><b>1336</b><span>한국도박문제예방치유원<br>매일 오전 9시~밤 10시</span></div><div><b>1388</b><span>청소년상담<br>24시간</span></div><div><b style="font-size:60px;line-height:1.55">선생님</b><span>담임, 상담 선생님<br>말하면 함께 길을 찾습니다</span></div></div><p class="foot">빨리 말할수록 쉽게 끝납니다.</p></section>
 </div></div>
@@ -124,6 +160,14 @@ st.addEventListener('click',function(e){if(e.target.closest('a,button'))return;v
 var x0=null;st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50){if(d<0)fwd();else show(i-1);e.preventDefault()}});
 document.getElementById('bp').onclick=function(){show(i-1)};document.getElementById('bn').onclick=fwd;
+[].forEach.call(document.querySelectorAll('.tm'),function(b){var tot=parseInt(b.getAttribute('data-m'),10)*60,left=tot,t=null,n=b.querySelector('span'),h=b.querySelector('em');
+ function f(x){var m=Math.floor(x/60),s=x%60;return m+':'+(s<10?'0':'')+s}
+ function stop(){clearInterval(t);t=null;b.classList.remove('run')}
+ b.onclick=function(e){e.stopPropagation();
+  if(b.classList.contains('end')){b.classList.remove('end');left=tot;n.innerHTML=(tot/60)+'<small>분</small>';h.textContent='누르면 시간을 잽니다';return}
+  if(t){stop();h.textContent='멈춤 · 누르면 이어서';return}
+  b.classList.add('run');h.textContent='누르면 멈춥니다';n.textContent=f(left);
+  t=setInterval(function(){left--;if(left<=0){stop();b.classList.add('end');n.textContent='끝';h.textContent='누르면 처음으로';return}n.textContent=f(left)},1000)}});
 document.getElementById('bf').onclick=full;document.getElementById('bpr').onclick=function(){print()};
 show((parseInt(location.hash.slice(1),10)||1)-1);
 })();

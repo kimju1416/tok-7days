@@ -27,12 +27,17 @@ main{padding-bottom:96px}
 
 /* 단추 */
 .btn{font:inherit;font-size:15px;font-weight:700;height:48px;padding:0 22px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.btn:hover{background:var(--ink);color:var(--bg)}
 .btn.inv{background:var(--ink);color:var(--bg)}
-.btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.sm{height:36px;padding:0 14px;font-size:13px}
+/* 손가락으로 누른 뒤 색이 남지 않게, 마우스가 있을 때만 */
+@media(hover:hover){
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn.inv:hover{background:var(--red);border-color:var(--red);color:#fff}
+  .pc:hover,.opt:hover{background:var(--soft)}
+}
+.btn:active{background:var(--ink);color:var(--bg)}
+.btn.sm{height:44px;padding:0 16px;font-size:14px}
 .btn.lg{height:60px;font-size:19px;min-width:132px}
-.btn:disabled,.btn:disabled:hover{background:transparent;border-color:var(--line);color:var(--sub);cursor:default}
+.btn:disabled,.btn:disabled:hover,.btn:disabled:active{background:transparent;border-color:var(--line);color:var(--sub);cursor:default}
 .btn:focus-visible,.opt:focus-visible,.pc:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* 첫 화면 */
@@ -62,10 +67,11 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .hunt b small{font-size:15px;font-weight:800;letter-spacing:0;margin-left:6px}
 .post{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);max-width:760px}
 .post .t{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.35;padding:16px 0 6px}
-.post .m{font-size:14px;color:var(--sub);padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;gap:4px 10px;flex-wrap:wrap}
-.post .b{padding:18px 0 22px;font-size:20px;line-height:2}
-.pc{cursor:pointer;padding:4px 3px;border-radius:2px;-webkit-tap-highlight-color:transparent}
-.pc:hover{background:var(--soft)}
+.post .m{font-size:14px;color:var(--sub);padding-bottom:4px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:0 10px;flex-wrap:wrap}
+.post .m .pc{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-left:-6px}
+.post .b{padding:14px 0 22px;font-size:20px;line-height:2.3}
+/* 누르는 조각: 줄 높이만큼 손가락 자리를 둔다 */
+.pc{cursor:pointer;padding:9px 4px;border-radius:2px;-webkit-tap-highlight-color:transparent}
 .post .pc.on,.post .pc.on:hover{background:var(--ink);color:var(--bg)}
 .post .pc.on span{color:var(--bg)}
 .post .shot{display:block;margin-top:14px;background:var(--soft);padding:14px 18px;max-width:340px;line-height:1.5}
@@ -86,7 +92,6 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 /* 고르기 */
 .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .opt{font:inherit;font-size:15px;font-weight:700;min-height:48px;padding:8px 20px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.opt:hover{background:var(--soft)}
 .opt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .opt:disabled{cursor:default}
 .opt:disabled:not([aria-pressed="true"]){border-color:var(--line);color:var(--sub);background:transparent}
@@ -145,8 +150,8 @@ h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:44px 0 4px}
 .list li.mine b{font-weight:900}
 .list li.mine span{color:var(--ink);font-weight:800}
 .ghost{list-style:none;padding:0;border-top:1px dashed var(--line)}
-.ghost li{padding:12px 0;border-bottom:1px dashed var(--line);margin:0;font-size:17px;font-weight:700;color:#B9B4A9}
-.ghost li.mine{color:var(--sub)}
+.ghost li{padding:12px 0;border-bottom:1px dashed var(--line);margin:0;font-size:17px;font-weight:700;color:#857F75}
+.ghost li.mine{color:var(--ink)}
 .gh p{font-size:16px;font-weight:800;margin-top:14px}
 .vs{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:40px}
 .vs div{padding:16px 24px 20px 0}
@@ -218,7 +223,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   h2 small{margin-top:0}
   h3{font-size:26px}
   .post .t{font-size:20px}
-  .post .b{font-size:18px}
+  .post .b{font-size:18px;line-height:2.5}
   .tell{font-size:16px;min-height:82px}
   .wrapup dl div{grid-template-columns:1fr}
   .opts .opt{flex:1 1 0;padding:8px 10px}
@@ -256,7 +261,71 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   summary{gap:10px}
   summary b{font-size:19px}
 }
-@media(prefers-reduced-motion:reduce){.dots i{transition:none}}
+/* 결과가 뜨는 순간: 짧게 떠오른다 */
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .35s ease-out both}
+/* 끝난 자리 */
+.endnav{border-top:2px solid var(--ink);margin-top:40px;padding-top:16px}
+.endnav p{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.endnav .act{margin-top:14px}
+/* 교실 큰 화면 */
+@media(min-width:1200px){
+  body{font-size:19px}
+  h1{font-size:68px}
+  .lead{font-size:23px;max-width:820px}
+  h2{font-size:15px}
+  h3{font-size:42px}
+  h4{font-size:21px}
+  .desc{max-width:800px}
+  .note{font-size:16px}
+  .btn{height:56px;font-size:18px}
+  .btn.sm{height:44px;font-size:15px}
+  .btn.lg{height:68px;font-size:22px;min-width:160px}
+  .opt{min-height:56px;font-size:18px}
+  .fake{font-size:15px}
+  .hunt,.post,.tell,.finds,.wrapup,.twist{max-width:900px}
+  .hunt b{font-size:40px}
+  .post .t{font-size:30px}
+  .post .m{font-size:16px}
+  .post .b{font-size:25px}
+  .post .shot b{font-size:36px}
+  .post .shot span{font-size:14px}
+  .tell{font-size:22px;min-height:76px}
+  .finds li b{font-size:22px}
+  .finds li span{font-size:19px}
+  .setup,.dots,.mestat,.rounds,.calc,.chs{max-width:760px}
+  .setup label,.setup .lb{font-size:21px}
+  .setup .lb small{font-size:16px}
+  .now .big{font-size:128px}
+  .now .lab{font-size:18px}
+  .mestat b{font-size:48px}
+  .mestat span{font-size:20px;min-height:34px}
+  .coin .ask{font-size:20px}
+  .rounds dd{font-size:32px}
+  .rounds dt,.rounds small{font-size:14px}
+  .calc{font-size:19px}
+  .twist .tq{font-size:34px}
+  .list li b,.ghost li{font-size:20px}
+  .list li span{font-size:15px}
+  .gh p{font-size:19px}
+  .boards h5{font-size:16px}
+  .vs dt{font-size:16px}
+  .vs dd{font-size:144px}
+  .say{font-size:34px}
+  .ch .tq{font-size:28px}
+  .chs dd{font-size:44px}
+  .chs dt{font-size:14px}
+  .chsay{font-size:21px}
+  .rec{font-size:16px}
+  .three b{font-size:38px}
+  .three span{font-size:19px}
+  .ans strong{font-size:24px}
+  .help span{font-size:16px}
+  .endnav p{font-size:26px}
+  details .in{font-size:17px}
+}
+@media(max-width:760px){.endnav p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.dots i{transition:none}.pop{animation:none}}
 @media print{.bar,.act,.coin{display:none!important}h2{position:static}}
 </style>
 </head>
@@ -280,7 +349,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <section id="s1">
   <h2>수상한 곳 찾기<small>단계 1 / 5</small></h2>
   <h3>이 글, 어디가 수상합니까</h3>
-  <p class="desc">글에서 수상한 곳을 직접 눌러 봅니다. 다섯 군데가 숨어 있습니다. 어디든 누를 수 있습니다.</p>
+  <p class="desc">글에서 수상한 곳을 눌러 봅니다. 다섯 군데가 숨어 있습니다.</p>
 
   <div class="hunt">
     <p class="fake" style="margin:0">수업용으로 꾸며 낸 글입니다. 실제 글이 아닙니다.</p>
@@ -320,7 +389,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 <section id="s2">
   <h2>320명 가운데 한 명<small>단계 2 / 5</small></h2>
   <h3>320명 가운데 한 명이 나입니다</h3>
-  <p class="desc">점 하나가 한 사람입니다. 동전을 던져 앞면인지 뒷면인지 맞히는 게임을 다섯 번 합니다. 한 번 틀리면 떨어집니다. 방법은 없습니다. 모두 찍습니다.</p>
+  <p class="desc">점 하나가 한 사람입니다. 동전의 앞뒤 맞히기를 다섯 번 합니다. 한 번 틀리면 떨어집니다. 방법은 없고, 모두 찍습니다.</p>
 
   <div class="setup">
     <div class="row"><i>1</i><span class="lb" id="seatLb">내 자리를 고릅니다<small>아래 점 하나를 누릅니다.</small></span><button class="btn sm" id="btnSeat" type="button">아무 자리나</button></div>
@@ -349,7 +418,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <div id="after5" hidden>
     <p class="say" id="cmp"></p>
     <p class="calc">다섯 번을 모두 맞힐 확률은 <b>1/2 × 1/2 × 1/2 × 1/2 × 1/2 = 1/32</b>입니다. <b>320 × 1/32 = 10명</b>. 아무도 방법을 몰라도 평균 10명은 다섯 번을 다 맞힙니다.</p>
-    <p class="note">이제 아래 단계 3으로 내려갑니다.</p>
+    <div class="act"><a class="btn inv" href="#s3">단계 3으로 내려가기</a></div>
   </div>
 </section>
 
@@ -444,10 +513,15 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     <li><div><b>이 글로 글쓴이가 얻는 것은</b><span>끌어들인 사람 수만큼 수수료를 받는 경우가 많습니다.</span></div></li>
     <li><div><b>왜 서두르라고 하나</b><span>따져 볼 시간을 주지 않으려는 말입니다.</span></div></li>
   </ol>
-  <div class="act">
-    <button class="btn" id="btnReset" type="button">처음부터 다시</button>
+  <div class="endnav">
+    <p>체험을 마쳤으면</p>
+    <div class="act">
+      <button class="btn" id="btnReset" type="button">다시 하기</button>
+      <a class="btn" href="ws/g3-1.html">활동지 열기</a>
+      <a class="btn inv" href="archive.html#sPack">자료 모음으로</a>
+    </div>
   </div>
-  <p class="note">다시 돌리면 5회 뒤 남는 수가 그때마다 달라집니다. 대체로 6명에서 14명 사이입니다.</p>
+  <p class="note">다시 하면 5회 뒤 남는 수가 그때마다 달라집니다. 대체로 6명에서 14명 사이입니다.</p>
 
   <h4>도움 받는 곳</h4>
   <p class="note" style="margin:0 0 14px">나나 친구의 일로 걱정이 되면 전화로 이야기할 수 있습니다. 비밀이 지켜집니다.</p>
@@ -459,7 +533,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   <details>
     <summary><b>수업에서 쓰는 법</b><span>교사용</span></summary>
     <div class="in">
-      <p>3학년 창체 1회 «가짜 당첨 인증 가려내기»에서 씁니다. 짝이 되는 활동지는 <a href="ws/g3-1.html">ws/g3-1.html</a>입니다.</p>
+      <p>3학년 창체 1회 «가짜 당첨 인증 가려내기»에서 씁니다. 짝이 되는 활동지는 <a href="ws/g3-1.html">«가짜 당첨 인증 가려내기» 활동지</a>입니다.</p>
       <ol>
         <li>도입 5분: 큰 화면에 단계 1의 글을 띄우고, 수상한 곳을 학생이 말하면 교사가 눌러 줍니다. 못 찾은 곳은 «풀이 보기»로 엽니다.</li>
         <li>활동 20분: 단계 2에서 각자 자리와 예상을 정하고 앞면·뒷면을 고르며 5회까지 갑니다. 단계 3에서 «올린다 / 안 올린다»를 고른 뒤 게시판과 «없는 글»을 비교합니다. «빠르게 다시»로 다 살아남을 때까지 몇 번 걸리는지 세어 봅니다.</li>
@@ -482,6 +556,29 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   var AVG = [320, 160, 80, 40, 20, 10];     // 회차별 평균
   var $ = function(id){ return document.getElementById(id); };
   var each = function(list, fn){ Array.prototype.forEach.call(list, fn); };
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* 숫자가 움직이다 멈춘다. 동작 줄이기 설정이면 바로 적는다. */
+  function stopCount(el){ if (el._t){ clearInterval(el._t); el._t = 0; } }
+  function countTo(el, to, ms){
+    stopCount(el);
+    var from = parseInt(el.textContent, 10);
+    if (reduce || isNaN(from) || from === to){ el.textContent = to; return; }
+    var t0 = Date.now();
+    el._t = setInterval(function(){
+      var p = Math.min(1, (Date.now() - t0) / ms);
+      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      if (p >= 1) stopCount(el);
+    }, 30);
+  }
+  function setNum(el, to, animate, ms){
+    if (animate) countTo(el, to, ms);
+    else { stopCount(el); el.textContent = to; }
+  }
+  /* 결과 문장을 짧게 띄운다 */
+  function pop(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  var busy = false;   // 한 회 결과가 뜨는 동안 단추를 잠근다
+  var anim = false;   // 이번 그리기에서 숫자를 움직일지
 
   /* ---------- 단계 1: 수상한 곳 찾기 ---------- */
   var CLUES = {
@@ -530,6 +627,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
       $('tell').textContent = MISS[missN % MISS.length];
       missN++;
     }
+    pop($('tell'));
     drawHunt();
   }
 
@@ -620,7 +718,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     var done = round >= 5;
     var meIn = me >= 0 && alive[me];
 
-    $('nowN').textContent = left;
+    setNum($('nowN'), left, anim, 450);
     $('nowLab').textContent = (round === 0 ? '시작 전' : '남은 사람') + ' · ' + round + ' / 5회 · 평균으로는 ' + AVG[round] + '명';
 
     // 준비: 자리와 예상
@@ -651,7 +749,8 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     $('coin').hidden = done;
     $('btnH').hidden = watch; $('btnT').hidden = watch;
     $('btnWatch').hidden = !watch;
-    $('btnH').disabled = !ready; $('btnT').disabled = !ready;
+    $('btnH').disabled = !ready || busy; $('btnT').disabled = !ready || busy;
+    $('btnWatch').disabled = busy;
     $('btnWatch').textContent = (round + 1) + '회 보기';
     $('coinAsk').textContent = watch
       ? (round + 1) + '회 · 남은 ' + left + '명이 다시 고릅니다'
@@ -697,10 +796,16 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
   }
 
   function playRound(myPick){
-    if (round >= 5 || me < 0 || guessValue() === null) return;
+    if (busy || round >= 5 || me < 0 || guessValue() === null) return;
     if (!alive[me]) myPick = null;
     step(myPick);
+    busy = !reduce; anim = true;
     drawAll();
+    anim = false;
+    pop($('meB'));
+    if (round >= 5) pop($('cmp'));
+    // 숫자가 멈출 때까지 잠깐 잠갔다가 푼다 (연달아 눌러도 한 회씩만)
+    if (busy) setTimeout(function(){ busy = false; drawState(); }, 500);
   }
 
   /* ---------- 단계 3: 올릴까, 말까 ---------- */
@@ -784,8 +889,8 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 
     var hidden = N - rows.length;
     $('ghostN').textContent = '이런 글 ' + hidden + '개는 올라오지 않았습니다.';
-    $('vsUp').textContent = rows.length;
-    $('vsHid').textContent = hidden;
+    setNum($('vsUp'), rows.length, anim, 800);
+    setNum($('vsHid'), hidden, anim, 800);
     $('boardSay').textContent = meIn
       ? '나도, 올라온 글의 글쓴이들도 방법을 아는 것이 아닙니다. 320명 가운데 남은 사람일 뿐입니다. 그런데 글만 읽는 사람에게는 방법이 있는 것처럼 보입니다.'
       : '올라온 글의 글쓴이들도 나와 똑같이 찍었습니다. 320명 가운데 남은 사람일 뿐입니다.';
@@ -851,6 +956,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
       : '다섯 번을 다 맞힌 ' + left + '명 가운데 ' + out + '명이 여섯 번째에 틀렸습니다.' +
         (meOut === true ? ' 나도 그중 한 명입니다.' : meOut === false ? ' 나는 또 남았습니다. 그래도 일곱 번째 확률은 1/2입니다.' : '');
     $('after6').hidden = false;
+    pop($('sixSay'));
     drawSix();
   }
 
@@ -861,6 +967,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     btn.setAttribute('aria-pressed', 'true');
     $('q4mine').textContent = '내가 고른 답: ' + btn.textContent;
     $('q4ans').hidden = false;
+    pop($('q4ans'));
     drawSix();
   }
 
@@ -874,7 +981,7 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
 
   // 빠르게 다시: 같은 자리에서 다섯 번을 한꺼번에 찍는다
   function fastRun(){
-    if (me < 0 || guessValue() === null) return;
+    if (busy || me < 0 || guessValue() === null) return;
     resetRun();
     for (var r = 0; r < 5; r++) step(alive[me] ? flip() : null);
     twist = alive[me] ? 'post' : 'nopost';
@@ -914,11 +1021,14 @@ footer{margin-top:64px;font-size:13px;color:var(--sub);border-top:1px solid var(
     b.addEventListener('click', function(){
       if (round < 5 || twist !== '') return;
       twist = b.getAttribute('data-v');
-      drawState();
+      // 올라온 글 수와 올리지 않은 사람 수를 0에서부터 센다
+      $('vsUp').textContent = 0; $('vsHid').textContent = 0;
+      anim = true; drawState(); anim = false;
+      pop($('twSay'));
     });
   });
   $('btnFast').addEventListener('click', fastRun);
-  $('btnAgain').addEventListener('click', function(){ resetRun(); drawAll(); $('s2').scrollIntoView(); });
+  $('btnAgain').addEventListener('click', function(){ if (busy) return; resetRun(); drawAll(); $('s2').scrollIntoView(); });
   $('btnSix').addEventListener('click', playSix);
   $('btnReset').addEventListener('click', resetAll);
   each($('q4opts').querySelectorAll('.opt'), function(b){
