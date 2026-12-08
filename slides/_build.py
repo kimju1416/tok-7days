@@ -155,7 +155,7 @@ FONT = '<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr
 
 
 def sec(cls, body):
-    return '<section class="s %s"><div class="hd"><i></i>STOP 도박예방교육 · {LAB}</div>%s</section>' % (cls, body)
+    return '<section class="s %s"><div class="hd"><i></i>광평중학교 STOP 도박예방교육 · {LAB}</div>%s</section>' % (cls, body)
 
 
 def cover(over, title, sub, els, img=''):
@@ -469,7 +469,7 @@ deck('music2', '음악 심화 2', 'AI 캠페인송 만들고 나누기', 'music2
 
 for fn, lab, title, ws, slides in D:
     body = '\n'.join(slides).replace('{LAB}', lab)
-    t = '%s — STOP 도박예방교육 수업 슬라이드' % title
+    t = '%s — 광평중학교 STOP 도박예방교육 수업 슬라이드' % title
     out = ('<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
            '<title>%s</title>\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s · 방향키나 화면을 눌러 넘깁니다">\n%s\n<style>%s</style>\n</head>\n<body>\n'
            '<div id="fit"><div id="stage">\n%s\n</div></div>\n'

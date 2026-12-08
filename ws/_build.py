@@ -421,19 +421,19 @@ def build(s):
         goal = ''
         if i == 0:
             head = ('<header class="head">\n<div class="meta"><span>%s · %s</span><span>%s</span></div>\n'
-                    '<h1>%s</h1>\n<p class="sub">STOP 도박예방교육 › %s</p>\n'
+                    '<h1>%s</h1>\n<p class="sub">광평중학교 STOP 도박예방교육 › %s</p>\n'
                     '<div class="idbox"><div><b>학년</b><span></span></div><div><b>반</b><span></span></div>'
                     '<div><b>번호</b><span></span></div><div><b>이름</b><span></span></div></div>\n</header>'
                     % (s['grade'], s['subj'], els, s['title'], s['sub']))
             goal = '<div class="goal"><span class="t">오늘의 목표</span><p>%s</p></div>' % s['goal']
             if not s['goal']: goal = ''
         out.append('<section class="sheet">\n%s\n<div class="cols">\n%s\n%s\n</div>\n'
-                   '<footer class="foot"><span>STOP 도박예방교육 · %s</span><span>%d / %d</span></footer>\n</section>'
+                   '<footer class="foot"><span>광평중학교 STOP 도박예방교육 · %s</span><span>%d / %d</span></footer>\n</section>'
                    % (head, goal, '\n\n'.join(tasks), s['foot'], i + 1, n))
     key = ('<section class="sheet answer-key">\n<h2>지도 참고 — %s</h2>\n<div class="cols">\n%s\n</div>\n'
            '<footer class="foot"><span>교사용 — 학생 배부 시 이 쪽을 제외</span><span></span></footer>\n</section>'
            % (s['title'], '\n'.join(s['key'])))
-    title = '%s — STOP 도박예방교육 활동지' % s['title']
+    title = '%s — 광평중학교 STOP 도박예방교육 활동지' % s['title']
     html = ('<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<meta property="og:title" content="%s">\n'
