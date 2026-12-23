@@ -2,7 +2,9 @@
 """archive.html의 수업안 부분을 지도안 원고(_lessons.py)에서 다시 만든다. 여러 번 돌려도 같은 결과가 나온다.
 python plans/_site.py
 _extra.json: 교과별 «게임»·«AI» 활동처럼 지도안 파일에는 없고 사이트에만 있는 줄."""
-import html, json, os, re, sys
+import hashlib, html, io, json, os, re, sys
+import fitz
+from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from _lessons import L
@@ -17,8 +19,43 @@ ul = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 
 def down(l, pre=''):
     n = html.escape(l['file'])
-    return (f'<a class="btn inv sm" href="plans/{l["id"]}.hwpx" download="{n}.hwpx">{pre}한글</a> '
+    return (f'<a class="btn inv sm" href="plans/{l["id"]}.pdf" data-view="{l["id"]}">{pre}미리보기</a> '
+            f'<a class="btn sm" href="plans/{l["id"]}.hwpx" download="{n}.hwpx">{pre}한글</a> '
             f'<a class="btn sm" href="plans/{l["id"]}.pdf" download="{n}.pdf">{pre}PDF</a>')
+
+
+def pages():
+    """미리보기에 쓸 쪽 그림(plans/pv/차시-쪽.webp)과 쪽 안의 연결 자리. PDF가 바뀐 편만 다시 그린다."""
+    d = os.path.join(HERE, 'pv')
+    os.makedirs(d, exist_ok=True)
+    j = os.path.join(d, 'pages.json')
+    old = json.load(open(j, encoding='utf-8')) if os.path.exists(j) else {}
+    new = {}
+    for l in L:
+        i, raw = l['id'], open(os.path.join(HERE, l['id'] + '.pdf'), 'rb').read()
+        h = hashlib.md5(raw).hexdigest()[:8]
+        if old.get(i, {}).get('h') == h and all(os.path.exists(os.path.join(d, f'{i}-{k}.webp')) for k in range(1, old[i]['n'] + 1)):
+            new[i] = old[i]
+        else:
+            doc, ks = fitz.open(stream=raw, filetype='pdf'), []
+            for k in range(1, 30):
+                f = os.path.join(d, f'{i}-{k}.webp')
+                if k > len(doc):
+                    if os.path.exists(f):
+                        os.remove(f)
+                    continue
+                pg = doc[k - 1]
+                w, t = pg.rect.width, pg.rect.height
+                x = pg.get_pixmap(matrix=fitz.Matrix(1240 / w, 1240 / w))
+                Image.frombytes('RGB', (x.width, x.height), x.samples).save(f, 'webp', quality=78, method=4)
+                for a in pg.get_links():
+                    if a.get('uri'):
+                        b = a['from']
+                        ks.append([k] + [round(v * 100, 2) for v in (b.x0 / w, b.y0 / t, b.width / w, b.height / t)] + [a['uri']])
+            new[i] = {'h': h, 'n': len(doc), 'k': ks}
+        new[i]['t'], new[i]['f'] = f"{l['label']} · {l['title']}", l['file']
+    json.dump(new, open(j, 'w', encoding='utf-8'), ensure_ascii=False)
+    return new
 
 
 def talk(steps, run):
@@ -76,5 +113,7 @@ for l in one + two:
     s, n = re.subn(rf'(<tr>(?:(?!</tr>).)*?<td class="e">(?:(?!</td>).)*</td>)(?:<td class="dn">(?:(?!</td>).)*</td>)?(<td><a class="btn inv sm" href="slides/{l["id"]}\.html">)',
                    lambda m: m.group(1) + f'<td class="dn">{down(l)}</td>' + m.group(2), s)
     assert n == 1, l['id']
+s, n = re.subn(r'(?m)^var PV=.*$', lambda m: 'var PV=' + json.dumps(pages(), ensure_ascii=False, separators=(',', ':')) + ';', s)
+assert n == 1
 open(P, 'w', encoding='utf-8', newline='').write(s)
 print('수업안', len(L), '종 반영')
