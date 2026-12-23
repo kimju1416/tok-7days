@@ -364,6 +364,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
   .exam-head .top{grid-template-columns:1fr}
   .exam-head .info{justify-self:start}
 }
+table.tbl.fill td{height:var(--rh,9mm)}
 </style>
 </head>
 <body class="student one" data-theme="activity">
@@ -377,7 +378,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
   <a href="../archive.html#sWs" style="color:inherit;font-size:13px;margin-left:8px">자료 모음으로</a>
 </div>
 
-<section class="sheet">
+<section class="sheet" style="--rh:23.9mm;--ah:0mm">
 <header class="head">
 <div class="meta"><span>중학교 2학년 · 창의적 체험활동</span><span>S 살펴보기 · T 따져 보기</span></div>
 <h1>도박 사이트 가입 유인 따져 보기</h1>
@@ -387,16 +388,33 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
 <div class="cols">
 <div class="goal"><span class="t">오늘의 목표</span><p>도박 광고가 가입을 끌어내려고 쓰는 장치를 찾고, 손실 계산표로 «공짜 돈»의 실제 값을 따질 수 있다.</p></div>
 <section class="task">
+<div class="th"><span class="no">열기</span><b>가장 먼저 보인 말</b><span class="time">5분</span></div>
+<table class="tbl fill"><colgroup><col style="width:32%"><col style="width:30%"><col style="width:38%"></colgroup><thead><tr><th>화면에서 가장 먼저 눈에 들어온 말</th><th>그 말이 노리는 마음</th><th>3만 포인트를 주는 쪽은 손해일까, 이득일까</th></tr></thead><tbody><tr><td></td><td></td><td>처음 생각:&emsp;&emsp;&emsp;&emsp;&emsp;수업 뒤:</td></tr></tbody></table>
+</section>
+
+<section class="task">
 <div class="th"><span class="no">활동 1 · S</span><b>광고 해부</b><span class="time">15분</span></div>
 <div class="box"><b>수업용으로 꾸며 낸 광고</b><br>신규 가입 즉시 3만 포인트! 첫 충전 금액 100% 추가 지급. 오늘 자정 마감, 선착순 50명. 친구를 추천하면 1만 포인트 더. 환전 3분.</div>
 <table class="tbl fill"><colgroup><col style="width:28%"><col style="width:32%"><col style="width:40%"></colgroup><thead><tr><th>유인 장치</th><th>광고 속 문구</th><th>광고가 말하지 않는 것</th></tr></thead><tbody><tr><td>공짜 돈</td><td></td><td></td></tr><tr><td>시간 압박</td><td></td><td></td></tr><tr><td>친구 끌어들이기</td><td></td><td></td></tr><tr><td>AI가 찾았는데 내가 놓친 것</td><td></td><td></td></tr></tbody></table>
 </section>
+</div>
+<footer class="foot"><span>광평중학교 STOP 도박예방교육 · 2학년 1회</span><span>1 / 2</span></footer>
+</section>
+
+<section class="sheet" style="--rh:23.9mm;--ah:32mm">
+
+<div class="cols">
 
 <section class="task">
 <div class="th"><span class="no">활동 2 · T</span><b>손실 계산표</b><span class="time">15분</span></div>
 <p>건 돈의 90%만 평균적으로 돌려주는 게임에서 한 판에 1,000원씩 겁니다. 표를 채우시오.</p>
 <table class="tbl fill"><colgroup><col style="width:16%"><col style="width:26%"><col style="width:32%"><col style="width:26%"></colgroup><thead><tr><th>판 수</th><th>건 돈 합계</th><th>평균적으로 돌려받는 돈</th><th>평균 손실</th></tr></thead><tbody><tr><td>10판</td><td></td><td></td><td></td></tr><tr><td>100판</td><td></td><td></td><td></td></tr><tr><td>500판</td><td></td><td></td><td></td></tr></tbody></table>
-<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">가입 때 받은 3만 포인트는 평균 몇 판 만에 사라지는지 구하고, «공짜 돈»이라는 말이 맞는지 쓰시오.</p><div class="answer-area lines" style="min-height:16mm"></div></article>
+<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">가입 때 받은 3만 포인트는 평균 몇 판 만에 사라지는지 구하고, «공짜 돈»이라는 말이 맞는지 쓰시오.</p><div class="answer-area lines" style="min-height:calc(16mm + var(--ah,0mm))"></div></article>
+</section>
+
+<section class="task">
+<div class="th"><span class="no">정리</span><b>나의 디지털 선언문</b><span class="time">5분</span></div>
+<article class="q" data-no="2" data-type="Q-ESSAY"><span class="num">2.</span><p class="ask">이런 광고를 만나면 나는 어떻게 하겠는지 한 문장으로 쓰시오.</p><div class="answer-area lines" style="min-height:calc(8mm + var(--ah,0mm))"></div></article>
 </section>
 
 <section class="task">
@@ -404,16 +422,17 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
 <table class="tbl check"><thead><tr><th>점검 내용</th><th>잘함</th><th>보통</th><th>노력</th></tr></thead><tbody><tr><td class="l">광고 속 유인 장치를 세 가지 이상 찾을 수 있다. (S)</td><td class="c">□</td><td class="c">□</td><td class="c">□</td></tr><tr><td class="l">판 수가 늘수록 손실이 커짐을 계산으로 보일 수 있다. (T)</td><td class="c">□</td><td class="c">□</td><td class="c">□</td></tr></tbody></table>
 </section>
 </div>
-<footer class="foot"><span>광평중학교 STOP 도박예방교육 · 2학년 1회</span><span>1 / 1</span></footer>
+<footer class="foot"><span>광평중학교 STOP 도박예방교육 · 2학년 1회</span><span>2 / 2</span></footer>
 </section>
 
 <section class="sheet answer-key">
 <h2>지도 참고 — 도박 사이트 가입 유인 따져 보기</h2>
 <div class="cols">
-<div class="sol wide"><span class="num">흐름</span><span class="a">45분</span><p class="why">도입 5분(딱 한 판만의 가입 화면 보기) → 활동 1(15분, 학생이 먼저 찾은 뒤 교사 화면으로 AI 결과를 보여 줌) → 활동 2(15분) → 운영자 화면으로 확인, 체크리스트(10분).</p></div>
+<div class="sol wide"><span class="num">흐름</span><span class="a">45분</span><p class="why">도입 5분(딱 한 판만의 가입 화면 보기) → 활동 1(15분, 학생이 먼저 찾은 뒤 교사 화면으로 AI 결과를 보여 줌) → 활동 2(15분) → 운영자 화면으로 확인, 디지털 선언문과 체크리스트(10분).</p></div>
 <div class="sol wide"><span class="num">활동 1</span><span class="a">예시</span><p class="why">공짜 돈: «3만 포인트», «100% 추가 지급» / 말하지 않는 것: 일정 금액 이상 걸어야 찾을 수 있다는 조건, 찾지 못하게 막는 경우. 시간 압박: «오늘 자정 마감, 선착순 50명» / 따져 볼 시간을 주지 않으려는 것. 친구 끌어들이기: «추천하면 1만 포인트» / 추천한 사람도 모집책이 되어 책임을 지게 됨. «환전 3분»은 믿음을 주려는 장치로 따로 짚는다.</p></div>
 <div class="sol wide"><span class="num">활동 2</span><span class="a">정답</span><p class="why">10판: 10,000원 / 9,000원 / 1,000원. 100판: 100,000원 / 90,000원 / 10,000원. 500판: 500,000원 / 450,000원 / 50,000원. 한 판마다 평균 100원씩 잃는다.</p></div>
 <div class="sol"><span class="num">1.</span><span class="a">예시 답안</span><p class="why">한 판에 평균 100원씩 잃으므로 30,000 ÷ 100 = 300판이면 평균적으로 모두 사라진다. 공짜 돈이 아니라 300판을 하게 만드는 미끼이고, 그 사이 내 돈을 충전하게 된다.</p><p class="trap"><b>살펴볼 점</b> ① 300판을 구했는가 ② 포인트가 게임을 계속하게 하는 장치임을 썼는가</p></div>
+<div class="sol"><span class="num">2.</span><span class="a">예시 답안</span><p class="why">«나는 공짜라는 말을 보면 무엇을 요구하는지부터 찾겠다.» 이름 없이 교실 뒤에 모아 붙인다.</p></div>
 </div>
 <footer class="foot"><span>교사용 — 학생 배부 시 이 쪽을 제외</span><span></span></footer>
 </section>

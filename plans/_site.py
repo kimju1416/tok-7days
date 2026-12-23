@@ -21,20 +21,33 @@ def down(l, pre=''):
             f'<a class="btn sm" href="plans/{l["id"]}.pdf" download="{n}.pdf">{pre}PDF</a>')
 
 
+def talk(steps, run):
+    """단계마다 교사의 말과 학생의 반응(누르면 펼쳐진다)."""
+    b = ''
+    for t, m, _ in steps:
+        te, st, no = next(run)
+        b += (f'<p class="st"><b>{e(t)}</b> <i>{m}분</i></p><div class="ts"><div><b>교사</b>{ul(map(e, te))}</div><div><b>학생</b>{ul(map(e, st))}'
+              + (''.join(f'<small>{e(x)}</small>' for x in no) if no else '') + '</div></div>')
+    return f'<details class="tk"><summary>교사의 말과 학생의 반응 펼치기</summary>{b}</details>'
+
+
 def lesson(l):
     r = [('지도안', down(l, '지도안 ')), ('수업 의도', e(l['why'])), ('학습 목표', ul(map(e, l['goal'])))]
     r.append(('성취기준', ul(f'[{c}] {e(STD[c])}' for c in l['std'])
               + ('<small>창의적 체험활동에는 성취기준이 없어 이어지는 교과의 성취기준을 적었습니다.</small>' if '창의적' in l['subj'] else '')))
     r.append(('핵심역량', ' · '.join(n for k, n in COMP if k in l['comp'])))
     r.append(('준비물', e(l['prep'])))
+    run = iter(l['run'])
     for n, steps in l['plan']:
         head, _, name = n.partition('. ')
         body = (f'<b>{e(name)}</b>' if name else '') + ''.join(f'<p class="st"><b>{e(t)}</b> <i>{m}분</i></p>' + ul(map(e, a)) for t, m, a in steps)
-        r.append((head or '수업 흐름', body))
+        r.append((head or '수업 흐름', body + talk(steps, run)))
     r.append(('수업 TIP', ul(map(e, l['tip']))))
     r.append(('발문', ul(f'{e(q)}<small>{e(a)}</small>' for q, a in l['ask'])))
     r.append(('답과 예시', ul(f'<b>{e(k)}</b> {e(v)}' for k, v in l['ref'])))
     r.append(('평가', ul(f'<b>{e(x[0])}</b> {e(x[1])}' for x in l['rub'])))
+    r.append(('이럴 때는', ul(f'<b>{e(q)}</b><small>{e(a)}</small>' for q, a in l['faq'])))
+    r.append(('시간·수준', ul(f'<b>{e(q)}</b> {e(a)}' for q, a in l['adj'])))
     r += [(k, v) for k, v in EX.get(l['id'], [])]
     link = lambda n, u: f'<a class="btn {"inv " if "슬라이드" in n else ""}sm" href="{u.replace("archive.html#", "#")}">{e(n)}</a>'
     r.append(('수업 자료', ' '.join(link(n, u) for n, u in l['links'])))

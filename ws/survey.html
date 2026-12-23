@@ -364,6 +364,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
   .exam-head .top{grid-template-columns:1fr}
   .exam-head .info{justify-self:start}
 }
+table.tbl.fill td{height:var(--rh,9mm)}
 </style>
 </head>
 <body class="student one" data-theme="activity">
@@ -377,7 +378,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
   <a href="../archive.html#sWs" style="color:inherit;font-size:13px;margin-left:8px">자료 모음으로</a>
 </div>
 
-<section class="sheet">
+<section class="sheet" style="--rh:9mm;--ah:0mm">
 <header class="head">
 <div class="meta"><span>중학교 · STOP 역량 검사</span><span>S 살펴보기 · T 따져 보기 · O 멈추기 · P 함께하기</span></div>
 <h1>STOP 역량 검사 (초안)</h1>
@@ -401,7 +402,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
 <footer class="foot"><span>광평중학교 STOP 도박예방교육 · STOP 역량 검사</span><span>1 / 2</span></footer>
 </section>
 
-<section class="sheet">
+<section class="sheet" style="--rh:9mm;--ah:0mm">
 
 <div class="cols">
 
@@ -417,7 +418,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
 
 <section class="task">
 <div class="th"><span class="no">덧붙임</span><b>하고 싶은 말</b></div>
-<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">도박 예방 수업에서 더 배우고 싶은 것이나 선생님께 하고 싶은 말이 있으면 쓰시오.</p><div class="answer-area lines" style="min-height:24mm"></div></article>
+<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">도박 예방 수업에서 더 배우고 싶은 것이나 선생님께 하고 싶은 말이 있으면 쓰시오.</p><div class="answer-area lines" style="min-height:calc(24mm + var(--ah,0mm))"></div></article>
 </section>
 </div>
 <footer class="foot"><span>광평중학교 STOP 도박예방교육 · STOP 역량 검사</span><span>2 / 2</span></footer>

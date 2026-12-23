@@ -364,6 +364,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
   .exam-head .top{grid-template-columns:1fr}
   .exam-head .info{justify-self:start}
 }
+table.tbl.fill td{height:var(--rh,9mm)}
 </style>
 </head>
 <body class="student one" data-theme="activity">
@@ -377,7 +378,7 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
   <a href="../archive.html#sWs" style="color:inherit;font-size:13px;margin-left:8px">자료 모음으로</a>
 </div>
 
-<section class="sheet">
+<section class="sheet" style="--rh:23.9mm;--ah:0mm">
 <header class="head">
 <div class="meta"><span>중학교 3학년 · 창의적 체험활동</span><span>S 살펴보기 · T 따져 보기</span></div>
 <h1>가짜 당첨 인증 가려내기</h1>
@@ -387,17 +388,35 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
 <div class="cols">
 <div class="goal"><span class="t">오늘의 목표</span><p>당첨 인증 글에서 확인할 수 없는 것을 찾고, 딴 사람만 눈에 띄는 까닭을 확률로 설명할 수 있다.</p></div>
 <section class="task">
+<div class="th"><span class="no">열기</span><b>로또 1등에 당첨될 확률은</b><span class="time">5분</span></div>
+<p>느낌으로 고르시오. &ensp;1만분의 1 □ &ensp;10만분의 1 □ &ensp;100만분의 1 □ &ensp;그보다 작다 □</p>
+<p>실제 값: (&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;)분의 1</p>
+</section>
+
+<section class="task">
 <div class="th"><span class="no">활동 1 · S</span><b>인증 글 뜯어보기</b><span class="time">15분</span></div>
 <div class="box"><b>수업용으로 꾸며 낸 글</b><br>어제 5만 원으로 시작해서 3시간 만에 120만 원. 인증 사진 올린다. 방법 궁금한 사람은 쪽지 줘. 자리 얼마 안 남았음.</div>
 <table class="tbl fill"><colgroup><col style="width:32%"><col style="width:26%"><col style="width:42%"></colgroup><thead><tr><th>살펴볼 것</th><th>이 글로 확인할 수 있는가</th><th>그렇게 본 까닭</th></tr></thead><tbody><tr><td>정말로 딴 돈인가</td><td></td><td></td></tr><tr><td>잃은 날은 며칠인가</td><td></td><td></td></tr><tr><td>글쓴이가 얻는 것은 무엇인가</td><td></td><td></td></tr><tr><td>AI가 찾았는데 내가 놓친 것</td><td></td><td></td></tr></tbody></table>
 </section>
+</div>
+<footer class="foot"><span>광평중학교 STOP 도박예방교육 · 3학년 1회</span><span>1 / 2</span></footer>
+</section>
+
+<section class="sheet" style="--rh:23.9mm;--ah:24mm">
+
+<div class="cols">
 
 <section class="task">
 <div class="th"><span class="no">활동 2 · T</span><b>320명의 반반 게임</b><span class="time">15분</span></div>
 <p>320명이 맞힐 확률이 반반인 게임을 다섯 번씩 합니다. 회차마다 <b>그때까지 모두 맞힌 사람</b>이 평균 몇 명인지 쓰시오.</p>
 <table class="tbl fill"><thead><tr><th>시작</th><th>1회 뒤</th><th>2회 뒤</th><th>3회 뒤</th><th>4회 뒤</th><th>5회 뒤</th></tr></thead><tbody><tr><td>320명</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
-<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">다섯 번을 모두 맞힌 사람만 인증 글을 올린다면, 글을 보는 사람은 어떤 착각을 하게 되는지 쓰시오.</p><div class="answer-area lines" style="min-height:16mm"></div></article>
-<article class="q" data-no="2" data-type="Q-ESSAY"><span class="num">2.</span><p class="ask">다섯 번을 모두 맞힌 사람이 여섯 번째에도 맞힐 확률을 쓰고, 그 까닭을 쓰시오.</p><div class="answer-area lines" style="min-height:8mm"></div></article>
+<article class="q" data-no="1" data-type="Q-ESSAY"><span class="num">1.</span><p class="ask">다섯 번을 모두 맞힌 사람만 인증 글을 올린다면, 글을 보는 사람은 어떤 착각을 하게 되는지 쓰시오.</p><div class="answer-area lines" style="min-height:calc(16mm + var(--ah,0mm))"></div></article>
+<article class="q" data-no="2" data-type="Q-ESSAY"><span class="num">2.</span><p class="ask">다섯 번을 모두 맞힌 사람이 여섯 번째에도 맞힐 확률을 쓰고, 그 까닭을 쓰시오.</p><div class="answer-area lines" style="min-height:calc(8mm + var(--ah,0mm))"></div></article>
+</section>
+
+<section class="task">
+<div class="th"><span class="no">정리</span><b>먼저 묻기</b><span class="time">5분</span></div>
+<article class="q" data-no="3" data-type="Q-ESSAY"><span class="num">3.</span><p class="ask">«인증 글을 보면 나는 먼저 ____을 묻겠다»를 완성하시오.</p><div class="answer-area lines" style="min-height:calc(8mm + var(--ah,0mm))"></div></article>
 </section>
 
 <section class="task">
@@ -405,17 +424,18 @@ body[data-theme="quiz"] .q{margin-bottom:3.6mm}
 <table class="tbl check"><thead><tr><th>점검 내용</th><th>잘함</th><th>보통</th><th>노력</th></tr></thead><tbody><tr><td class="l">인증 글에서 확인할 수 없는 것을 짚을 수 있다. (S)</td><td class="c">□</td><td class="c">□</td><td class="c">□</td></tr><tr><td class="l">딴 사람만 눈에 띄는 까닭을 확률로 설명할 수 있다. (T)</td><td class="c">□</td><td class="c">□</td><td class="c">□</td></tr></tbody></table>
 </section>
 </div>
-<footer class="foot"><span>광평중학교 STOP 도박예방교육 · 3학년 1회</span><span>1 / 1</span></footer>
+<footer class="foot"><span>광평중학교 STOP 도박예방교육 · 3학년 1회</span><span>2 / 2</span></footer>
 </section>
 
 <section class="sheet answer-key">
 <h2>지도 참고 — 가짜 당첨 인증 가려내기</h2>
 <div class="cols">
-<div class="sol wide"><span class="num">흐름</span><span class="a">45분</span><p class="why">도입 5분(7일의 톡 속 인증 톡) → 활동 1(15분, 학생이 먼저 판단한 뒤 AI 결과와 견줌) → 활동 2(15분) → 체크리스트(10분).</p></div>
+<div class="sol wide"><span class="num">흐름</span><span class="a">45분</span><p class="why">도입 5분(로또 확률 느낌과 실제 견주기, 실제 값은 8,145,060분의 1) → 활동 1(15분, 학생이 먼저 판단한 뒤 AI 결과와 견줌) → 활동 2(15분) → 한 문장 쓰기와 체크리스트(10분).</p></div>
 <div class="sol wide"><span class="num">활동 1</span><span class="a">예시</span><p class="why">정말로 딴 돈인가: 확인할 수 없다. 화면 사진은 쉽게 고칠 수 있고 남의 것을 가져올 수도 있다. 잃은 날: 확인할 수 없다. 딴 날만 올린다. 글쓴이가 얻는 것: 짐작할 수 있다. 쪽지로 끌어들여 가입시키면 추천 수수료를 받는다. «자리 얼마 안 남았음»은 시간 압박이다.</p></div>
 <div class="sol wide"><span class="num">활동 2</span><span class="a">정답</span><p class="why">160명, 80명, 40명, 20명, 10명. 다섯 번을 모두 맞힐 확률은 1/32이므로 320 × 1/32 = 10명.</p></div>
 <div class="sol"><span class="num">1.</span><span class="a">예시 답안</span><p class="why">진 310명은 글을 올리지 않으므로 이긴 10명의 글만 보인다. 보는 사람은 이기는 사람이 많고 이기는 방법이 따로 있다고 착각한다.</p><p class="trap"><b>살펴볼 점</b> ① 지는 쪽이 보이지 않는다는 점 ② 운을 실력이나 비법으로 잘못 본다는 점</p></div>
 <div class="sol"><span class="num">2.</span><span class="a">정답</span><p class="why">1/2. 앞의 결과는 다음 결과에 영향을 주지 않는다. 다섯 번을 맞힌 것은 방법이 있어서가 아니라 320명 가운데 누군가는 그렇게 되기 때문이다.</p></div>
+<div class="sol"><span class="num">3.</span><span class="a">예시 답안</span><p class="why">«며칠 동안 모두 얼마를 잃었는지 묻겠다.»</p><p class="trap"><b>살펴볼 점</b> 잃은 사람, 글쓴이가 얻는 것, 서두르는 까닭 가운데 하나가 들어 있는가</p></div>
 </div>
 <footer class="foot"><span>교사용 — 학생 배부 시 이 쪽을 제외</span><span></span></footer>
 </section>
